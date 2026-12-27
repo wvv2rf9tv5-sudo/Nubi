@@ -1,4 +1,4 @@
-const root=self.registration.scope, prefix='nubi-'+root, cacheName=prefix+'v6'
+const root=self.registration.scope, prefix='nubi-'+root, cacheName=prefix+'v7'
 const files=['./','index.html','game.js','life.js','alerts.js','look.css','manifest.webmanifest','180.png','192.png','512.png'].map(path=>new URL(path,root).href)
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload'}))).then(()=>self.skipWaiting()))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

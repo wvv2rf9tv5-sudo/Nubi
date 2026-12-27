@@ -371,7 +371,7 @@ function serve(){
  tray.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cancelDrag();if(i===2)return closeTray();page=(page+(i?1:2))%3;serve()})
  foods.slice(page*3,page*3+3).forEach(food=>{
   const [name,sym,f,j,e,c]=food,b=document.createElement('button')
-  b.innerHTML='<span>'+sym+'</span>'+name+'<small>🐟+'+f+' ♥+'+j+' ⚡+'+e+'</small>'+(s.v[0]+f>100?'<small class="excess">Peso ↑</small>':'')+'<b>'+(c?c+' '+coin:'Gratis')+'</b>'
+  b.innerHTML='<span>'+sym+'</span>'+name+'<small>🐟+'+f+' ♥+'+j+' ⚡+'+e+'</small><b>'+(c?c+' '+coin:'Gratis')+'</b>'
   b.onpointerdown=ev=>{
    if(!ev.isPrimary||drag)return
    if(c>s.coins){$('hint').textContent='Faltan monedas. ¡Pesca o elige la sardina!';return}
@@ -380,7 +380,7 @@ function serve(){
    b.classList.add('held')
    drag.timer=setTimeout(()=>{
     const bite=document.createElement('div');bite.id='bite';bite.textContent=sym;main.append(bite)
-    main.classList.add('target');$('hint').textContent=s.v[0]+f>100?'Supera el 100 %. Aumentará de peso.':'¡Suelta en la boca!';moveFood()
+    main.classList.add('target');$('hint').textContent='¡Suelta en la boca!';moveFood()
    },180)
   }
   b.onpointermove=ev=>{if(drag?.id===ev.pointerId){drag.x=ev.clientX;drag.y=ev.clientY;moveFood()}}

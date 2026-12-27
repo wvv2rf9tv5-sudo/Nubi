@@ -37,7 +37,7 @@ export class Care{
    const {endpoint,times}=data
    let url
    try{url=new URL(endpoint)}catch{return reply({},400)}
-   if(!keys||url.protocol!=='https:'||url.port||url.username||url.password||!['web.push.apple.com','fcm.googleapis.com','updates.push.services.mozilla.com'].includes(url.hostname)||url.pathname.length<16||!Array.isArray(times)||times.length!==4||!times.every(t=>Number.isSafeInteger(t)&&t>=0&&t<Date.now()+86400000))return reply({},400)
+   if(!keys||url.protocol!=='https:'||url.port||url.username||url.password||!['web.push.apple.com','fcm.googleapis.com','updates.push.services.mozilla.com'].includes(url.hostname)||url.pathname.length<16||!Array.isArray(times)||times.length!==4||!times.every(t=>Number.isSafeInteger(t)&&t>=0&&t<Date.now()+14*86400000))return reply({},400)
    await this.save(endpoint,times.filter(Boolean).sort((a,b)=>a-b))
    return reply({ok:true})
   })

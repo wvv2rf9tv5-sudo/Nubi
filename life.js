@@ -14,6 +14,7 @@ function phaseAt(state,time){
 const intervalPoo=stage=>stage.poo*MINUTE*(.75+Math.random()*.5)
 const illnessDelay=()=>DAY*(3+Math.random()*5)
 function initLife(state,now){
+ state.messRoll??=Math.random()
  if(state.born!=null)return
  state.born=now
  state.weight=0
@@ -25,9 +26,33 @@ function initLife(state,now){
  state.safeUntil=now+HOUR*3
  state.gestures=[]
 }
+// Los límites se calculan en hora local para respetar los cambios de hora.
+function restFactor(state,time){
+ const hour=new Date(time).getHours()
+ const night=hour>=23||hour<8
+ if(state.sleep&&night)return .02
+ return (state.sleep||night) ? .05 : 1
+}
+function nextPeriod(time){
+ const date=new Date(time),h=date.getHours()
+ date.setHours(h<8?8:h<23?23:32,0,0,0)
+ return date.getTime()
+}
 function careRates(state,time){
- const mult=stages[phaseAt(state,time)].rate
+ const mult=stages[phaseAt(state,time)].rate*restFactor(state,time)
  return rates(state.sleep).map((r,i)=>r<0?r:r*mult*(i===1?1+.35*state.messes:1))
+}
+// El avance real y la previsión de avisos recorren los mismos tramos.
+function careSegment(state,at,until){
+ const phase=phaseAt(state,at)
+ if(state.messes<2&&state.nextMess<=at){
+  state.messes++
+  state.v[1]=Math.max(0,state.v[1]-7*restFactor(state,at))
+  state.nextMess=at+stages[phase].poo*MINUTE*(.75+.5*state.messRoll)
+ }
+ const boundary=phase<4?state.born+stages[phase+1].day*DAY:Infinity
+ const end=Math.min(until,nextPeriod(at),boundary,state.messes<2?state.nextMess:Infinity)
+ return {end,drain:careRates(state,at)}
 }
 function evolve(state,now){
  let at=state.time
@@ -39,15 +64,8 @@ function evolve(state,now){
   at=until
  }
  while(at<now){
-  const phase=phaseAt(state,at),stage=stages[phase]
-  if(state.messes<2&&state.nextMess<=at){
-   state.messes++
-   state.v[1]=Math.max(0,state.v[1]-7)
-   state.nextMess=at+intervalPoo(stage)
-  }
-  const boundary=phase<4?state.born+stages[phase+1].day*DAY:Infinity
-  const end=Math.min(now,boundary,state.messes<2?state.nextMess:Infinity)
-  const dt=end-at,drain=careRates(state,at)
+  const {end,drain}=careSegment(state,at,now)
+  const dt=end-at
   state.v=state.v.map((v,i)=>{
    const rate=drain[i],value=limit(v-rate*dt/MINUTE,0,100)
    const below=rate>0?Math.max(0,dt-Math.max(0,v-20)*MINUTE/rate):Math.min(dt,Math.max(0,20-v)*MINUTE/-rate)
@@ -88,7 +106,7 @@ function removeMess(i){
  tick()
  if(i>=s.messes)return
  const r=$('mess'+i).getBoundingClientRect()
- s.messes--;s.nextMess=s.time+intervalPoo(stages[phaseAt(s,s.time)])
+ s.messes--;s.messRoll=Math.random();s.nextMess=s.time+intervalPoo(stages[phaseAt(s,s.time)])
  tally('cleanups')
  s.v[1]=Math.min(100,s.v[1]+4)
  render();burst(r.left+20,r.top,'🫧',7);say('¡Todo limpio!')
@@ -111,6 +129,7 @@ function healthPanel(){
   '<div class="phases">'+stages.map((v,i)=>'<div class="'+(i===phase?'now':'')+'">'+v.label+'<small>Día '+v.day+'</small></div>').join('')+'</div>'+
   '<p>'+(s.sick?'🤒 Malestar por '+s.sick+'. Dale la medicina y revisa sus barras.':'💚 Buena salud')+'</p>'+
   '<b>Constitución · '+weightName(s.weight)+'</b><div class="balance"><i style="left:'+limit(50+s.weight*1.16,3,97)+'%"></i></div>'+
+  '<p>De 23:00 a 08:00 o al dormir, las barras bajan un 95 % más despacio. Si coinciden ambos, un 98 %.</p>'+
   '<p>La comida que pasa del 100 % aumenta el peso. Con hambre por debajo del 20 % irá adelgazando. Alimenta a tu foca si está delgada o juega a Saltos para gastar el exceso.</p>'+
   '<p>Si una barra pasa 3 horas seguidas bajo el 20 %, puede enfermar. También puede resfriarse al azar. Toca cada 💩 para limpiar.</p>'+
   '<p>Prueba a mantener pulsado para abrazar, dar dos toques o deslizar hacia arriba.</p>')

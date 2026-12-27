@@ -74,6 +74,15 @@ Pulsa la barra bajo las necesidades para abrir Cuidados. La edad avanza incluso 
 
 Los intervalos varían un 25 %. Toca las cacas para limpiar la roca. Se acumulan dos como máximo y aceleran la pérdida de higiene. Cada barra tiene su propio contador de tiempo por debajo del 20 %. Tras tres horas seguidas aparece una enfermedad. También puede aparecer un resfriado al azar. La medicina gratuita del panel de Cuidados cura el malestar. Vuelve a subir las barras bajas para que no se repita.
 
-Si una comida supera el 100 %, verás «Peso ↑» y el exceso hará que Nubi engorde. Saltos y Surf reducen el exceso de peso según la puntuación. El hambre por debajo del 20 % provoca una pérdida gradual de peso. Si Nubi está delgada, las comidas ayudan a recuperar el peso habitual.
+El menú no avisa antes de dar comida. El exceso sobre el 100 % sigue aumentando el peso. Saltos y Surf reducen el exceso de peso según la puntuación. El hambre por debajo del 20 % provoca una pérdida gradual de peso. Si Nubi está delgada, las comidas ayudan a recuperar el peso habitual.
 
 Para descubrir los nueve mimos, toca la cabeza, el hocico, la barriga, la aleta izquierda o la cola. Prueba también las caricias, un abrazo largo, un doble toque y un deslizamiento rápido hacia arriba.
+
+
+## Descanso
+
+De 23:00 a 08:00, según la hora local del dispositivo, las necesidades bajan al 5 % del ritmo habitual. El modo Dormir aplica el mismo ritmo de día y lo reduce al 2 % por la noche. La energía se recupera a la misma velocidad que antes. Se reducen también los puntos de higiene que se pierden al aparecer una caca.
+
+El tiempo con el juego cerrado se reparte entre las franjas diurnas y nocturnas. El crecimiento, los resfriados y el tiempo que llevan las barras por debajo del 20 % siguen usando horas reales.
+
+Si tienes desplegado el servidor de avisos opcional, actualiza el Worker para que acepte previsiones de más de 24 horas cuando Nubi duerme.

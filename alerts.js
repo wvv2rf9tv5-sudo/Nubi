@@ -4,7 +4,22 @@ const supported='serviceWorker' in navigator&&'Notification' in window
 const registration='serviceWorker' in navigator?navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null)
 let previous='',syncQueue=Promise.resolve()
 function upcoming(state){
- return state.v.map((v,i)=>careRates(state,state.time)[i]<0?0:Math.ceil(state.time+(v-20)*60000/careRates(state,state.time)[i])+1)
+ const future={...state,v:state.v.slice()}
+ const times=future.v.map((v,i)=>i===3&&state.sleep?0:v<20?state.time:null)
+ let at=state.time
+ const horizon=at+14*DAY
+ while(at<horizon&&times.includes(null)){
+  const {end,drain}=careSegment(future,at,horizon)
+  for(let i=0;i<4;i++){
+   if(times[i]!==null)continue
+   const left=future.v[i]-20
+   if(left<0)times[i]=at
+   else if(left<(end-at)*drain[i]/MINUTE)times[i]=Math.floor(at+left*MINUTE/drain[i])+1
+   future.v[i]-=drain[i]*(end-at)/MINUTE
+  }
+  at=end
+ }
+ return times.map(t=>t??0)
 }
 function updateAlerts(state){
  const times=upcoming(state),now=Date.now(),mask=times.map((t,i)=>t&&state.v[i]<20?i:-1).filter(i=>i>=0)
