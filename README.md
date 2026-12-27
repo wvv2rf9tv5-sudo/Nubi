@@ -36,8 +36,23 @@ La configuración está pensada para uso personal con la página de este reposit
 
 ## Perfil, baño y juegos
 
-Pulsa el nombre para editarlo y probar el pelaje rosa perla (hembra) o azul glaciar (macho). Puedes conservar el aspecto original si todavía no has elegido. Cambiar el género conserva tus monedas, compras, récords y necesidades.
+Pulsa el nombre para editarlo y probar el pelaje rosa perla (hembra) o azul glaciar (macho). La primera vez tendrás que escribir el nombre y elegir el género para empezar. Cambiar el género conserva tus monedas, compras, récords y necesidades.
 
 En Baño, mantén pulsada la esponja y pásala por los cinco círculos. Levanta el dedo y arrastra la ducha por la espuma para recuperar hasta 55 puntos de higiene.
 
 En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar y Surf entre hielos. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
+
+## Logros y tienda mítica
+
+Toca el trofeo para ver los 24 retos. Cuando hay premios disponibles aparece un punto rojo. Puedes cobrar las monedas de cada logro por separado o todas a la vez. Cada premio se cobra una sola vez. Las compras y los récords guardados cuentan. Los contadores nuevos empiezan desde esta actualización.
+
+En la tienda, abre Míticas para probar las piezas antes de conseguirlas. Cada una tiene un reto y un precio. Completar el reto habilita la compra aunque todavía no hayas cobrado el premio.
+
+| Pieza | Reto | Monedas |
+| --- | --- | ---: |
+| Reina del mar | Completa 50 baños | 650 |
+| Supernova | Atrapa 200 estrellas en Surf | 900 |
+| Fénix | Termina 50 partidas con al menos 12 puntos | 1200 |
+| Palacio de cristal | Gana 2000 monedas en minijuegos | 1800 |
+| Dragón astral | Termina 150 partidas con puntos | 2400 |
+| Vía Láctea | Completa 21 de los otros 23 logros | 3500 |

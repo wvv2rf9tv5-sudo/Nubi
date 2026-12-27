@@ -37,6 +37,8 @@ function landscape(n){
  '<path fill="#355781" opacity=".45" d="M0 400V325L78 376 119 364 203 403 290 383 342 342 400 326V405Z"/>'+
  '<path d="M0 425h92m220 10h70M35 458h77m224 35h72M0 512h78" stroke="#ffffff85" stroke-linecap="round" stroke-width="5"/>'+
  '<path fill="'+ground+'" d="M0 523Q200 575 400 523V800H0Z"/>'
+ if(n===12)html+='<g class="magic" fill="#93fbff" stroke="#fff" stroke-width="2"><path d="M0 400L14 275 43 314 63 233 90 340 117 313 139 400Z M400 400L383 264 352 315 337 212 310 329 287 304 268 400Z"/></g>'
+ if(n===13)html+='<g class="magic"><ellipse cx="308" cy="240" rx="76" ry="15" fill="none" stroke="#ffc2ef" stroke-width="7" transform="rotate(-25 308 240)"/><path d="M25 180L147 295M56 157L133 224M5 234L79 297" stroke="#abffff" stroke-width="3" stroke-linecap="round"/></g>'
  html+='</svg>'
  if(edge)html+='<span style="left:-6%;top:36%;font-size:min(21vw,13dvh)">'+edge+'</span><span style="right:-4%;top:39%;font-size:min(15vw,9dvh)">'+edge+'</span>'
  for(let i=0;i<12;i++)html+='<span style="left:'+((i*37+3)%97)+'%;top:'+((n===1||n===4?66:21)+i*13%(n===1||n===4?15:night?23:46))+'%;font-size:'+(10+i%4*3)+'px;color:white;opacity:.76;animation-delay:-'+i*.43+'s">'+flake+'</span>'
@@ -52,13 +54,120 @@ const catalog=[
  ...[['Perla','🫧',15],['Corazón','💗',24],['Concha','🐚',28],['Pajarita','🎀',30],['Medalla','🥇',50],['Cristal','💎',60]].map(([name,sym,p],i)=>[name,sym,p,'<path d="M81 167Q157 205 234 167" fill="none" stroke="'+['#a7def0','#fa819b','#f4be90','#9864bc','#e6b148','#6599db'][i]+'" stroke-width="7"/>'+stamp(sym,157,203,39)]),
  ...scenes
 ]
-const slots=['Cabeza','Gafas','Cuello','Paisajes'],starts=[0,15,20,27,catalog.length]
+// Las primeras 35 referencias son las de la tienda original.
+const slots=['Cabeza','Gafas','Cuello','Paisajes','Míticas']
+const groups=[[...Array(15).keys()],[15,16,17,18,19],[20,21,22,23,24,25,26],[27,28,29,30,31,32,33,34],[]]
+const special=new Map()
+function addItem(slot,item,goal){
+ const id=catalog.push(item)-1
+ groups[goal?4:slot].push(id)
+ if(goal)special.set(id,{slot,goal})
+}
+for(const [scene,goal] of [
+ [['Arrecife','🐠',95,'#49d7f0','#188fbc','#1278a7','#184577','#f4e0b0','🫧','🪸']],
+ [['Dulcelandia','🍭',130,'#a78dff','#ffdbef','#ff9ac4','#ffc489','#fff0e1','🍬','🍭']],
+ [['Bambusal','🐼',155,'#97dec6','#f6f7cb','#1ab9a8','#8cd47b','#deefaa','🍃','🎍']],
+ [['Fiordos','🏔️',190,'#396ab1','#ffbe95','#736bc2','#458db6','#e8eefc','❄️','🏔️']],
+ [['Palacio de cristal','🏰',1800,'#26215b','#6d79e7','#82ecfa','#7b8ade','#b4e8ff','💎','🏰'],'wealth'],
+ [['Vía Láctea','🪐',3500,'#130d38','#643398','#34376c','#592595','#a690dd','✦','🪐'],'master']
+]){
+ scenes.push(scene);addItem(3,scene,goal)
+}
+const hat=(symbol,color)=>'<path d="M75 48Q94 -5 167 4T239 49Q161 26 75 48Z" fill="'+color+'"/><path d="M75 49Q156 24 239 49" stroke="white" stroke-width="8" fill="none"/>'+stamp(symbol,158,36,33)
+for(const [name,icon,price,color] of [['Marinero','⚓',85,'#89b9fa'],['Pirata','☠️',115,'#453f62'],['Abeja','🐝',140,'#ffcb41'],['Sandía','🍉',160,'#71dcb1'],['Café','☕',185,'#c38d74']])addItem(0,[name,icon,price,hat(icon,color)])
+const shades=(color,accent)=>'<g stroke="'+color+'" stroke-width="6"><path fill="none" d="M46 97L72 106M139 105Q157 95 175 105M242 106L268 97"/>'+[105,209].map(x=>'<g transform="translate('+x+' 110)"><rect x="-33" y="-25" width="66" height="50" rx="14" fill="'+accent+'" fill-opacity=".36"/><path d="M-21 -10l6 -6m1 14 12 -12" stroke="white" stroke-width="4"/></g>').join('')+'</g>'
+for(const [name,sym,p,a,b] of [['Menta','🌱',90,'#1c9a8d','#bbfedd'],['Lila','🔮',125,'#8353ae','#ce93ff'],['Fuego','🔥',170,'#df4425','#ff8e1c']])addItem(1,[name,sym,p,shades(a,b)])
+const scarf=(a,b)=>'<path d="M205 179l47 28 -21 19 -38 -40" fill="'+a+'"/><path d="M76 155Q156 192 239 155L236 181Q156 221 78 181Z" fill="'+a+'"/><path d="M82 170Q157 206 233 170" fill="none" stroke="'+b+'" stroke-width="8" stroke-dasharray="14 9"/>'
+for(const [name,sym,p,a,b] of [['Caramelo','🧣',75,'#e85066','#fff3ed'],['Limón','🍋',110,'#ffca35','#6cb775'],['Lavanda','🪻',125,'#ae7df0','#ffe2fc'],['Atlántico','⚓',185,'#375aa5','#76e5fa']])addItem(2,[name,sym,p,scarf(a,b)])
+const glow=svg=>'<g class="magic">'+svg+'</g>'
+addItem(0,['Reina del mar','🧜‍♀️',650,glow('<path d="M108 43L98 3 133 23 157 -7 181 23 215 3 205 43Z" fill="#58e1d7" stroke="#766cc7"/>'+stamp('🐚',157,39,42)+stamp('✨',220,25,32))],'bath50')
+addItem(1,['Supernova','🌠',900,glow(shades('#49349c','#ce8bff')+stamp('⭐',74,97,32)+stamp('⭐',239,97,32)+stamp('✨',258,81,22))],'surf')
+addItem(2,['Fénix','🐦‍🔥',1200,glow(scarf('#e44835','#ffdb5c')+stamp('🔥',157,207,48)+stamp('🔥',75,182,32)+stamp('🔥',239,182,32))],'wins')
+addItem(0,['Dragón astral','🐉',2400,glow('<path fill="#bc99ff" d="M86 51Q46 21 75 -12Q79 19 124 22L151 36ZM228 51Q268 21 239 -12Q235 19 190 22L163 36Z"/><path fill="#503891" d="M85 44Q155 -8 230 44L157 60Z"/>'+stamp('💎',157,57,51)+stamp('✦',85,23,30)+stamp('✦',227,23,30))],'legend')
+groups[4].sort((a,b)=>catalog[a][2]-catalog[b][2])
+s.counts??={}
+s.claimed??=[]
+s.flavors??=[]
+s.best??=[0,0,0,0]
+const tally=(key,n=1)=>s.counts[key]=(s.counts[key]||0)+n
+const goals=[]
+function goal(id,icon,name,task,target,prize,read){
+ goals.push({id,icon,name,task,target,prize,read:typeof read==='function'?read:()=>s.counts[read]||0})
+}
+goal('bath1','🫧','Primer chapuzón','Completa un baño',1,5,'baths')
+goal('bath10','🧽','Como una patena','Completa 10 baños',10,20,'baths')
+goal('bath50','🚿','Espuma de mar','Completa 50 baños',50,75,'baths')
+goal('bath100','💦','Brillo polar','Completa 100 baños',100,125,'baths')
+goal('snack','🐟','Buen provecho','Da de comer 10 veces',10,15,'meals')
+goal('meals','🍽️','Chef de la bahía','Da de comer 75 veces',75,100,'meals')
+goal('taste','🍱','Menú completo','Prueba los 9 alimentos',9,35,()=>s.flavors.length)
+goal('pets','💗','Muchos mimos','Da 25 mimos',25,15,'pets')
+goal('hugs','💕','Amistad polar','Da 250 mimos',250,65,'pets')
+goal('sleep','🌙','Dulces sueños','Duerme hasta recuperar 30 de energía en 10 siestas',10,40,'naps')
+goal('all','🌟','Día perfecto','Lleva las cuatro barras al 90 % a la vez',1,35,'perfect')
+goal('first','🎮','Rompehielos','Puntúa en los 4 juegos',4,25,()=>s.best.filter(v=>v>0).length)
+goal('fish','🎣','Red de plata','Consigue 20 puntos en una pesca',20,35,()=>s.best[0])
+goal('pairs','🐚','Memoria de delfín','Encuentra las 6 parejas en una partida',6,30,()=>s.best[1]/3)
+goal('echo','🎵','Oído polar','Supera 6 rondas de Eco polar seguidas',6,45,()=>s.best[2]/4)
+goal('surf','🏄','Estrella del surf','Atrapa 200 estrellas en Surf',200,80,'stars')
+goal('plays','🕹️','Una más','Termina 25 partidas con puntos',25,50,'games')
+goal('wins','🏅','Sin rival','Termina 50 partidas con 12 puntos o más',50,100,'wins')
+goal('legend','🏆','Leyenda del hielo','Termina 150 partidas con puntos',150,200,'games')
+goal('wealth','🪙','Tesoro hundido','Gana 2000 monedas jugando',2000,150,'earned')
+goal('closet','🎀','Mi armario','Compra 10 artículos',10,40,()=>s.owned.length-4)
+goal('travel','🌍','Trotamundos','Compra 7 paisajes',7,70,()=>s.owned.filter(i=>i>27&&i<27+scenes.length).length)
+goal('rare','💎','Colección real','Compra 3 piezas míticas',3,175,()=>s.owned.filter(i=>special.has(i)).length)
+const complete=g=>g.read()>=g.target
+const earnedTotal=()=>goals.slice(0,-1).filter(complete).length
+goal('master','🌌','Hasta las estrellas','Completa 21 de los otros 23 logros',21,250,earnedTotal)
+const unlocked=id=>!special.has(id)||complete(goals.find(g=>g.id===special.get(id).goal))
+const ready=g=>complete(g)&&!s.claimed.includes(g.id)
+function claim(g){
+ if(!ready(g))return
+ s.claimed.push(g.id);s.coins+=g.prize;render()
+}
+function badges(){
+ const pending=goals.filter(ready).length
+ $('trophies').classList.toggle('ready',pending>0)
+ $('trophies').setAttribute('aria-label','Logros'+(pending?', '+pending+' premios disponibles':''))
+}
+function achievements(){
+ closeTray()
+ panel.className='achievements'
+ panel.innerHTML='<div class="line"><strong>🏆 Logros</strong><button id="leaveGoals">Cerrar</button></div><div class="line summary"><span id="totals"></span><button id="claimAll"></button></div><div id="tasks"></div>'
+ $('leaveGoals').onclick=()=>panel.close()
+ function draw(){
+  const list=$('tasks'),scroll=list.scrollTop
+  const total=goals.filter(ready).reduce((a,g)=>a+g.prize,0)
+  $('totals').textContent=goals.filter(complete).length+' / '+goals.length+' · '+s.coins+' 🪙'
+  $('claimAll').disabled=!total
+  $('claimAll').textContent=total?'Cobrar '+total+' 🪙':'Al día ✓'
+  list.replaceChildren()
+  const rank=g=>ready(g)?0:complete(g)?2:1
+  for(const g of goals.slice().sort((a,b)=>rank(a)-rank(b))){
+   const row=document.createElement('div'),count=Math.min(g.target,g.read())
+   row.className='task'+(complete(g)?' done':'')
+   const prize=[...special].find(([id,item])=>item.goal===g.id)
+   row.innerHTML='<span>'+g.icon+'</span><div><strong>'+g.name+'</strong><small>'+g.task+'</small><progress max="'+g.target+'" value="'+count+'"></progress><small>'+count+' / '+g.target+(prize?' · 💎 '+catalog[prize[0]][0]:'')+'</small></div><button></button>'
+   let b=row.querySelector('button')
+   b.disabled=!ready(g);b.textContent=s.claimed.includes(g.id)?'✓':(ready(g)?'Cobrar ':'')+g.prize+' 🪙'
+   b.onclick=()=>{claim(g);draw()}
+   list.append(row)
+  }
+  list.scrollTop=scroll
+ }
+ $('claimAll').onclick=()=>{goals.forEach(claim);draw()}
+ draw();panel.showModal()
+}
+$('trophies').onclick=achievements
 s.gear??=[s.item,15,20,27]
 s.owned=[...new Set([...s.owned,0,15,20,27])]
 function clothes(gear){return '<g stroke="#355671" stroke-width="3.5" stroke-linejoin="round">'+gear.slice(0,3).map(i=>catalog[i][3]).join('')+'</g>'}
 let scene=-1
 function render(){
- if(!panel.open||!$('gender'))coat(s.gender)
+ if(!panel.open||!$('gender'))coat(s.gender||'f')
+ if(s.v.every(v=>v>=90))s.counts.perfect=1
+ badges()
  document.body.classList.toggle('sleep',s.sleep)
  $('name').textContent=s.name;pet.setAttribute('aria-label','Acariciar a '+s.name)
  $('shop').innerHTML=icon(6)+s.coins+'<b>+</b>'
@@ -120,7 +229,7 @@ let stroke,pose
 function cuddle(n,x,y){
  if(s.sleep)return say('Zzz…')
  const [phrase,sym,a,b]=cuddles[n]
- care(2,n===4?10:5,phrase);burst(x,y,sym)
+ tally('pets');care(2,n===4?10:5,phrase);burst(x,y,sym)
  pose?.cancel();pose=$('seal').animate(['none',a,b,a,'none'].map(transform=>({transform})),{duration:730,easing:'ease-in-out'})
 }
 pet.onpointerdown=e=>{
@@ -147,39 +256,46 @@ function menu(title,items){
 }
 $('name').onclick=profile
 function shop(tab=0){
- let pick=s.gear[tab]
+ let pick=tab===4?groups[4][0]:s.gear[tab]
+ const slot=()=>special.get(pick)?.slot??tab
  panel.className='store'
- panel.innerHTML='<div class="line"><strong>Tienda</strong><span id="bank"></span><button id="exit">Cerrar</button></div><div id="preview"><div class="backdrop"></div><svg viewBox="0 0 360 245"><use href="#model"/><g id="test"></g></svg></div><nav></nav><div class="grid"></div><button id="buy"></button>'
+ panel.innerHTML='<div class="line"><strong>Tienda</strong><span id="bank"></span><button id="exit">Cerrar</button></div><div id="preview"><div class="backdrop"></div><svg viewBox="0 0 360 245"><use href="#model"/><g id="test"></g></svg></div><nav></nav><div class="grid"></div><div id="requirement"></div><button id="buy"></button>'
  $('exit').onclick=()=>panel.close()
  const grid=panel.querySelector('.grid')
  slots.forEach((v,i)=>{
   let b=document.createElement('button');b.textContent=v;b.classList.toggle('chosen',tab===i);b.onclick=()=>shop(i);panel.querySelector('nav').append(b)
  })
  function preview(){
-  const gear=s.gear.slice();gear[tab]=pick
-  const scene=gear[3]-27,owned=s.owned.includes(pick),price=catalog[pick][2]
+  const gear=s.gear.slice();gear[slot()]=pick
+  const scene=gear[3]-27,owned=s.owned.includes(pick),price=catalog[pick][2],using=pick===s.gear[slot()]
   $('bank').textContent='🪙 '+s.coins
   $('test').innerHTML=clothes(gear)
   paint($('preview'),scene);panel.querySelector('.backdrop').innerHTML=landscape(scene)
   for(const b of grid.children){
    const id=Number(b.dataset.id)
    b.classList.toggle('pick',id===pick)
-   b.querySelector('small').textContent=id===s.gear[tab]?'En uso':s.owned.includes(id)?'En propiedad':catalog[id][2]+' 🪙'
+   b.querySelector('small').textContent=s.gear.includes(id)?'En uso':s.owned.includes(id)?'En propiedad':(unlocked(id)?'':'🔒 ')+catalog[id][2]+' 🪙'
   }
-  $('buy').textContent=pick===s.gear[tab]?'En uso ✓':owned?'Usar':price>s.coins?'Faltan '+(price-s.coins)+' monedas · Ve a pescar':'Comprar y usar · '+price+' 🪙'
-  $('buy').disabled=pick===s.gear[tab]||(!owned&&price>s.coins)
+  const locked=!owned&&!unlocked(pick)
+  if(tab===4){
+   const g=goals.find(g=>g.id===special.get(pick).goal)
+   $('requirement').textContent=locked?'🔒 '+g.task+' · '+g.read()+'/'+g.target:'✓ '+g.name+' · '+slots[slot()]
+  }
+  $('buy').textContent=using?'En uso ✓':locked?'Ver logros':owned?'Usar':price>s.coins?'Faltan '+(price-s.coins)+' monedas':'Comprar y usar · '+price+' 🪙'
+  $('buy').disabled=using||(!locked&&!owned&&price>s.coins)
  }
- for(let i=starts[tab];i<starts[tab+1];i++){
+ for(const i of groups[tab]){
   const [name,symbol]=catalog[i],b=document.createElement('button')
   b.dataset.id=i;b.innerHTML='<span>'+symbol+'</span>'+name+'<small></small>'
   b.onclick=()=>{pick=i;preview()};grid.append(b)
  }
  $('buy').onclick=()=>{
   if(!s.owned.includes(pick)){
+   if(!unlocked(pick)){panel.close();achievements();return}
    if(s.coins<catalog[pick][2])return
    s.coins-=catalog[pick][2];s.owned.push(pick)
   }
-  s.gear[tab]=pick;s.item=s.gear[0];render();preview();say('¡Me encanta!')
+  s.gear[slot()]=pick;s.item=s.gear[0];render();preview();say('¡Me encanta!')
  }
  preview();if(!panel.open)panel.showModal()
 }
@@ -221,12 +337,12 @@ function serve(){
    const ok=moveFood();cancelDrag()
    if(!ok){$('hint').textContent='Mantén pulsado y suelta en la boca';return}
    tick();if(s.coins<c)return
-   s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e)
+   tally('meals');if(!s.flavors.includes(name))s.flavors.push(name);s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e)
    closeTray();care(0,f,'¡Ñam! +'+f+' de comida');burst(ev.clientX,ev.clientY,'✨')
    $('seal').animate([{transform:'scale(1)'},{transform:'scale(1.05,.94)'},{transform:'scale(1)'}],{iterations:3,duration:280})
   }
   b.onpointercancel=b.onlostpointercapture=ev=>{if(drag?.id===ev.pointerId)cancelDrag()}
-  b.onclick=ev=>{if(ev.detail===0&&ev.pointerType!=='touch'&&ev.pointerType!=='mouse')menu('¿Dar '+name+'?',[['Sí',()=>{if(c<=s.coins){s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e);closeTray();care(0,f,'¡Ñam!')}}]])}
+  b.onclick=ev=>{if(ev.detail===0&&ev.pointerType!=='touch'&&ev.pointerType!=='mouse')menu('¿Dar '+name+'?',[['Sí',()=>{if(c<=s.coins){tally('meals');if(!s.flavors.includes(name))s.flavors.push(name);s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e);closeTray();care(0,f,'¡Ñam!')}}]])}
   tray.querySelector('.foods').append(b)
  })
 }
@@ -246,7 +362,10 @@ $('bell').onclick=()=>{closeTray();tick();alertsPanel()}
 document.querySelector('footer').onclick=e=>{
  let i=[...e.currentTarget.children].indexOf(e.target.closest('button'));if(i<0)return
  tick()
- if(i===3){s.sleep=!s.sleep;render();say(s.sleep?'Zzz… ☾':'¡Buenos días!');return}
+ if(i===3){
+  if(!s.sleep)s.napStart=s.v[3]
+  else if(s.v[3]-s.napStart>=30)tally('naps')
+  s.sleep=!s.sleep;render();say(s.sleep?'Zzz… ☾':'¡Buenos días!');return}
  if(s.sleep)return say('¡Despiértame primero!')
  if(i===0)serve()
  if(i===1)bath()
@@ -268,24 +387,31 @@ function coat(kind){
 }
 function profile(){
  closeTray()
- let kind=s.gender
- panel.innerHTML='<h2>Mi foquita</h2><label>Nombre<input id="nick" maxlength="10" autocomplete="off"></label><svg class="portrait" viewBox="0 0 360 245"><use href="#model"/></svg><strong>Género</strong><div id="gender"><button data-kind="f">♀ Hembra</button><button data-kind="m">♂ Macho</button></div><p id="description"></p><button id="cancel">Cancelar</button><button class="primary" id="save">Guardar</button>'
- $('nick').value=s.name
+ const first=!coats[s.gender]
+ let kind=first?null:s.gender
+ panel.className='profile'
+ panel.innerHTML='<h2>'+(first?'¡Hola! ¿Cómo me llamo?':'Mi foquita')+'</h2><label>Nombre<input id="nick" placeholder="Escribe un nombre" maxlength="10" autocomplete="off" required></label><svg class="portrait" viewBox="0 0 360 245"><use href="#model"/></svg><strong>Género</strong><div id="gender"><button data-kind="f">♀ Hembra</button><button data-kind="m">♂ Macho</button></div><p id="description" aria-live="polite"></p><button id="cancel">Cancelar</button><button class="primary" id="save">'+(first?'Empezar a jugar':'Guardar')+'</button>'
+ $('nick').value=first&&s.name==='Nubi'?'':s.name
+ $('cancel').hidden=first
  function draw(){
-  coat(kind)
-  $('description').textContent=kind==='m'?'Pelaje azul glaciar con motas':kind==='f'?'Pelaje rosa perla con un corazón':'Elige un aspecto o conserva el original'
+  coat(kind||'f')
+  $('description').textContent=kind==='m'?'Pelaje azul glaciar con motas':kind==='f'?'Pelaje rosa perla con un corazón':'Elige hembra o macho para empezar'
   for(const b of $('gender').children)b.setAttribute('aria-pressed',String(kind===b.dataset.kind))
+  $('save').disabled=!kind||!$('nick').value.trim()
  }
+ $('nick').oninput=draw
  for(const b of $('gender').children)b.onclick=()=>{kind=b.dataset.kind;draw()}
  $('save').onclick=()=>{
-  s.gender=kind;s.name=$('nick').value.trim()||s.name
-  panel.close();render();say('¡Así me gusta! ♥')
+  const name=$('nick').value.trim()
+  if(!kind||!name)return
+  s.gender=kind;s.name=name
+  panel.close();render();say(first?'¡Vamos a jugar! ♥':'¡Así me gusta! ♥')
  }
  $('cancel').onclick=()=>panel.close()
- panel.addEventListener('close',()=>coat(s.gender),{once:true})
+ panel.oncancel=e=>{if(first)e.preventDefault()}
+ panel.addEventListener('close',()=>{panel.oncancel=null;coat(s.gender)},{once:true})
  draw();panel.showModal()
 }
-
 // Baño por zonas, en coordenadas relativas al cuerpo.
 const patches=[[24,36],[44,23],[62,36],[34,75],[58,75]]
 let wash=null
@@ -364,7 +490,7 @@ function cleanSpot(i){
  if(!wash.phase){
   wash.phase=1;wash.done.clear();bathStep()
  }else{
-  closeTray();tick();care(1,55,s.gender==='m'?'¡Qué fresquito!':'¡Qué fresquita!')
+  closeTray();tick();tally("baths");care(1,55,s.gender==='m'?'¡Qué fresquito!':'¡Qué fresquita!')
   burst(innerWidth/2,innerHeight*.6,'✨',10)
  }
 }
@@ -376,7 +502,6 @@ const games=[
  ['🎵','Eco polar','Mira qué animales se iluminan y repite la secuencia en orden. Cada ronda añade un paso.',0],
  ['🌊','Surf entre hielos','Arrastra a Nubi de lado a lado. Recoge estrellas y evita los témpanos. Tienes tres vidas.',30]
 ]
-s.best??=[0,0,0,0]
 let session=null
 function arcade(){
  panel.className='arcade'
@@ -413,6 +538,10 @@ function startGame(i){
   const record=g.score>s.best[i]
   s.best[i]=Math.max(s.best[i],g.score)
   let coins=Math.min(45,g.score+(i===1&&g.score===18?6:0))
+  if(g.score>0)tally('games')
+  if(g.score>=12)tally('wins')
+  if(i===3)tally('stars',g.score)
+  tally('earned',coins)
   s.coins+=coins;s.v[3]=Math.max(0,s.v[3]-6)
   care(2,Math.min(35,6+g.score),'¡Otra partida!')
   menu(result,[['Volver a jugar',()=>startGame(i)],['Más juegos',arcade]])
@@ -548,5 +677,6 @@ function surfGame(g){
  g.frame=requestAnimationFrame(frame)
 }
 tick();say()
+if(!coats[s.gender])profile()
 setInterval(()=>{tick();if(!pet.classList.contains('happy'))say()},15000)
 document.addEventListener('visibilitychange',()=>{tick();say()})

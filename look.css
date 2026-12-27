@@ -126,3 +126,40 @@ dialog a{color:#196493}
 #surfer:before{content:'';position:absolute;bottom:-6%;width:116%;left:-8%;height:26%;border-radius:100%;background:#ffbe50;border:2px solid #cb6641;z-index:-1}
 .drop{font-size:min(9vw,39px,8dvh)}
 @media(max-height:500px){#arena:not([hidden]){padding:5px;gap:5px}#arena.mode1 #board{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:4px}#guide{padding:4px}#arena .scoreline span{padding:2px 6px}}
+header{gap:7px}
+#name{min-width:0;flex:1}
+#stats{flex:0 0 100%}
+#trophies,#bell{position:relative;padding:9px 10px}
+#trophies.ready:after{content:'';position:absolute;right:-2px;top:-2px;border-radius:50%;background:#ff4673;border:2px solid white;width:11px;height:11px}
+.profile .primary:disabled{opacity:.52}
+.profile h2{font-size:22px}
+.profile input{font-size:17px}
+.store nav button{min-width:0;font-size:clamp(10px,3vw,13px)}
+.store nav button:last-child{background:linear-gradient(140deg,#493291,#8744ae);color:white}
+.store nav button.chosen:last-child{outline:2px solid #ffc154}
+.store:has(nav .chosen:last-child) .grid button{background:#f5eaff;color:#56318a}
+.store:has(nav .chosen:last-child) .grid button.pick{border-color:#a66ddf;background:#fff2c9}
+.store .grid button{min-width:0;overflow-wrap:anywhere;padding:7px 3px}
+#requirement:not(:empty){padding:8px 0 0;color:#63348b;font-size:13px}
+dialog.store{overflow:auto}
+.magic{animation:aura 1.8s infinite alternate;filter:drop-shadow(0 0 4px #f7bcff)}
+@keyframes aura{to{filter:drop-shadow(0 0 8px #ffe65a) brightness(1.14)}}
+dialog.achievements{width:min(95vw,460px);padding:16px;overflow:hidden}
+.achievements .line strong{font-size:21px}
+.achievements button{margin:0;padding:10px;font-size:13px;border-radius:14px}
+.summary{margin:14px 0;font-size:15px}
+.summary button,.task button:enabled{background:#ffda82}
+.summary button:disabled{background:#c9efef;box-shadow:none}
+#tasks{display:grid;gap:8px;overflow:auto;max-height:calc(86dvh - 145px);overscroll-behavior:contain}
+.task{display:grid;align-items:center;grid-template-columns:32px 1fr auto;gap:8px;text-align:left;background:white;border-radius:18px;padding:12px 9px;font-size:14px}
+.task>span{font-size:26px}
+.task small{display:block;color:#56748b;line-height:1.35;font-size:12px;margin:3px 0}
+.task progress{width:100%;height:9px;display:block;margin:6px 0;accent-color:#18a7dc;border:none;border-radius:6px;overflow:hidden}
+.task progress::-webkit-progress-bar{background:#dcebf4}
+.task progress::-webkit-progress-value{background:#39b6e4;border-radius:6px}
+.task.done{background:#dcf7ee}
+.task.done progress::-webkit-progress-value{background:#23bb94}
+.task button{max-width:80px;padding:8px;font-size:12px}
+.task button:disabled{background:transparent;box-shadow:none;color:#56748b}
+@media(max-width:365px){header{gap:4px}#trophies,#bell{padding:9px}#shop{font-size:13px}#name{font-size:19px}.task{grid-template-columns:24px 1fr auto;gap:5px}.task>span{font-size:21px}.store nav{gap:3px}}
+@media(max-height:520px) and (orientation:landscape){#stats{flex:0 1 40%}}
