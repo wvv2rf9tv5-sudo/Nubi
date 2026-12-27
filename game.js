@@ -238,8 +238,7 @@ function render(){
   footer.dataset.sleep=s.sleep
   footer.innerHTML=['Comer','Baño','Jugar',s.sleep?'Despertar':'Dormir'].map((a,i)=>'<button style="background:'+['#ffda82','#93edff','#ffacc0','#ccbcff'][i]+'">'+icon(i)+a+'</button>').join('')
  }
- try{localStorage.nubi1=JSON.stringify(s)}catch{}
- queueBackup();updateAlerts(s)
+ if(persistGame()){queueBackup();updateAlerts(s)}
 }
 function tick(){
  evolve(s,Date.now())

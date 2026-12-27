@@ -25,12 +25,15 @@ function newWorld(){
   home:false,room:[1,0,0,0],bought:[1],friends:[],pal:-1,trip:null,visits:[0,0,0],events:[],play:0}
 }
 let prizeStart
+function initRooms(world){
+ world.currentRoom??=0
+ world.extraRooms??=Array.from({length:3},()=>[1,0,0,0])
+}
 function setupWorld(){
  prizeStart=catalog.length
  prizes.forEach(([name,emoji],i)=>catalog.push([name,emoji,0,hat(emoji,['#ffbabc','#426aab','#89dff6','#ff827d','#6654b9','#e95382','#ffb737','#ed732f','#289a79','#d69eea'][i])]))
  s.world??=newWorld()
- s.world.currentRoom??=0
- s.world.extraRooms??=Array.from({length:3},()=>[1,0,0,0])
+ initRooms(s.world)
  $('hub').onclick=hub
  $('friend').onclick=playPal
 }

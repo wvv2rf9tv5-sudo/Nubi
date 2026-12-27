@@ -47,7 +47,7 @@ function scheduleSync(times){
    await call(server,token,{endpoint:sub.endpoint,times})
    s.syncError=false
   }catch{s.syncError=true}
-  localStorage.nubi1=JSON.stringify(s)
+  persistGame()
  })
 }
 async function call(server,id,data){

@@ -32,21 +32,70 @@ function statusCloud(msg){
  statusText=msg
  if($('cloudStatus'))$('cloudStatus').textContent=msg
 }
+// Cada restauración invalida las escrituras pendientes de otras pestañas.
+function currentGame(){
+ const disk=JSON.parse(localStorage.nubi1||'null')
+ return !disk||disk.restoreId===s.restoreId
+}
+function persistGame(){
+ try{
+  if(!currentGame()){clearTimeout(pending);return false}
+  localStorage.nubi1=JSON.stringify(s)
+  return true
+ }catch{return false}
+}
+const previewOpen=()=>panel.open&&!!$('restoreNow')?.isConnected
 function previewSave(text,connection=null){
  const p=readSave(text)
- pageWorld('Recuperar','<p id="details"></p><p>Se sustituirá la partida de este dispositivo. Podrás volver a la anterior desde Guardado. '+(connection?'Se vinculará esta copia automática.':'Se desvinculará la copia automática.')+'</p>',cloudPage)
+ clearTimeout(pending)
+ pageWorld('Recuperar','<p id="details"></p><p>Se sustituirá la partida de este dispositivo. '+(s.gender?'Podrás volver a la anterior desde Guardado. ':'')+(connection?'Se vinculará esta copia automática.':link?'Se desvinculará la copia automática. Conserva antes la clave de recuperación.':'')+'</p><p id="restoreStatus" role="status"></p>',cloudPage)
  $('details').textContent=p.name+' · '+p.coins+' monedas · '+new Date(p.time).toLocaleString('es')
- option('Recuperar esta partida',()=>{
-  if(busy)return cloudPage('Espera a que termine el envío.')
+ const button=option('Recuperar esta partida',()=>{
+  const message=$('restoreStatus')
+  if(busy){message.textContent='Hay un envío en curso. Espera unos segundos y vuelve a pulsar.';return}
+  button.disabled=true
+  clearTimeout(pending)
+  const before=s,changes=[]
+  function storeChecked(k,value){
+   const old=localStorage[k]
+   localStorage[k]=value
+   changes.push([k,old])
+   if(localStorage[k]!==value)throw Error('storage')
+  }
   try{
-   if(s.gender)localStorage.nubiUndo=snapshot()
-   clearTimeout(pending);setLink(connection)
-   const result={...s}
+   if(!currentGame()){
+    message.textContent='Otra ventana ha recuperado una partida. Abre Nubi de nuevo para verla.'
+    return
+   }
+   const result={...before}
    for(const k of portableFields)delete result[k]
-   Object.assign(result,p);localStorage.nubi1=JSON.stringify(result)
-   location.reload()
-  }catch{cloudPage('No hay espacio para recuperar la partida.')}
+   Object.assign(result,p,{restoreId:crypto.randomUUID()})
+   initRooms(result.world)
+   evolve(result,Date.now())
+   if(before.gender)storeChecked('nubiUndo',snapshot())
+   storeChecked('nubiCloud',JSON.stringify(connection))
+   storeChecked('nubi1',JSON.stringify(result))
+   // El siguiente guardado, incluso al pasar a segundo plano, ya usa la copia elegida.
+   s=result
+  }catch{
+   for(const [key,old] of changes.reverse()){
+    try{if(old===undefined)delete localStorage[key];else localStorage[key]=old}catch{}
+   }
+   button.disabled=false
+   message.textContent='No se pudo guardar en este dispositivo. Comprueba el espacio disponible y los permisos de almacenamiento.'
+   return
+  }
+  link=connection;conflict=false;lastChange=changeKey()
+  statusText=connection?'Última copia · '+new Date(connection.at).toLocaleString('es'):''
+  button.remove();panel.oncancel=null;panel.close()
+  previous='';scene=-1;currentCoat=null
+  render()
+  say('¡Partida recuperada! ✓')
+  pageWorld('Partida recuperada','<p id="loadedGame" role="status"></p><p>Las necesidades se han actualizado según el tiempo transcurrido.</p>',null)
+  $('loadedGame').textContent=s.name+' · '+s.coins+' monedas · '+stages[phaseAt(s,s.time)].label
+  option('Continuar jugando',()=>panel.close())
  })
+ button.id='restoreNow'
 }
 async function exportSave(share){
  const file=new File([snapshot()],'Nubi-'+today()+'.json',{type:'application/json'})
@@ -57,7 +106,7 @@ async function exportSave(share){
  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function cloudPage(note=''){
- pageWorld('Guardado','<p id="cloudStatus" role="status"></p><h3>Archivos · iCloud Drive</h3><p>Elige Compartir → Guardar en Archivos → iCloud Drive. Guarda el archivo en privado. La copia manual contiene tu partida sin cifrar.</p>',s.gender?hub:profile)
+ pageWorld('Guardado','<small>Guardado · v10</small><p id="cloudStatus" role="status"></p><h3>Archivos · iCloud Drive</h3><p>Elige Compartir → Guardar en Archivos → iCloud Drive. Guarda el archivo en privado. La copia manual contiene tu partida sin cifrar.</p>',s.gender?hub:profile)
  if(!s.gender){$('exitWorld').onclick=profile;panel.oncancel=e=>{e.preventDefault();profile()}}
  $('cloudStatus').textContent=note||statusText||(link?'Última copia · '+new Date(link.at).toLocaleString('es'):'Guardado automático solo en este dispositivo.')
  if(s.gender){
@@ -73,8 +122,8 @@ function cloudPage(note=''){
  if(localStorage.nubiUndo)option('Ver partida anterior',()=>{try{previewSave(localStorage.nubiUndo)}catch{cloudPage('Copia anterior no disponible.')}})
  panel.insertAdjacentHTML('beforeend','<h3>Nube automática</h3>')
  if(link){
-  option('Guardar ahora',()=>uploadSave(),busy||conflict)
-  option('Ver copia remota',()=>retrieve(link),busy)
+  option('Guardar ahora',()=>uploadSave(),conflict)
+  option('Ver copia remota',()=>retrieve(link))
   option('Ver clave de recuperación',()=>showKey(link))
   option('Desvincular este móvil',()=>{clearTimeout(pending);setLink(null);cloudPage()},busy)
   option('Eliminar copia remota',()=>{
@@ -126,8 +175,8 @@ async function remote(c,action,text){
  return data
 }
 async function retrieve(c){
- if(busy)return
- busy=true;statusCloud('Buscando partida…')
+ if(busy)return statusCloud('Espera a que termine el envío y vuelve a pulsar.')
+ clearTimeout(pending);busy=true;statusCloud('Buscando partida…')
  try{
   const data=await remote(c,'read')
   if($('cloudStatus'))previewSave(data.text,{...c,rev:data.rev,at:data.at})
@@ -136,12 +185,15 @@ async function retrieve(c){
 }
 function changeKey(){return JSON.stringify({...portable(s),time:0,v:[],low:[],weight:0})}
 async function uploadSave(c=link){
- if(!c||busy||conflict)return
+ if(busy)return statusCloud('Hay una operación en curso. Espera unos segundos.')
+ if(!c||conflict||previewOpen())return
+ if(!currentGame())return statusCloud('Otra ventana recuperó una partida. Vuelve a abrir Nubi.')
  busy=true;clearTimeout(pending);statusCloud('Guardando…')
  try{
   const mark=changeKey(),text=snapshot()
   readSave(text)
   const data=await remote(c,'write',text)
+  if(!currentGame())return
   c.rev=data.rev;c.at=data.at;setLink(c);lastChange=mark
   statusCloud('Guardado en la nube · '+new Date(c.at).toLocaleString('es'))
  }catch(e){
@@ -150,7 +202,7 @@ async function uploadSave(c=link){
  }finally{busy=false}
 }
 function queueBackup(){
- if(!link||busy||conflict||!s.gender)return
+ if(!link||busy||conflict||!s.gender||previewOpen())return
  if(lastChange===changeKey()&&Date.now()-link.at<300000)return
  clearTimeout(pending);pending=setTimeout(()=>uploadSave(),1800)
 }
