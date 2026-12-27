@@ -306,18 +306,18 @@ function bath(){
   if(!e.isPrimary||wash.id!==null)return
   tool.setPointerCapture(e.pointerId)
   wash.id=e.pointerId;wash.x=e.clientX;wash.y=e.clientY
-  wash.timer=setTimeout(()=>{
    const obj=document.createElement('div')
    obj.id='washTool';obj.textContent=wash.phase?'🚿':'🧽'
    main.append(obj);wash.obj=obj;moveBath()
-  },150)
  }
  tool.onpointermove=e=>{
   if(wash?.id!==e.pointerId)return
   wash.x=e.clientX;wash.y=e.clientY;moveBath()
  }
  tool.onpointerup=tool.onpointercancel=tool.onlostpointercapture=e=>{
-  if(wash?.id===e.pointerId)releaseBath()
+  if(wash?.id!==e.pointerId)return
+  if(e.type==="pointerup"){wash.x=e.clientX;wash.y=e.clientY;moveBath()}
+  releaseBath()
  }
  tool.onclick=e=>{
   if(e.detail===0&&!e.pointerType&&wash){
@@ -335,7 +335,7 @@ function bathStep(){
 }
 function releaseBath(){
  if(!wash)return
- clearTimeout(wash.timer);wash.obj?.remove();wash.obj=null;wash.id=null
+ wash.obj?.remove();wash.obj=null;wash.id=null
 }
 function endBath(){
  if(!wash)return
