@@ -184,7 +184,7 @@ function achievements(){
   list.scrollTop=scroll
  }
  $('claimAll').onclick=()=>{goals.forEach(claim);draw()}
- draw();panel.showModal()
+ draw();if(!panel.open)panel.showModal()
 }
 $('trophies').onclick=achievements
 s.gear??=[s.item,15,20,27]
@@ -194,7 +194,7 @@ let scene=-1
 function render(){
  if(!panel.open||!$('gender'))coat(s.gender||'f')
  if(s.v.every(v=>v>=90))s.counts.perfect=1
- healthView()
+ worldView();healthView()
  badges()
  document.body.classList.toggle('sleep',s.sleep)
  $('name').textContent=s.name;pet.setAttribute('aria-label','Acariciar a '+s.name)
@@ -218,7 +218,7 @@ function render(){
   footer.innerHTML=['Comer','Baño','Jugar',s.sleep?'Despertar':'Dormir'].map((a,i)=>'<button style="background:'+['#ffda82','#93edff','#ffacc0','#ccbcff'][i]+'">'+icon(i)+a+'</button>').join('')
  }
  try{localStorage.nubi1=JSON.stringify(s)}catch{}
- updateAlerts(s)
+ queueBackup();updateAlerts(s)
 }
 function tick(){
  evolve(s,Date.now())
@@ -228,7 +228,7 @@ let timeout
 const needs=['¡Tengo hambre!','¿Me das un baño?','Necesito mimos…','¡Qué sueño!']
 function say(msg){
  clearTimeout(timeout)
- $('msg').innerHTML=msg||(s.sick?'¡Necesito medicina!':s.sleep?'Zzz… ☾':Math.min(...s.v)<20?needs[s.v.indexOf(Math.min(...s.v))]:'¡Hola! <b>♥</b>')
+ $('msg').innerHTML=msg||(s.sick?'¡Necesito medicina!':s.sleep?'Zzz… ☾':Math.min(...s.v)<20?needs[s.v.indexOf(Math.min(...s.v))]:traits[s.world.trait][2])
  if(msg)timeout=setTimeout(()=>say(),2600)
 }
 let reaction
@@ -265,7 +265,7 @@ function cuddle(n,x,y){
  const [phrase,sym,a,b]=cuddles[n]
  if(!s.gestures.includes(n))s.gestures.push(n)
  if(n===5)tally('hugs')
- tally('pets');care(2,n>=4?10:5,phrase);burst(x,y,sym,n>=5?9:5)
+ tally('pets');bond('mimos',1);care(2,n>=4?10:5,phrase);burst(x,y,sym,n>=5?9:5)
  if(n>=5){
   const ring=document.createElement('div')
   ring.className='ripple';ring.style.left=x+'px';ring.style.top=y+'px';main.append(ring)
@@ -338,7 +338,7 @@ function shop(tab=0){
   $('buy').innerHTML=using?'En uso ✓':locked?'Ver logros':owned?'Usar':price>s.coins?'Faltan '+(price-s.coins)+' monedas':'Comprar y usar · '+price+' '+coin
   $('buy').disabled=using||(!locked&&!owned&&price>s.coins)
  }
- for(const i of groups[tab]){
+ for(const i of groups[tab].concat(tab===0?s.owned.filter(i=>i>=prizeStart):[])){
   const [name,symbol]=catalog[i],b=document.createElement('button')
   b.dataset.id=i;b.innerHTML='<span>'+symbol+'</span>'+name+'<small></small>'
   b.onclick=()=>{pick=i;preview()};grid.append(b)
@@ -370,8 +370,8 @@ function serve(){
  tray.innerHTML='<div class="line"><button aria-label="Anterior">‹</button><strong>Menú '+(page+1)+'/3 · '+s.coins+' '+coin+'</strong><button aria-label="Siguiente">›</button><button>Cerrar</button></div><p id="hint">Mantén pulsado y arrastra hasta mi boca</p><div class="foods"></div>'
  tray.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cancelDrag();if(i===2)return closeTray();page=(page+(i?1:2))%3;serve()})
  foods.slice(page*3,page*3+3).forEach(food=>{
-  const [name,sym,f,j,e,c]=food,b=document.createElement('button')
-  b.innerHTML='<span>'+sym+'</span>'+name+'<small>🐟+'+f+' ♥+'+j+' ⚡+'+e+'</small><b>'+(c?c+' '+coin:'Gratis')+'</b>'
+  const [name,sym,f,j,e,price]=food,free=s.world.food[foods.indexOf(food)],c=free?0:price,b=document.createElement('button')
+  b.innerHTML='<span>'+sym+'</span>'+name+'<small>🐟+'+f+' ♥+'+j+' ⚡+'+e+'</small><b>'+(c?c+' '+coin:free?'Gratis × '+free:'Gratis')+'</b>'
   b.onpointerdown=ev=>{
    if(!ev.isPrimary||drag)return
    if(c>s.coins){$('hint').textContent='Faltan monedas. ¡Pesca o elige la sardina!';return}
@@ -415,7 +415,7 @@ document.querySelector('footer').onclick=e=>{
  tick()
  if(i===3){
   if(!s.sleep)s.napStart=s.v[3]
-  else if(s.v[3]-s.napStart>=30)tally('naps')
+  else if(s.v[3]-s.napStart>=30){tally('naps');bond('siestas',6)}
   s.sleep=!s.sleep;render();say(s.sleep?'Zzz… ☾':'¡Buenos días!');return}
  if(s.sleep)return say('¡Despiértame primero!')
  if(i===0)serve()
@@ -462,7 +462,8 @@ function profile(){
  $('cancel').onclick=()=>panel.close()
  panel.oncancel=e=>{if(first)e.preventDefault()}
  panel.addEventListener('close',()=>{panel.oncancel=null;coat(s.gender)},{once:true})
- draw();panel.showModal()
+ if(first)option('☁️ Recuperar partida',()=>{panel.oncancel=null;cloudPage()})
+ draw();if(!panel.open)panel.showModal()
 }
 // Baño por zonas, en coordenadas relativas al cuerpo.
 const patches=[[24,36],[44,23],[62,36],[34,75],[58,75]]
@@ -542,7 +543,7 @@ function cleanSpot(i){
  if(!wash.phase){
   wash.phase=1;wash.done.clear();bathStep()
  }else{
-  closeTray();tick();tally("baths");care(1,55,s.gender==='m'?'¡Qué fresquito!':'¡Qué fresquita!')
+  closeTray();tick();tally("baths");bond("baños",5);care(1,55,s.gender==='m'?'¡Qué fresquito!':'¡Qué fresquita!')
   burst(innerWidth/2,innerHeight*.6,'✨',10)
  }
 }
@@ -592,7 +593,7 @@ function startGame(i){
   const record=g.score>s.best[i]
   s.best[i]=Math.max(s.best[i],g.score)
   let coins=Math.min(45,g.score+(i===1&&g.score===18?6:0))
-  if(g.score>0)tally('games')
+  if(g.score>0){tally('games');bond('juegos',3)}
   if(g.score>=12)tally('wins')
   if(i===3)tally('stars',g.score)
   const before=s.weight
@@ -858,7 +859,7 @@ function jumpGame(g){
  update();g.frame=requestAnimationFrame(frame)
 }
 
-tick();say()
+setupWorld();tick();say()
 if(!coats[s.gender])profile()
 setInterval(()=>{tick();if(!pet.classList.contains('happy'))say()},15000)
 document.addEventListener('visibilitychange',()=>{tick();say()})

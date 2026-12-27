@@ -216,3 +216,42 @@ main:not(.feeding) #pet{width:min(calc(91vw * var(--size)),calc(52dvh * var(--si
 #jumpHelp{position:absolute;top:15%;width:100%;text-align:center;animation:bob 1s infinite alternate}
 @media(max-height:750px){#life{padding:5px 10px}header{gap:5px}main:not(.feeding) #pet{width:min(calc(91vw * var(--size)),calc(48dvh * var(--size)))}}
 @media(max-height:520px) and (orientation:landscape){header{flex-wrap:wrap}#life{max-width:360px;order:4;margin:auto}#stats{flex:1}main:not(.feeding) #pet{width:42dvh}#weightTag{bottom:17%}#arena.mode4 #board{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);padding:4px}#arena.mode4 #board button{width:12dvh}#arena.mode5 .scope,.quiz{gap:9px}#options{gap:8px}}
+#hub{position:relative;padding:9px}
+#hub.ready:after{content:'';position:absolute;right:-2px;top:-2px;width:10px;height:10px;border:2px solid white;background:#fc5786;border-radius:100%}
+#sky,#room{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#sky.Amanecer{background:linear-gradient(#ffab7970,#ffe59455,transparent)}
+#sky.Atardecer{background:linear-gradient(#793dad88,#ff887a77,transparent)}
+#sky.Noche{background:linear-gradient(#172459cc,#12205744)}
+#sky i{position:absolute;top:-4%;color:#fff9;animation:falling linear infinite}
+@keyframes falling{to{transform:translate(-3vw,110dvh)}}
+#room,.indoors #sky{display:none}
+.indoors #room{display:block;background:repeating-linear-gradient(90deg,#ffffff22 0 5vw,transparent 5vw 10vw),linear-gradient(#ffd5ae,#fff1ce 63%,#fff 63% 65%,#e1ac88 65%,#fbca98)}
+#room span{position:absolute;font-size:min(14vw,8dvh)}
+#room span:first-child{bottom:22%;left:46%;z-index:1;font-size:4vh}
+#room span:nth-child(2){left:1%;bottom:35%}
+#room span:nth-child(3){right:5%;bottom:23%}
+#room span:nth-child(4){right:7%;top:33%}
+.indoors #rock{background:var(--bed);border:7px solid #fff9;box-shadow:0 10px #ba7874,0 16px #ab826740}
+#friend{position:absolute;right:4%;bottom:31%;font-size:min(12vw,7dvh);z-index:1;padding:3px;box-shadow:none;background:transparent;animation:bob 1.7s alternate infinite}
+.feeding #friend,.feeding #room span{display:none}
+dialog.world{max-height:87dvh;overflow:auto;padding:0 14px 20px;overscroll-behavior:contain}
+.world .line{position:sticky;top:0;background:#effaff;z-index:2;padding:8px 0;font-size:18px}
+.world .line button{padding:9px;font-size:14px}
+.world .line #exitWorld{width:38px;font-size:22px;padding:5px}
+.world p{font-size:14px;line-height:1.45}
+.world button:disabled{opacity:.62;box-shadow:none}
+.world button{font-size:15px;margin:5px 3px;padding:12px}
+.world progress{width:85%;accent-color:#e45284}
+.world h3{margin:14px auto 4px}
+.world .big{font-size:66px}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:16px}
+#tiles button{background:linear-gradient(#fff,#daf5ff);padding:11px 1px;border:2px solid #fff;border-radius:20px}
+#tiles button:nth-child(4n+2),#tiles button:nth-child(4n+3){background:linear-gradient(#fff,#ffebcf)}
+#tiles span{display:block;font-size:32px;margin-bottom:3px}
+.memory{border:6px solid white;border-radius:22px;overflow:hidden;margin:12px 0}
+.memory svg{height:135px}
+.memory span{display:block;padding:9px;background:white;font-size:14px;overflow-wrap:anywhere}
+.world input,.world code{display:block;margin:10px auto;font-size:16px;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+.world code{background:white;padding:12px}
+@media(max-width:370px){#hub,#bell,#trophies{padding:7px}#shop{padding:5px}header{gap:4px}}
+@media(prefers-reduced-motion:reduce){#sky i,#friend{animation:none}}

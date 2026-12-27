@@ -12,6 +12,13 @@ export default {
   if(req.method==='GET')return new Response('Nubi · Servidor de avisos')
   if(req.headers.get('Origin')!==origin)return reply({},403)
   if(req.method==='OPTIONS')return new Response(null,{headers:cors})
+  if(new URL(req.url).pathname==='/save'){
+   if(req.method!=='POST'||req.headers.get('Content-Type')!=='application/json'||!(Number(req.headers.get('Content-Length'))<=95000))return reply({},400)
+   const data=await req.json().catch(()=>null)
+   if(!/^[a-zA-Z0-9+/]{43}=$/.test(data?.id)||!['read','write','delete'].includes(data.action)||!Number.isSafeInteger(data.rev))return reply({},400)
+   if(data.action==='write'&&(!/^[a-zA-Z0-9+/]{16}$/.test(data.iv)||typeof data.blob!=='string'||data.blob.length>94000||!/^[a-zA-Z0-9+/]+=*$/.test(data.blob)))return reply({},400)
+   return env.ALARMS.get(env.ALARMS.idFromName('save/'+data.id)).fetch('https://internal/save',{method:'POST',body:JSON.stringify(data)})
+  }
   if(req.method!=='POST'||req.headers.get('Content-Type')!=='application/json'||Number(req.headers.get('Content-Length'))>4096)return reply({},400)
   const data=await req.json().catch(()=>null)
   if(!/^[a-f0-9-]{36}$/.test(data?.id||''))return reply({},400)
@@ -23,6 +30,15 @@ export class Care{
  async fetch(req){
   const data=await req.json()
   return this.ctx.blockConcurrencyWhile(async()=>{
+   if(req.url==='https://internal/save'){
+    const old=await this.db.get('backup')
+    if(data.action==='read')return old?reply(old):reply({},404)
+    if(data.rev!==(old?.rev||0))return reply({},409)
+    if(data.action==='delete'){await this.db.delete('backup');return reply({rev:0})}
+    const rev=data.rev+1,at=Date.now()
+    await this.db.put('backup',{rev,at,blob:data.blob,iv:data.iv})
+    return reply({rev,at})
+   }
    if(data.remove){await this.db.deleteAlarm();await this.db.deleteAll();return reply({ok:true})}
    let keys=await this.db.get('keys')
    if(data.init){

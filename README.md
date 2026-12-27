@@ -86,3 +86,24 @@ De 23:00 a 08:00, según la hora local del dispositivo, las necesidades bajan al
 El tiempo con el juego cerrado se reparte entre las franjas diurnas y nocturnas. El crecimiento, los resfriados y el tiempo que llevan las barras por debajo del 20 % siguen usando horas reales.
 
 Si tienes desplegado el servidor de avisos opcional, actualiza el Worker para que acepte previsiones de más de 24 horas cuando Nubi duerme.
+
+## Mi mundo
+
+Entra con la brújula 🧭 junto al nombre. Elige entre cinco personalidades. Los cuidados favoritos dan el doble de vínculo y a los 25, 100, 300 y 750 corazones se abren cuatro reacciones. La siesta cuenta si recupera al menos 30 puntos. En Amigos puedes adoptar a Pipo, Lúa y Pinzas. Toca al acompañante cada 15 minutos para sumar alegría.
+
+En Mi casa puedes combinar camas, muebles, juguetes y adornos. Vuelve al mar desde ese menú. El cielo simula amanecer, día, atardecer y noche según la hora local del móvil. La lluvia y la nieve son del juego y no necesitan ubicación.
+
+Hay un cofre por día local, sin perder progreso si faltas. Los dos primeros grupos de siete cofres dan accesorios exclusivos. La comida gratis se usa primero en Comer. Las expediciones duran 1, 3 o 6 horas. Recoge el botín al volver y visita cada lugar tres veces para desbloquear su premio. Los regalos de temporada y cumpleaños se reclaman en Eventos. Equipa los premios desde Tienda → Cabeza. El álbum conserva los últimos 60 recuerdos con fecha, etapa y atuendo. Las ilustraciones se recrean con el modelo actual de la foca.
+
+## Nube
+
+Desde 🧭 → Guardado puedes hacer una copia sin servidor. En el iPhone pulsa Compartir copia → Guardar en Archivos y elige iCloud Drive. También puedes descargar el JSON y moverlo allí. El archivo incluye nombre y progreso sin cifrado. Guárdalo en privado y vuelve a exportar después de jugar. En otro móvil pulsa Recuperar partida en la bienvenida o Guardado → Abrir desde Archivos. Revisa nombre, monedas y fecha antes de aceptar. La opción Ver partida anterior permite deshacer el último reemplazo local.
+
+Para copias automáticas se necesita un servidor propio. [Despliega o actualiza el Worker de Nubi](https://deploy.workers.cloudflare.com/?url=https://github.com/wvv2rf9tv5-sudo/Nubi) con tu cuenta de Cloudflare. Si ya usas el servidor de avisos, actualiza el código del mismo Worker conservando su configuración y sus datos. Revisa los permisos, límites de almacenamiento y posibles costes. La ruta /save es pública, restringe el origen del navegador pero no impide que otros clientes consuman cuota. Configura límites de solicitudes en tu cuenta. No hace falta activar notificaciones.
+
+1. Pega la dirección https del Worker terminado en workers.dev en Guardado y pulsa Activar copia automática.
+2. Guarda por separado la dirección y la clave de recuperación en un gestor privado. No las publiques en GitHub. Sin la clave no podrás recuperar la partida. Quien tenga la clave y la dirección puede leer o borrar la copia.
+3. Los cambios se envían mientras juegas con conexión. Antes de cambiar de móvil, pulsa Guardar ahora y comprueba la hora de la última copia. En el otro móvil introduce dirección y clave, pulsa Buscar mi partida y confirma la recuperación.
+4. Si hay dos versiones, se detiene el envío. Guarda un archivo de la local antes de revisar la remota. No se combinan partidas. Desvincular conserva la copia del servidor. Eliminar copia remota conserva el juego local.
+
+El móvil cifra cada copia con AES-GCM antes de enviarla. El servidor guarda la última versión cifrada, identificador derivado de una clave aleatoria de 256 bits, vector de inicialización, fecha y revisión. La clave permanece en el dispositivo. Los permisos, las suscripciones de avisos y la configuración del servidor no viajan en la partida.

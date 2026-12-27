@@ -107,7 +107,7 @@ function removeMess(i){
  if(i>=s.messes)return
  const r=$('mess'+i).getBoundingClientRect()
  s.messes--;s.messRoll=Math.random();s.nextMess=s.time+intervalPoo(stages[phaseAt(s,s.time)])
- tally('cleanups')
+ tally('cleanups');bond('limpieza')
  s.v[1]=Math.min(100,s.v[1]+4)
  render();burst(r.left+20,r.top,'🫧',7);say('¡Todo limpio!')
 }
@@ -115,7 +115,7 @@ function medicate(){
  tick()
  if(!s.sick)return
  s.sick='';s.low.fill(0);s.safeUntil=s.time+3*HOUR;s.nextCold=s.time+illnessDelay()
- tally('cures');render();say('¡Ya estoy mejor!')
+ tally('cures');bond('cura',5);render();say('¡Ya estoy mejor!')
  burst(innerWidth/2,innerHeight*.55,'💗',10)
 }
 function healthPanel(){
@@ -143,10 +143,10 @@ function meal(state,amount){
 }
 function feed(food){
  tick()
- const [name,,f,j,e,c]=food
+ const [name,,f,j,e,price]=food,i=foods.indexOf(food),c=s.world.food[i]?0:price
  if(s.coins<c)return
  const excess=meal(s,f)
- tally('meals')
+ if(s.world.food[i])s.world.food[i]--;tally('meals');bond('comidas')
  if(!s.flavors.includes(name))s.flavors.push(name)
  s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e)
  closeTray();care(0,f,excess>.1?'¡Qué comilona! Peso ↑':'¡Ñam! +'+f+' de comida')
