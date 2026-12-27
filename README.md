@@ -14,7 +14,7 @@ Toca a Nubi para darle mimos, su nombre para cambiarlo y las monedas para ver lo
 
 - Pulsa las monedas para probar accesorios y paisajes. Puedes llevar un accesorio de cabeza, unas gafas y un collar a la vez. Solo se cobra la primera compra.
 - Toca la cabeza, el hocico, la barriga o la cola. Desliza un dedo por el pelaje para acariciar.
-- Pulsa Comer, mantén el dedo sobre un alimento y suéltalo en la boca. Los símbolos indican comida, alegría y energía. Los valores se limitan a 100. La sardina siempre es gratis.
+- Pulsa Comer, mantén el dedo sobre un alimento y suéltalo en la boca. Los símbolos indican comida, alegría y energía. Los valores se limitan a 100. La sardina siempre es gratis. El menú permanece abierto en la misma página hasta que pulses Cerrar.
 - Al bajar del 20 % verás cambios en la foquita, en la roca y en los indicadores. Toca la campana para ver todo lo que necesita.
 
 ## Avisos
@@ -36,15 +36,15 @@ La configuración está pensada para uso personal con la página de este reposit
 
 ## Perfil, baño y juegos
 
-Pulsa el nombre para editarlo y probar el pelaje rosa perla (hembra) o azul glaciar (macho). La primera vez tendrás que escribir el nombre y elegir el género para empezar. Cambiar el género conserva tus monedas, compras, récords y necesidades.
+Pulsa el nombre para editarlo (hasta 15 caracteres) y probar el pelaje rosa perla (hembra) o azul glaciar (macho). La primera vez tendrás que escribir el nombre y elegir el género para empezar. Cambiar el género conserva tus monedas, compras, récords y necesidades.
 
-En Baño, mantén pulsada la esponja y pásala por los cinco círculos. Levanta el dedo y arrastra la ducha por la espuma para recuperar hasta 55 puntos de higiene.
+En Baño, toca la esponja, suelta y frota los cinco círculos. Toca la ducha y desliza sobre la espuma para recuperar hasta 55 puntos de higiene. La herramienta sigue seleccionada entre pasadas. Las manchas se hacen más visibles al bajar la higiene.
 
 En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar, Surf entre hielos, Burbujas, Diana, Sumas del mar y Saltos. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
 
 ## Logros y tienda mítica
 
-Toca el trofeo para ver los 38 retos. Cuando hay premios disponibles aparece un punto rojo. Puedes cobrar las monedas de cada logro por separado o todas a la vez. Cada premio se cobra una sola vez. Las compras y los récords guardados cuentan. Los contadores nuevos empiezan desde esta actualización.
+Toca el trofeo para ver los 52 retos. Cuando hay premios disponibles aparece un punto rojo. Puedes cobrar las monedas de cada logro por separado o todas a la vez. Cada premio se cobra una sola vez. Las compras y los récords guardados cuentan. Los contadores nuevos empiezan desde esta actualización.
 
 En la tienda, abre Míticas para probar las piezas antes de conseguirlas. Cada una tiene un reto y un precio. Completar el reto habilita la compra aunque todavía no hayas cobrado el premio.
 
@@ -91,9 +91,9 @@ Si tienes desplegado el servidor de avisos opcional, actualiza el Worker para qu
 
 Entra con la brújula 🧭 junto al nombre. Elige entre cinco personalidades. Los cuidados favoritos dan el doble de vínculo y a los 25, 100, 300 y 750 corazones se abren cuatro reacciones. La siesta cuenta si recupera al menos 30 puntos. En Amigos puedes adoptar a Pipo, Lúa y Pinzas. Toca al acompañante cada 15 minutos para sumar alegría.
 
-En Mi casa puedes combinar camas, muebles, juguetes y adornos. Vuelve al mar desde ese menú. El cielo simula amanecer, día, atardecer y noche según la hora local del móvil. La lluvia y la nieve son del juego y no necesitan ubicación.
+En Mi casa tienes dormitorio, salón, cocina y sala de juegos. Selecciona la estancia y entra o decórala con 36 camas, muebles, juguetes y adornos. Puedes reutilizar cada compra en todas las estancias. Vuelve al mar desde ese menú. El cielo simula amanecer, día, atardecer y noche según la hora local del móvil. La lluvia y la nieve son del juego y no necesitan ubicación.
 
-Hay un cofre por día local, sin perder progreso si faltas. Los dos primeros grupos de siete cofres dan accesorios exclusivos. La comida gratis se usa primero en Comer. Las expediciones duran 1, 3 o 6 horas. Recoge el botín al volver y visita cada lugar tres veces para desbloquear su premio. Los regalos de temporada y cumpleaños se reclaman en Eventos. Equipa los premios desde Tienda → Cabeza. El álbum conserva los últimos 60 recuerdos con fecha, etapa y atuendo. Las ilustraciones se recrean con el modelo actual de la foca.
+Hay un cofre por día local, sin perder progreso si faltas. Los dos primeros grupos de siete cofres dan accesorios exclusivos. La comida gratis se usa primero en Comer. Las expediciones duran 1, 3 o 6 horas. Cada ruta cambia el paisaje y te lleva en velero hasta recoger el botín. Recoge el botín al volver y visita cada lugar tres veces para desbloquear su premio. Los regalos de temporada y cumpleaños se reclaman en Eventos. Equipa los premios desde Tienda → Cabeza. El álbum conserva los últimos 60 recuerdos con fecha, etapa y atuendo. Las ilustraciones se recrean con el modelo actual de la foca.
 
 ## Nube
 

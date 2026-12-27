@@ -11,8 +11,8 @@ footer{bottom:max(4dvh,env(safe-area-inset-bottom));gap:3%;align-items:stretch}f
 dialog{border:none;border-radius:30px;color:inherit;text-align:center;width:min(90%,390px);padding:24px;background:#effaff;box-shadow:0 8px #78bbdb}dialog::backdrop{background:#15375d73}dialog button{margin:6px;padding:13px}h2{margin:0 0 15px}input{width:95%;user-select:text;margin-bottom:12px}#arena{position:absolute;inset:0;z-index:6;background:linear-gradient(#a0efff,#289de4);text-align:center;padding:4dvh 0;font-size:22px}#arena button{position:absolute;width:72px;height:72px;background:#ffffff80;border:2px solid white;border-radius:50%}#arena p{font-size:15px}
 @media(max-height:520px){article svg{display:none}header{gap:4px}#pet{width:48dvh;bottom:21%}footer{width:80%;bottom:2%}footer button{padding:3px}#msg{padding:5px 11px}#stats{max-width:340px}header{width:96%;max-width:none}#shop{order:3}}
 footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{padding-top:max(4dvh,env(safe-area-inset-top))}</style>
-<link rel="stylesheet" href="./look.css?v=8">
-<main><div id="weather"></div><header><button id="name" aria-label="Cambiar nombre y género"></button><button id="hub" aria-label="Mi mundo">🧭</button><button id="trophies" aria-label="Logros">🏆</button><button id="bell" aria-label="Avisos">🔔</button><button id="shop" aria-label="Tienda"></button><div id="stats"></div><button id="life" aria-label="Etapa de vida y salud"><span id="age"></span><progress id="ageBar" max="30" value="0"></progress><span id="vitals"></span></button></header>
+<link rel="stylesheet" href="./look.css?v=9">
+<main><div id="weather"></div><header><button id="name" aria-label="Cambiar nombre y género"></button><div id="actions"><button id="hub" aria-label="Mi mundo">🧭</button><button id="trophies" aria-label="Logros">🏆</button><button id="bell" aria-label="Avisos">🔔</button><button id="shop" aria-label="Tienda"></button></div><div id="stats"></div><button id="life" aria-label="Etapa de vida y salud"><span id="age"></span><progress id="ageBar" max="30" value="0"></progress><span id="vitals"></span></button></header>
 <svg id="cloud" style="position:absolute;top:21%;height:13%;z-index:-1" viewBox="0 0 1000 120" preserveAspectRatio="none"><path fill="white" opacity=".77" d="M-20 87Q8 21 59 59Q99 -27 154 62Q193 53 214 87Z M800 55Q824 23 852 37Q893 -28 937 29Q975 20 1010 55Z"/></svg>
 <svg id="land" viewBox="0 0 1000 500" preserveAspectRatio="none">
 <defs><g id="range"><path fill="#94d5f5" d="M0 125V55L85 4 216 92 305 31 463 125Z"/><path fill="#bceaff" d="M85 4L62 65 130 125H0V55Z M305 31L276 100 316 125H165Z"/><path fill="#f3ffff" d="M0 55L85 4 157 52 102 37 78 49 56 34ZM238 77L305 31 377 74 320 60 308 70 284 57Z"/><path fill="#defaff" d="M0 86Q90 57 180 104Q310 92 370 126H0Z"/></g>
@@ -23,7 +23,7 @@ footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{
 <path stroke="#bafcff" stroke-width="5" stroke-linecap="round" d="M10 144h60m70 49h98m-205 23h56m690-50h130m-37 69h120m-278 16h90M297 145h34M932 148h50"/>
 </svg>
 <svg id="ice" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="#f8ffff" d="M0 75Q55 29 202 33Q430 -26 652 34Q800 31 800 73V200H0Z"/><path fill="#e1f6ff" d="M0 94Q136 36 290 58T800 58V200H0Z"/><path fill="#c7edff" d="M0 112Q171 82 330 130T800 95V200H0Z"/></svg>
-<div id="sky"></div><div id="room"></div><button id="friend" aria-label="Jugar con mi acompañante" hidden></button><div id="rock"><span>🐟</span><span>🦠</span><span>🥀</span><span>💤</span></div>
+<div id="voyage"></div><div id="sky"></div><div id="room"></div><button id="friend" aria-label="Jugar con mi acompañante" hidden></button><div id="rock"><span>🐟</span><span>🦠</span><span>🥀</span><span>💤</span></div>
 <button id="pet" aria-label="Acariciar a Nubi">
 <div id="msg">¡Hola! <b>♥</b></div>
 <svg id="seal" viewBox="0 0 360 245">
@@ -35,9 +35,13 @@ footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{
 <g fill="url(#fur)" stroke="#355671" stroke-width="4" stroke-linejoin="round">
 <path d="M220 174Q295 201 298 143C291 101 327 90 322 145C365 109 366 164 322 169Q312 220 213 222Z"/>
 <path id="bodyFur" d="M46 135C43 73 83 21 146 21Q129 0 162 16Q185 -7 179 20C257 22 280 80 275 132C287 181 316 220 197 224C98 232 38 213 46 135Z"/>
-<path d="M61 167C18 173 4 233 55 215Q74 207 84 190M248 167C301 171 311 232 261 216Q240 210 231 191"/>
+<path id="flippers" d="M61 167C18 173 4 233 55 215Q74 207 84 190M248 167C301 171 311 232 261 216Q240 210 231 191"/>
 </g>
-<path id="babyCurl" d="M132 28Q119 0 150 20Q170 0 183 23Q162 40 147 50Z" fill="#ffffffb0"/><g id="coatDetail" fill="#699ec7" opacity=".8"></g>
+<g id="grime" fill="#85553c">
+<path d="M109 56q-7-11 5-15t13 3q11 6 1 11t-19 1M205 78q-9-13 6-16t14 10q-2 11-20 6"/>
+<circle cx="140" cy="51" r="4"/><circle cx="199" cy="59" r="4"/>
+<g id="smudges"><path d="M100 178q-10-14 3-16t14 7q21-2 10 13t-27-4M181 195q-6-10 6-14t13 4q16-2 13 10t-32 0"/><circle cx="135" cy="187" r="5"/><circle cx="173" cy="202" r="4"/></g>
+</g><path id="babyCurl" d="M132 28Q119 0 150 20Q170 0 183 23Q162 40 147 50Z" fill="#ffffffb0"/><g id="coatDetail" fill="#699ec7" opacity=".8"></g>
 <g fill="#bed5e5" opacity=".65"><ellipse cx="73" cy="79" rx="6" ry="10" transform="rotate(32 73 79)"/><circle cx="88" cy="65" r="5"/><circle cx="252" cy="94" r="6"/><circle cx="244" cy="78" r="4"/></g>
 <g id="cheeks" fill="#ffb5bc"><ellipse cx="85" cy="139" rx="20" ry="11"/><ellipse cx="229" cy="139" rx="20" ry="11"/></g>
 <g id="open"><use href="#eye" x="105" y="111"/><use href="#eye" x="209" y="111"/></g>
@@ -55,4 +59,4 @@ footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{
 <g id="wear"></g><g id="fever"><ellipse cx="157" cy="67" rx="43" ry="15" fill="#ff68587a"/><rect x="121" y="46" width="72" height="24" rx="9" fill="#ddfbff" stroke="#52b1ce" stroke-width="3"/><text x="231" y="162" font-size="38">🌡️</text></g></svg></button>
 <div id="weightTag"></div><button class="mess" id="mess0" aria-label="Limpiar caca" hidden>💩</button><button class="mess" id="mess1" aria-label="Limpiar otra caca" hidden>💩</button><section id="tray" hidden></section><footer></footer></main>
 <dialog id="panel"></dialog><div id="arena" hidden></div>
-<script src="life.js?v=8"></script><script src="alerts.js?v=8"></script><script src="world.js?v=8"></script><script src="cloud.js?v=8"></script><script src="game.js?v=8"></script></html>
+<script src="life.js?v=9"></script><script src="alerts.js?v=9"></script><script src="world.js?v=9"></script><script src="cloud.js?v=9"></script><script src="game.js?v=9"></script></html>

@@ -50,13 +50,16 @@ function landscape(n){
  return html
 }
 const stamp=(symbol,x,y,size,angle=0)=>'<text text-anchor="middle" transform="translate('+x+' '+y+') rotate('+angle+')" font-size="'+size+'" stroke="none">'+symbol+'</text>'
+function headband(sym,color,side){
+ return '<g'+(side?' transform="translate(314 0) scale(-1 1)"':'')+'><path fill="'+color+'" d="M57 99Q74 14 150 14Q230 13 258 92Q220 29 153 30Q92 32 57 99Z"/><path d="M85 54Q123 10 186 25" stroke="#fff9" stroke-width="4" fill="none"/><circle cx="219" cy="44" r="22" fill="'+color+'"/><circle cx="219" cy="44" r="18" fill="#fffa" stroke="none"/>'+stamp(sym,219,55,31,17)+'</g>'
+}
 const catalog=[
  ['Nada','—',0,''],['Lazo','🎀',15,outfits[1]],['Corona','👑',50,outfits[2]],['Gorro','🧢',30,outfits[3]],
- ...[['Margarita','🌼',12],['Hechicera','🎩',45],['Fresita','🍓',22],['Capitana','⛵',36],['Fiesta','🥳',32],['Ranita','🐸',27],['Helado','🍦',28],['Mariposa','🦋',38],['Exploradora','👒',42],['Estrella','⭐',25],['Unicornio','🦄',75]].map(([name,sym,p],i)=>[name,sym,p,stamp(sym,i%2?158:217,i%2?42:66,i%2?72:51,i%2?0:20)]),
+ ...[['Margarita','🌼',12],['Hechicera','🎩',45],['Fresita','🍓',22],['Capitana','⛵',36],['Fiesta','🥳',32],['Ranita','🐸',27],['Helado','🍦',28],['Mariposa','🦋',38],['Exploradora','👒',42],['Estrella','⭐',25],['Unicornio','🦄',75]].map(([name,sym,p],i)=>[name,sym,p,headband(sym,['#ed9e33','#7752b3','#e5516a','#398bc4','#f89359','#5aba91','#ed91bb','#a889e6','#e3b362','#e9a834','#b385dc'][i],i%2)]),
  ['Sin gafas','—',0,''],
  ...[['Rosa','🩷',16,'#ea5993'],['Sol','🕶️',24,'#243047'],['Océano','💎',34,'#247ddd'],['Oro','✨',45,'#daa52d']].map(([name,sym,p,color],i)=>[name,sym,p,'<g stroke="'+color+'" stroke-width="5" fill="'+color+'" fill-opacity="'+(i===1?.83:.15)+'"><path d="M74 105L49 96M240 105L265 96M135 107Q157 96 179 107" fill="none"/><circle cx="105" cy="111" r="30"/><circle cx="209" cy="111" r="30"/></g>']),
  ['Sin collar','—',0,''],
- ...[['Perla','🫧',15],['Corazón','💗',24],['Concha','🐚',28],['Pajarita','🎀',30],['Medalla','🥇',50],['Cristal','💎',60]].map(([name,sym,p],i)=>[name,sym,p,'<path d="M81 167Q157 205 234 167" fill="none" stroke="'+['#a7def0','#fa819b','#f4be90','#9864bc','#e6b148','#6599db'][i]+'" stroke-width="7"/>'+stamp(sym,157,203,39)]),
+ ...[['Perla','🫧',15],['Corazón','💗',24],['Concha','🐚',28],['Pajarita','🎀',30],['Medalla','🥇',50],['Cristal','💎',60]].map(([name,sym,p],i)=>[name,sym,p,'<path d="M52 155Q157 215 263 155" fill="none" stroke="'+['#a7def0','#fa819b','#f4be90','#9864bc','#e6b148','#6599db'][i]+'" stroke-width="7"/>'+'<circle cx="157" cy="191" r="16" stroke="#c28c42" fill="#ffdf84"/>'+stamp(sym,157,200,24)]),
  ...scenes
 ]
 // Las primeras 35 referencias son las de la tienda original.
@@ -82,7 +85,7 @@ const hat=(symbol,color)=>'<path d="M75 48Q94 -5 167 4T239 49Q161 26 75 48Z" fil
 for(const [name,icon,price,color] of [['Marinero','⚓',85,'#89b9fa'],['Pirata','☠️',115,'#453f62'],['Abeja','🐝',140,'#ffcb41'],['Sandía','🍉',160,'#71dcb1'],['Café','☕',185,'#c38d74']])addItem(0,[name,icon,price,hat(icon,color)])
 const shades=(color,accent)=>'<g stroke="'+color+'" stroke-width="6"><path fill="none" d="M46 97L72 106M139 105Q157 95 175 105M242 106L268 97"/>'+[105,209].map(x=>'<g transform="translate('+x+' 110)"><rect x="-33" y="-25" width="66" height="50" rx="14" fill="'+accent+'" fill-opacity=".36"/><path d="M-21 -10l6 -6m1 14 12 -12" stroke="white" stroke-width="4"/></g>').join('')+'</g>'
 for(const [name,sym,p,a,b] of [['Menta','🌱',90,'#1c9a8d','#bbfedd'],['Lila','🔮',125,'#8353ae','#ce93ff'],['Fuego','🔥',170,'#df4425','#ff8e1c']])addItem(1,[name,sym,p,shades(a,b)])
-const scarf=(a,b)=>'<path d="M205 179l47 28 -21 19 -38 -40" fill="'+a+'"/><path d="M76 155Q156 192 239 155L236 181Q156 221 78 181Z" fill="'+a+'"/><path d="M82 170Q157 206 233 170" fill="none" stroke="'+b+'" stroke-width="8" stroke-dasharray="14 9"/>'
+const scarf=(a,b)=>'<path d="M205 179l47 28 -21 19 -38 -40" fill="'+a+'"/><path d="M52 149Q156 198 263 149L257 175Q156 227 57 175Z" fill="'+a+'"/><path d="M57 163Q157 212 258 163" fill="none" stroke="'+b+'" stroke-width="8" stroke-dasharray="14 9"/>'
 for(const [name,sym,p,a,b] of [['Caramelo','🧣',75,'#e85066','#fff3ed'],['Limón','🍋',110,'#ffca35','#6cb775'],['Lavanda','🪻',125,'#ae7df0','#ffe2fc'],['Atlántico','⚓',185,'#375aa5','#76e5fa']])addItem(2,[name,sym,p,scarf(a,b)])
 const glow=svg=>'<g class="magic">'+svg+'</g>'
 addItem(0,['Reina del mar','🧜‍♀️',650,glow('<path d="M108 43L98 3 133 23 157 -7 181 23 215 3 205 43Z" fill="#58e1d7" stroke="#766cc7"/>'+stamp('🐚',157,39,42)+stamp('✨',220,25,32))],'bath50')
@@ -147,6 +150,20 @@ goal('math','🧮','Cálculo polar','Logra 16 puntos en Sumas del mar',16,40,()=
 goal('athlete','🏃','Salto olímpico','Supera 150 obstáculos en Saltos',150,130,'jumps')
 goal('all8','🎖️','Ocho aventuras','Puntúa en los ocho juegos',8,60,()=>s.best.filter(v=>v>0).length)
 goal('collection','🛍️','Gran colección','Compra 35 artículos',35,220,()=>s.owned.length-4)
+goal('captain','⛵','Primera travesía','Recoge tu primer botín',1,20,()=>s.world.visits.reduce((a,b)=>a+b,0))
+goal('navigator','🗺️','Cartógrafa polar','Visita los tres destinos',3,65,()=>s.world.visits.filter(Boolean).length)
+goal('sailor','⚓','Lobo de mar','Completa 25 expediciones',25,240,()=>s.world.visits.reduce((a,b)=>a+b,0))
+goal('loot','💎','Buscatesoros','Consigue los tres tesoros de viaje',3,125,()=>s.world.visits.filter(n=>n>=3).length)
+goal('presents','🎁','Una semana de regalos','Abre 7 cofres',7,70,()=>s.world.chests)
+goal('regular','📅','Calendario lleno','Abre 30 cofres',30,300,()=>s.world.chests)
+goal('friendship','💞','Mi mejor amiga','Alcanza 100 puntos de vínculo',100,65,()=>s.world.bond)
+goal('soul','💖','Un corazón compartido','Alcanza 750 puntos de vínculo',750,250,()=>s.world.bond)
+goal('gang','🐾','Pandilla al completo','Adopta a los tres amigos',3,100,()=>s.world.friends.length)
+goal('journal','📸','Una vida de aventuras','Guarda 30 recuerdos',30,75,()=>s.world.log.length)
+goal('festival','🎉','Días de fiesta','Abre 3 regalos de eventos',3,200,()=>s.world.events.length)
+goal('interiors','🪴','Interiorista','Compra 10 artículos de casa',10,95,()=>s.world.bought.length-1)
+goal('mansion','🏠','Hogar dulce hogar','Equipa las cuatro categorías en cada estancia',4,180,()=>[0,1,2,3].filter(i=>layout(i).every(Boolean)).length)
+goal('antique','🪞','Colección de lujo','Compra los 35 objetos de casa',35,500,()=>s.world.bought.length-1)
 const unlocked=id=>!special.has(id)||complete(goals.find(g=>g.id===special.get(id).goal))
 const ready=g=>complete(g)&&!s.claimed.includes(g.id)
 function claim(g){
@@ -189,7 +206,11 @@ function achievements(){
 $('trophies').onclick=achievements
 s.gear??=[s.item,15,20,27]
 s.owned=[...new Set([...s.owned,0,15,20,27])]
-function clothes(gear){return '<g stroke="#355671" stroke-width="3.5" stroke-linejoin="round">'+gear.slice(0,3).map(i=>catalog[i][3]).join('')+'</g>'}
+function clothes(gear){
+ const [head,eyes,neck]=gear,scale=1+s.weight*.0065
+ const fit=(n,body)=>'<g transform="translate(157 0) scale('+n+' 1) translate(-157 0)">'+body+'</g>'
+ return '<g stroke="#355671" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">'+catalog[head][3]+catalog[eyes][3]+fit(scale,catalog[neck][3])+'</g>'
+}
 let scene=-1
 function render(){
  if(!panel.open||!$('gender'))coat(s.gender||'f')
@@ -197,8 +218,8 @@ function render(){
  worldView();healthView()
  badges()
  document.body.classList.toggle('sleep',s.sleep)
- $('name').textContent=s.name;pet.setAttribute('aria-label','Acariciar a '+s.name)
- $('shop').innerHTML=icon(6)+s.coins+'<b>+</b>'
+ $('name').textContent=s.name;main.classList.toggle('longName',s.name.length>8);pet.setAttribute('aria-label','Acariciar a '+s.name)
+ $('shop').innerHTML=icon(6)+s.coins+'<span aria-hidden="true">🏪</span>'
  $('wear').innerHTML=clothes(s.gear)
  const n=s.gear[3]-27
  if(scene!==n){
@@ -275,6 +296,7 @@ function cuddle(n,x,y){
  pose?.cancel();pose=$('seal').animate(['none',a,b,a,'none'].map(transform=>({transform})),{duration:n===5?1250:730,easing:'ease-in-out'})
 }
 pet.onpointerdown=e=>{
+ if(wash?.selected)return beginWash(e)
  if(!tray.hidden||!e.isPrimary)return
  pet.setPointerCapture(e.pointerId)
  stroke={x:e.clientX,y:e.clientY,startY:e.clientY,d:0,id:e.pointerId}
@@ -285,12 +307,14 @@ pet.onpointerdown=e=>{
  },630)
 }
 pet.onpointermove=e=>{
+ if(wash)return dragWash(e)
  if(stroke?.id!==e.pointerId||stroke.held)return
  const d=Math.hypot(stroke.x-e.clientX,stroke.y-e.clientY)
  if(d>22){stroke.d+=d;stroke.x=e.clientX;stroke.y=e.clientY;if(!s.sleep)burst(e.clientX,e.clientY,'💗',1)}
 }
-pet.onpointercancel=()=>{clearTimeout(holdTimer);stroke=null}
+pet.onpointercancel=pet.onlostpointercapture=()=>{releaseBath();clearTimeout(holdTimer);stroke=null}
 pet.onpointerup=e=>{
+ if(wash)return finishWash(e)
  if(stroke?.id!==e.pointerId)return
  clearTimeout(holdTimer)
  const st=stroke;stroke=null
@@ -441,7 +465,7 @@ function profile(){
  const first=!coats[s.gender]
  let kind=first?null:s.gender
  panel.className='profile'
- panel.innerHTML='<h2>'+(first?'¡Hola! ¿Cómo me llamo?':'Mi foquita')+'</h2><label>Nombre<input id="nick" placeholder="Escribe un nombre" maxlength="10" autocomplete="off" required></label><svg class="portrait" viewBox="0 0 360 245"><use href="#model"/></svg><strong>Género</strong><div id="gender"><button data-kind="f">♀ Hembra</button><button data-kind="m">♂ Macho</button></div><p id="description" aria-live="polite"></p><button id="cancel">Cancelar</button><button class="primary" id="save">'+(first?'Empezar a jugar':'Guardar')+'</button>'
+ panel.innerHTML='<h2>'+(first?'¡Hola! ¿Cómo me llamo?':'Mi foquita')+'</h2><label>Nombre · hasta 15 caracteres<input id="nick" placeholder="Escribe un nombre" maxlength="15" autocomplete="off" required></label><svg class="portrait" viewBox="0 0 360 245"><use href="#model"/></svg><strong>Género</strong><div id="gender"><button data-kind="f">♀ Hembra</button><button data-kind="m">♂ Macho</button></div><p id="description" aria-live="polite"></p><button id="cancel">Cancelar</button><button class="primary" id="save">'+(first?'Empezar a jugar':'Guardar')+'</button>'
  $('nick').value=first&&s.name==='Nubi'?'':s.name
  $('cancel').hidden=first
  function draw(){
@@ -453,7 +477,7 @@ function profile(){
  $('nick').oninput=draw
  for(const b of $('gender').children)b.onclick=()=>{kind=b.dataset.kind;draw()}
  $('save').onclick=()=>{
-  const name=$('nick').value.trim()
+  const name=$('nick').value.trim().slice(0,15)
   if(!kind||!name)return
   if(first&&!s.gender&&s.time-s.born<MINUTE){s.born=s.time=Date.now()}
   s.gender=kind;s.name=name
@@ -481,35 +505,45 @@ function bath(){
  $('leave').onclick=closeTray
  const tool=$('tool')
  bathStep()
- tool.onpointerdown=e=>{
-  if(!e.isPrimary||wash.id!==null)return
-  tool.setPointerCapture(e.pointerId)
-  wash.id=e.pointerId;wash.x=e.clientX;wash.y=e.clientY
-   const obj=document.createElement('div')
-   obj.id='washTool';obj.textContent=wash.phase?'🚿':'🧽'
-   main.append(obj);wash.obj=obj;moveBath()
- }
- tool.onpointermove=e=>{
-  if(wash?.id!==e.pointerId)return
-  wash.x=e.clientX;wash.y=e.clientY;moveBath()
- }
- tool.onpointerup=tool.onpointercancel=tool.onlostpointercapture=e=>{
-  if(wash?.id!==e.pointerId)return
-  if(e.type==="pointerup"){wash.x=e.clientX;wash.y=e.clientY;moveBath()}
-  releaseBath()
- }
+ tool.onpointerdown=beginWash
+ tool.onpointermove=dragWash
+ tool.onpointerup=finishWash
+ tool.onpointercancel=tool.onlostpointercapture=e=>{if(wash?.id===e.pointerId)releaseBath()}
  tool.onclick=e=>{
-  if(e.detail===0&&!e.pointerType&&wash){
-   const next=patches.findIndex((_,i)=>!wash.done.has(i))
-   cleanSpot(next)
-  }
+  if(!wash||e.detail||e.pointerType)return
+  if(!wash.selected)return selectWash()
+  cleanSpot(patches.findIndex((_,i)=>!wash.done.has(i)))
  }
+}
+function selectWash(){
+ wash.selected=true
+ $('tool').setAttribute('aria-pressed','true')
+ $('hint').textContent=wash.phase?'Desliza el dedo para aclarar la espuma':'Frota los círculos con el dedo'
+}
+function beginWash(e){
+ if(!wash||!e.isPrimary||wash.id!==null)return
+ selectWash()
+ e.currentTarget.setPointerCapture(e.pointerId)
+ wash.id=e.pointerId
+ const obj=document.createElement('div')
+ obj.id='washTool';obj.textContent=wash.phase?'🚿':'🧽'
+ main.append(obj);wash.obj=obj;dragWash(e)
+}
+function dragWash(e){
+ if(wash?.id!==e.pointerId)return
+ wash.x=e.clientX;wash.y=e.clientY;moveBath()
+}
+function finishWash(e){
+ if(wash?.id!==e.pointerId)return
+ dragWash(e);releaseBath()
 }
 function bathStep(){
  const rinse=wash.phase===1
+ wash.selected=false
  $('step').textContent=rinse?'2 de 2 · Aclarar':'1 de 2 · Enjabonar'
+ $('tool').setAttribute('aria-pressed','false')
  $('tool').innerHTML=rinse?'🚿 <b>Ducha</b>':'🧽 <b>Esponja</b>'
- $('hint').textContent=rinse?'Arrastra la ducha sobre toda la espuma':'Mantén pulsada la esponja y frota los círculos'
+ $('hint').textContent=rinse?'Toca la ducha y desliza sobre la espuma':'Toca la esponja y desliza sobre la foca'
  $('progress').firstChild.style.width=(rinse?50:0)+'%'
 }
 function releaseBath(){

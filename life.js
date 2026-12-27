@@ -1,10 +1,10 @@
 // Tiempo real, incluidas las horas que la aplicación ha estado cerrada.
 const MINUTE=60000, HOUR=60*MINUTE, DAY=24*HOUR
 const stages=[
- {day:0,label:'Bebé',rate:1.55,scale:.74,poo:24},
- {day:7,label:'Cría',rate:1.32,scale:.81,poo:44},
- {day:15,label:'Juvenil',rate:1.17,scale:.88,poo:70},
- {day:23,label:'Joven',rate:1.07,scale:.94,poo:100},
+ {day:0,label:'Bebé',rate:1.55,scale:.60,poo:24},
+ {day:7,label:'Cría',rate:1.32,scale:.71,poo:44},
+ {day:15,label:'Juvenil',rate:1.17,scale:.82,poo:70},
+ {day:23,label:'Joven',rate:1.07,scale:.92,poo:100},
  {day:30,label:'Adultez',rate:1,scale:1,poo:135}
 ]
 const limit=(v,min,max)=>Math.min(max,Math.max(min,v))
@@ -94,9 +94,12 @@ function healthView(){
  $('vitals').classList.toggle('ill',!!s.sick)
  main.classList.toggle('unwell',!!s.sick)
  main.style.setProperty('--size',stages[stage].scale)
- const bulge=s.weight*.57
- $('bodyFur').setAttribute('d','M46 135C43 73 83 21 146 21Q129 0 162 16Q185 -7 179 20C257 22 280 80 275 132C'+(287+bulge)+' 181 '+(316+bulge)+' 220 197 224C98 232 '+(38-bulge)+' 213 46 135Z')
- $('bodyFur').setAttribute('transform','translate(160 0) scale('+(1+s.weight*.0025)+' 1) translate(-160 0)')
+ // La cabeza mantiene las mismas referencias para ojos, boca y sombreros.
+ const w=s.weight/40,left=46-31*w,right=275+31*w,bottom=224+9*w
+ $('bodyFur').setAttribute('d','M'+left+' 151C'+(43-14*w)+' 86 67 21 146 21Q129 0 162 16Q185 -7 179 20C255 22 '+(278+14*w)+' 86 '+right+' 151C'+(right+8)+' 201 '+(right+6)+' '+bottom+' 184 '+bottom+'C94 '+bottom+' '+(left-6)+' 217 '+left+' 151Z')
+ $('flippers').setAttribute('d','M'+(left+15)+' 167c-32 6 -51 60 -14 48q23 -6 37 -25M'+(right-27)+' 167c45 6 62 61 19 49q-23 -7 -36 -25')
+ $('grime').setAttribute('opacity',limit((80-s.v[1])/50,0,.78))
+ $('smudges').setAttribute('opacity',limit((60-s.v[1])/25,0,1))
  $('eye').setAttribute('transform','scale('+(1.22-stage*.055)+')')
  $('babyCurl').style.display=stage<2?'':'none'
  $('weightTag').textContent=Math.abs(s.weight)>5?weightName(s.weight):''
@@ -149,5 +152,7 @@ function feed(food){
  if(s.world.food[i])s.world.food[i]--;tally('meals');bond('comidas')
  if(!s.flavors.includes(name))s.flavors.push(name)
  s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e)
- closeTray();care(0,f,excess>.1?'¡Qué comilona! Peso ↑':'¡Ñam! +'+f+' de comida')
+ care(0,f,excess>.1?'¡Qué comilona! Peso ↑':'¡Ñam! +'+f+' de comida')
+ serve()
+ $('hint').textContent=name+' · Comida '+Math.floor(s.v[0])+' % · Arrastra otro alimento'
 }

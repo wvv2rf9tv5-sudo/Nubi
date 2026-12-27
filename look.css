@@ -255,3 +255,55 @@ dialog.world{max-height:87dvh;overflow:auto;padding:0 14px 20px;overscroll-behav
 .world code{background:white;padding:12px}
 @media(max-width:370px){#hub,#bell,#trophies{padding:7px}#shop{padding:5px}header{gap:4px}}
 @media(prefers-reduced-motion:reduce){#sky i,#friend{animation:none}}
+/* Perfil y controles táctiles */
+#actions{display:flex;align-items:center;justify-content:space-between;gap:7px;flex:0 0 auto}
+#shop span{font-size:21px;line-height:1.15}
+header #name{flex:1 0 auto;max-width:100%;font-size:clamp(20px,6.6vw,32px);width:max-content;text-align:left}
+.longName #name{flex-basis:100%;text-align:center;font-size:min(5.5vw,25px)}
+header #name{white-space:normal;overflow-wrap:anywhere;line-height:1.08;padding:2px 3px}
+.longName #actions{width:100%;justify-content:space-evenly}
+#actions{margin-inline:auto}
+#pet,#pet *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#pet,#pet:active,#pet:focus{border:0;outline:none;box-shadow:none;background:transparent;appearance:none;-webkit-appearance:none}
+#pet:focus-visible #seal{filter:drop-shadow(0 0 6px #fff)}
+#tray #tool[aria-pressed=true]{background:#92edda;box-shadow:0 0 0 3px #15967f}
+#tool[aria-pressed=true]:after{content:'✓';font-size:18px}
+#grime,#smudges{transition:opacity .4s}
+#flippers{stroke-linecap:round}
+#seal{overflow:visible}
+#pet{transition:width .32s ease}
+.feeding #pet{transition:none;width:min(calc(54vw + 24vw * var(--size)),calc(30dvh + 14dvh * var(--size)))}
+@media(max-height:750px){.longName header{gap:4px}.longName article svg{height:18px}.longName #name{font-size:min(5vw,20px)}.longName article small{display:inline;margin-left:2px}.feeding #pet{width:min(76vw,38dvh)}}
+@media(max-height:520px) and (orientation:landscape){.longName #name{flex:0 0 100%;font-size:16px}header #name{font-size:16px}#actions{gap:4px}.feeding #pet{width:47dvh}.feeding header{pointer-events:none;visibility:hidden}main:not(.feeding) #pet{width:calc(40dvh * var(--size))}}
+/* Las cuatro estancias */
+#roomList,#roomShop,#roomTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px auto}
+#roomTools{display:flex;flex-wrap:wrap;justify-content:center}
+#roomTools button{font-size:12px;padding:9px 6px;margin:0}
+#roomShop{grid-template-columns:repeat(3,minmax(0,1fr))}
+#roomShop button,#roomList button{padding:9px 1px;font-size:13px;border-radius:16px;margin:2px 0}
+#roomShop strong,#roomShop small{display:block}
+#roomShop strong{font-size:29px}
+#roomShop small{font-size:12px;margin:4px auto}
+.world button[aria-pressed=true]{background:#99eadd;color:#184d58;box-shadow:0 3px #55bfae}
+.world #roomShop button:disabled{opacity:.68}
+.indoors #room{background:repeating-linear-gradient(90deg,#ffffff22 0 5vw,transparent 5vw 10vw),linear-gradient(var(--trim),var(--wall) 63%,#fff 63% 64%,var(--floor) 64%,var(--wall))}
+#room:after{content:'';position:absolute;inset:66% 6% 14%;border-radius:100%;background:var(--trim);box-shadow:0 0 0 7px #fff7,inset 0 0 0 8px #fff4;opacity:.76}
+#room span{z-index:1;filter:drop-shadow(0 4px 1px #8c4a4b33)}
+#room span:first-child{bottom:22%;left:5%;font-size:min(10vw,6dvh)}
+#room span:nth-child(2){left:2%;bottom:34%;font-size:min(19vw,12vh)}
+#room span:nth-child(3){bottom:23%;right:4%}
+#room span:nth-child(4){right:4%;top:38%;font-size:min(12vw,7vh)}
+#room .shelf{position:absolute;right:2%;top:calc(38% + min(14vw,8vh));width:16vw;height:8px;background:#fff;border-radius:6px;box-shadow:0 5px #683d5c44}
+#room .port{position:absolute;top:35%;left:3%;width:min(17vw,12dvh);aspect-ratio:1;border-radius:50%;border:5px solid white;box-shadow:0 5px #3456;display:grid;place-items:center;background:linear-gradient(#8fd4ff,#fff 68%,#5fbbdf 68%);font-size:min(9vw,6vh)}
+.roomTitle,#voyage b{position:absolute;top:30%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:#fff9;padding:5px 12px;border-radius:15px}
+.feeding .roomTitle,.feeding #voyage b{display:none}
+.indoors #rock{border-radius:40% 40% 32% 32% / 65% 65% 35% 35%;background:linear-gradient(#fff6,transparent),var(--bed)}
+/* Velero y mar */
+#voyage{display:none;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.atSea #voyage{display:block}
+#voyage>svg:first-child{height:100%;width:100%}
+#voyage .sail{position:absolute;bottom:17%;left:50%;width:min(99vw,58dvh);transform:translateX(-50%);transform-origin:center 85%;animation:sailing 4s ease-in-out infinite alternate}
+@keyframes sailing{from{transform:translateX(-50%) rotate(-1deg)}to{transform:translateX(-50%) rotate(1deg)}}
+.atSea:not(.feeding) #rock{background:linear-gradient(#f7c485,#fff3cb);height:5%;width:min(89vw,52dvh);box-shadow:0 4px #a86343}
+.atSea.feeding .sail{bottom:29%}
+@media(prefers-reduced-motion:reduce){#voyage .sail{animation:none}}

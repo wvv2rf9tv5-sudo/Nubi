@@ -27,8 +27,10 @@ function newWorld(){
 let prizeStart
 function setupWorld(){
  prizeStart=catalog.length
- for(const [name,emoji] of prizes)catalog.push([name,emoji,0,'<g transform="rotate(-12 152 28)"><ellipse cx="153" cy="27" rx="43" ry="12" fill="#ffda75"/><text x="153" y="33" text-anchor="middle" stroke="none" font-size="61">'+emoji+'</text></g>'])
+ prizes.forEach(([name,emoji],i)=>catalog.push([name,emoji,0,hat(emoji,['#ffbabc','#426aab','#89dff6','#ff827d','#6654b9','#e95382','#ffb737','#ed732f','#289a79','#d69eea'][i])]))
  s.world??=newWorld()
+ s.world.currentRoom??=0
+ s.world.extraRooms??=Array.from({length:3},()=>[1,0,0,0])
  $('hub').onclick=hub
  $('friend').onclick=playPal
 }
@@ -63,10 +65,12 @@ function worldView(){
  if(s.gender&&w.stage<phase){remember(w.stage<0?'¡Llegué a casa!':'Ya soy '+stages[phase].label);w.stage=phase}
  $('hub').classList.toggle('ready',w.day<today()||!!(w.trip&&w.trip.end<=Date.now())||festivals().some((_,i)=>available(i)))
  main.classList.toggle('indoors',w.home)
- const room=w.room.map((n,i)=>furniture[i][n])
- if(w.home){
-  main.style.setProperty('--bed',room[0][3])
-  $('room').innerHTML=room.map((item,i)=>'<span>'+(w.room[i]?item[1]:'')+'</span>').join('')
+ if(w.home)interior(w.currentRoom)
+ const journey=w.trip&&!w.home?String(w.trip.i):''
+ main.classList.toggle('atSea',journey!=='')
+ if($('voyage').dataset.route!==journey){
+  $('voyage').dataset.route=journey
+  $('voyage').innerHTML=journey? voyage(w.trip.i):''
  }
  $('friend').hidden=w.pal<0
  $('friend').textContent=pals[w.pal]?.[1]||''
@@ -121,20 +125,59 @@ function chest(msg=''){
   if(next>14&&next%7===0)s.coins+=50;render();chest('+'+cash+' '+coin+' y '+foods[i][1]+' gratis en Comer'+extra)
  },w.day>=today())
 }
-function house(){
- const w=s.world
- pageWorld('Mi casa','<p>'+s.coins+' '+coin+' · Al decorar entras en casa.</p>')
- option(w.home?'🌊 Volver al mar':'🏡 Entrar en casa',()=>{w.home=!w.home;render();panel.close()})
- furniture.forEach(([title,...list],i)=>{
-  panel.insertAdjacentHTML('beforeend','<h3>'+title+'</h3>')
-  list.forEach(([name,icon,price],j)=>{
-   const id=i*10+j+1,owned=w.bought.includes(id),on=w.room[i]===j+1
-   option(icon+' '+name+(on?(i?' · Quitar':' ✓'):owned?' · Usar':' · '+price+' '+coin),()=>{
-    if(!owned){if(s.coins<price)return;s.coins-=price;w.bought.push(id)}
-    w.home=true;w.room[i]=on&&i?0:j+1;render();panel.close()
-   },on&&!i||!owned&&s.coins<price)
-  })
+const rooms=[
+ ['Dormitorio','🌙','#a69bdd','#ffe3e9','#ba8e9e','🌙'],
+ ['Salón','🛋️','#6cced0','#fff3cc','#dc9866','☀️'],
+ ['Cocina','🍳','#fc9c88','#ffeec0','#c27854','🍊'],
+ ['Sala de juegos','🎨','#8fafff','#bff4ef','#9c87d6','🪁']
+]
+furniture[0].push(['Fresa','🍓',65,'#fe94a2'],['Panda','🐼',115,'#b3c5cd'],['Coral','🪸',155,'#ffb083'],['Galaxia','🪐',300,'#978bf0'],['Perla','🦪',420,'#fff2dc'],['Diamante','💎',750,'#80e5fd'])
+furniture[1].push(['Tocador','🪞',50],['Televisión','📺',105],['Cocina','🍳',85],['Bañera','🛁',120],['Armario','🗄️',165],['Arcade','🕹️',360])
+furniture[2].push(['Patito','🐥',18],['Cometa','🪁',32],['Puzzle','🧩',48],['Tambor','🥁',65],['Robot','🤖',155],['Cohete','🚀',240])
+furniture[3].push(['Maceta','🪴',24],['Reloj','🕰️',55],['Cuadro','🖼️',80],['Luna','🌙',125],['Mariposa','🦋',165],['Aurora','🌈',350])
+const layout=i=>i?s.world.extraRooms[i-1]:s.world.room
+function interior(i){
+ const chosen=layout(i),[title,,top,wall,floor,symbol]=rooms[i]
+ const icons=chosen.map((n,k)=>n?furniture[k][n][1]:'')
+ main.style.setProperty('--bed',furniture[0][chosen[0]][3])
+ const el=$('room')
+ el.style.setProperty('--wall',wall);el.style.setProperty('--trim',top);el.style.setProperty('--floor',floor)
+ el.innerHTML='<span>'+icons[0]+'</span><span>'+icons[1]+'</span><span>'+icons[2]+'</span><span>'+icons[3]+'</span>'+
+ '<div class="port">'+symbol+'</div><div class="roomTitle">'+title+'</div><div class="shelf"></div>'
+}
+function house(i=s.world.currentRoom,category=0){
+ const w=s.world,chosen=layout(i)
+ pageWorld('Mi casa','<p>'+s.coins+' '+coin+' · Cada estancia conserva su decoración.</p><div id="roomList"></div><div id="roomTools"></div><div id="roomShop"></div>')
+ const enter=()=>{w.currentRoom=i;w.home=true;render();panel.close()}
+ rooms.forEach(([title,emoji],n)=>{
+  const b=option(emoji+' '+title,()=>house(n,category),false,$('roomList'))
+  b.setAttribute('aria-pressed',String(n===i))
  })
+ option('Entrar · '+rooms[i][0],enter)
+ if(w.home)option(w.trip?'⛵ Volver al barco':'🌊 Volver al mar',()=>{w.home=false;render();panel.close()})
+ furniture.forEach(([name],n)=>{
+  const b=option(name,()=>house(i,n),false,$('roomTools'))
+  b.setAttribute('aria-pressed',String(category===n))
+ })
+ furniture[category].slice(1).forEach(([name,icon,price],j)=>{
+  const id=category*10+j+1,owned=w.bought.includes(id),on=chosen[category]===j+1
+  const label=on?(category?'Quitar':'En uso'):owned?'Usar':price+' '+coin
+  const b=option('<strong>'+icon+'</strong>'+name+'<small>'+label+'</small>',()=>{
+   if(!w.bought.includes(id)){if(s.coins<price)return;s.coins-=price;w.bought.push(id)}
+   chosen[category]=on&&category?0:j+1;enter()
+  },on&&!category||!owned&&s.coins<price,$('roomShop'))
+  b.setAttribute('aria-pressed',String(on))
+ })
+}
+function voyage(i){
+ const [sky,water,land,accent]=[['#85dfe8','#0fabc9','#56bc9c','#ff8469'],['#bcbddc','#446f9b','#667599','#ecbb5e'],['#8079cf','#346bb6','#9ee9ff','#fd91bd']][i]
+ return '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="routeSky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="#fff5ce"/></linearGradient></defs>'+
+ '<rect width="400" height="800" fill="url(#routeSky)"/><circle fill="#fff5c9" cx="327" cy="298" r="44"/>'+
+ '<path fill="'+land+'" d="M0 400V316L28 285L80 366L111 347L156 400M245 400L340 331L357 354L400 308V400"/>'+
+ ['<path stroke="#885942" stroke-width="8" d="M44 344Q25 311 44 269" fill="none"/><path fill="#318467" d="M44 269Q8 239 2 287L41 274L17 310L48 275L82 300Q87 260 44 269"/>','<path stroke="#fff9" stroke-width="12" stroke-linecap="round" d="M-5 310H136M285 368H410M227 333H363"/>','<path fill="#defaff" d="M0 314L28 285L58 331L31 316L23 325L19 313M300 360L340 331L357 354L338 346L320 356"/>'][i]+
+ '<rect y="390" width="400" height="410" fill="'+water+'"/>'+
+ Array.from({length:18},(_,k)=>'<path d="M'+(k*97%400-20)+' '+(405+k*21)+'q22 9 44 0t44 0" fill="none" stroke="#fff6" stroke-width="4"/>').join('')+'</svg>'+
+ '<svg class="sail" viewBox="0 0 400 370" fill="none" stroke="#664553" stroke-width="5" stroke-linejoin="round"><path d="M76 302V12" stroke="#86553d" stroke-width="10"/><path d="M77 12L152 29L77 50Z" fill="'+accent+'"/><path d="M69 61Q26 122 9 228L69 218Z" fill="#fff7d9"/><path d="M84 67L199 216L84 219Z" fill="#ffe5bf"/><path d="M84 119L105 94L132 129L84 173" stroke="none" fill="'+accent+'"/><path fill="#ae6447" d="M11 290Q187 316 389 290L348 350Q204 373 54 350Z"/><path stroke="#ffcd84" stroke-width="12" d="M15 292Q178 319 385 292"/><g fill="#79d9ee" stroke="#ffcf83">'+[98,166,234,302].map(x=>'<circle cx="'+x+'" cy="333" r="11"/>').join('')+'</g></svg><b>'+routes[i][0]+'</b>'
 }
 function friends(){
  const w=s.world
@@ -172,7 +215,7 @@ function trips(msg=''){
   })
  }else routes.forEach(([name,h,cash],i)=>option(name+' · '+h+' h · '+cash+' '+coin+'<br><small>'+prizes[i].join(' ')+' · '+Math.min(3,w.visits[i])+'/3</small>',()=>{
   if(w.trip)return
-  w.trip={i,end:Date.now()+h*HOUR};render();trips()
+  w.home=false;w.trip={i,end:Date.now()+h*HOUR};render();panel.close()
  }))
 }
 function eventsPage(msg=''){

@@ -16,7 +16,9 @@ function readSave(text){
  requireOK(['','hambre','falta de higiene','tristeza','cansancio','resfriado'].includes(p.sick)&&(!p.sleep||num(p.napStart)))
  requireOK(validGear(p.gear)&&list(p.owned,v=>idx(v,catalog.length))&&p.gear.every(v=>p.owned.includes(v))&&vector(p.best,8,num))
  requireOK(list(p.gestures,i=>idx(i,9))&&list(p.flavors,x=>foods.some(f=>f[0]===x))&&list(p.claimed,x=>goals.some(g=>g.id===x))&&p.counts&&Object.entries(p.counts).every(([k,v])=>/^[a-zA-Z0-9]+$/.test(k)&&num(v)))
- requireOK(idx(w.trait,5)&&idx(w.stage,5)&&[w.bond,w.day,w.chests,w.play].every(num)&&vector(w.food,9,num)&&vector(w.room,4,(n,i)=>idx(n,4)&&(i||n>0))&&typeof w.home==='boolean')
+ const validRoom=room=>vector(room,4,(n,i)=>idx(n,furniture[i].length)&&(i||n>0))
+ requireOK((w.extraRooms===undefined||vector(w.extraRooms,3,validRoom))&&idx(w.currentRoom??0,4))
+ requireOK(idx(w.trait,5)&&idx(w.stage,5)&&[w.bond,w.day,w.chests,w.play].every(num)&&vector(w.food,9,num)&&validRoom(w.room)&&typeof w.home==='boolean')
  requireOK(list(w.friends,n=>idx(n,3))&&idx(w.pal+1,4)&&list(w.bought,num)&&list(w.events,x=>typeof x==='string')&&vector(w.visits,3,num)&&(w.trip===null||idx(w.trip.i,3)&&num(w.trip.end)))
  requireOK(list(w.log,m=>validGear(m.gear)&&typeof m.label==='string'&&typeof m.name==='string'&&num(m.at)&&idx(m.stage,5)&&idx(m.pal+1,4))&&w.log.length<=60)
  return p
