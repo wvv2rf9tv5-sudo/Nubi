@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Nubi · Mi foquita</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./180.png"><link rel="icon" href="./192.png"><meta name="theme-color" content="#65ccfa"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nubi">
+<style>
+*{box-sizing:border-box;touch-action:manipulation;user-select:none}body{margin:0;color:#204567;font:bold 16px ui-rounded,'Trebuchet MS',sans-serif;overflow:hidden;background:#a0e6ff}main{height:100dvh;position:relative;isolation:isolate;background:linear-gradient(#65ccfa,#d5faff 49%,#50cde6 49%,#88e4fa 78%,#daf6ff);overflow:hidden}
+button,input{color:inherit;font:inherit;border:none;border-radius:22px;background:white;padding:10px;cursor:pointer;box-shadow:0 4px #36779c44}button:active{transform:translateY(3px);box-shadow:none}svg{display:block;width:100%;overflow:visible}header,footer{position:absolute;width:min(94%,570px);left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;align-items:center}header{top:max(2.6dvh,env(safe-area-inset-top));flex-wrap:wrap;gap:12px;z-index:3}
+#name{background:transparent;box-shadow:none;font-size:clamp(23px,4dvh,34px);padding:0 4px;letter-spacing:-1px;max-width:51%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#name:after{content:' ✎';font-size:19px}
+#shop{display:flex;align-items:center;gap:8px;padding:5px 8px;font-size:18px}#shop svg{width:30px}#shop b{background:#38b5ee;border-radius:50%;color:white;width:24px}#stats{display:flex;width:100%;gap:7px}article{flex:1;background:#ffffffed;border-radius:18px;padding:6px 6px 9px;box-shadow:0 4px #3688bd38;text-align:center;font-size:clamp(11px,1.8dvh,14px)}article svg{height:3.7dvh;margin-bottom:3px}i{display:block;background:#dcebf4;height:9px;border-radius:9px;margin-top:5px;overflow:hidden}em{display:block;height:100%;border-radius:8px;transition:width .4s}
+footer{bottom:max(4dvh,env(safe-area-inset-bottom));gap:3%;align-items:stretch}footer button{flex:1;min-width:0;padding:7px 0 9px;border:3px solid white;box-shadow:0 5px #84bbda,inset 0 -5px #0001,inset 0 4px #fff6;font-size:clamp(13px,2.1dvh,18px);border-radius:26%;}footer svg{height:min(13vw,7.5dvh);margin-bottom:4px}#land{position:absolute;bottom:0;height:66%;width:100%;z-index:-2}#ice{position:absolute;width:max(110vw,105dvh);left:50%;transform:translateX(-50%);bottom:-7%;height:43%;z-index:-1}
+#pet{position:absolute;left:50%;bottom:23%;width:min(94vw,59dvh);padding:0;background:none;box-shadow:none;transform:translateX(-50%)}#pet svg{animation:breathe 3s ease-in-out infinite;transform-origin:50% 88%}#msg{position:absolute;bottom:101%;left:47%;transform:translateX(-50%);background:white;border-radius:28px;padding:11px 18px;white-space:nowrap;box-shadow:0 4px #41769e24;font-size:clamp(14px,2.2dvh,20px)}#msg:after{content:'';position:absolute;left:47%;top:95%;border:10px solid transparent;border-top-color:white}#msg b{color:#ff638b}
+@keyframes breathe{50%{transform:scale(1.015,.978)}}@keyframes jump{50%{transform:translateY(-7%) rotate(-5deg)}}#pet.happy svg{animation:jump .5s}#closed,.sleep #open,.happy #open{display:none}.sleep #closed,.happy #closed{display:block}.sleep main:after{content:'';position:absolute;inset:0;background:#22256660;pointer-events:none;z-index:-1}
+dialog{border:none;border-radius:30px;color:inherit;text-align:center;width:min(90%,390px);padding:24px;background:#effaff;box-shadow:0 8px #78bbdb}dialog::backdrop{background:#15375d73}dialog button{margin:6px;padding:13px}h2{margin:0 0 15px}input{width:95%;user-select:text;margin-bottom:12px}#arena{position:absolute;inset:0;z-index:6;background:linear-gradient(#a0efff,#289de4);text-align:center;padding:4dvh 0;font-size:22px}#arena button{position:absolute;width:72px;height:72px;background:#ffffff80;border:2px solid white;border-radius:50%}#arena p{font-size:15px}
+@media(max-height:520px){article svg{display:none}header{gap:4px}#pet{width:48dvh;bottom:21%}footer{width:80%;bottom:2%}footer button{padding:3px}#msg{padding:5px 11px}#stats{max-width:340px}header{width:96%;max-width:none}#shop{order:3}}
+footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{padding-top:max(4dvh,env(safe-area-inset-top))}</style>
+<main><header><button id="name"></button><button id="shop" aria-label="Tienda"></button><div id="stats"></div></header>
+<svg style="position:absolute;top:21%;height:13%;z-index:-1" viewBox="0 0 1000 120" preserveAspectRatio="none"><path fill="white" opacity=".77" d="M-20 87Q8 21 59 59Q99 -27 154 62Q193 53 214 87Z M800 55Q824 23 852 37Q893 -28 937 29Q975 20 1010 55Z"/></svg>
+<svg id="land" viewBox="0 0 1000 500" preserveAspectRatio="none">
+<defs><g id="range"><path fill="#94d5f5" d="M0 125V55L85 4 216 92 305 31 463 125Z"/><path fill="#bceaff" d="M85 4L62 65 130 125H0V55Z M305 31L276 100 316 125H165Z"/><path fill="#f3ffff" d="M0 55L85 4 157 52 102 37 78 49 56 34ZM238 77L305 31 377 74 320 60 308 70 284 57Z"/><path fill="#defaff" d="M0 86Q90 57 180 104Q310 92 370 126H0Z"/></g>
+<g id="floe"><path fill="#56b5df" d="M0 10L8 27 119 27 144 10Z"/><path fill="#f6feff" d="M0 10L24 0H120L144 10 119 17H19Z"/></g></defs>
+<use href="#range"/><use href="#range" transform="translate(1000 0) scale(-1 .86) translate(0 20)"/>
+<path fill="#fff" opacity=".8" d="M0 115Q150 110 340 119T720 116T1000 115V124H0Z"/>
+<use href="#floe" x="75" y="156"/><use href="#floe" x="789" y="194"/><use href="#floe" transform="translate(680 144) scale(.5)"/><use href="#floe" transform="translate(-65 239) scale(1.6)"/>
+<path stroke="#bafcff" stroke-width="5" stroke-linecap="round" d="M10 144h60m70 49h98m-205 23h56m690-50h130m-37 69h120m-278 16h90M297 145h34M932 148h50"/>
+</svg>
+<svg id="ice" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="#f8ffff" d="M0 75Q55 29 202 33Q430 -26 652 34Q800 31 800 73V200H0Z"/><path fill="#e1f6ff" d="M0 94Q136 36 290 58T800 58V200H0Z"/><path fill="#c7edff" d="M0 112Q171 82 330 130T800 95V200H0Z"/></svg>
+<button id="pet" aria-label="Acariciar a Nubi">
+<div id="msg">¡Hola! <b>♥</b></div>
+<svg viewBox="0 0 360 245">
+<defs>
+<radialGradient id="fur" cx=".42" cy=".27" r=".75"><stop stop-color="#fffefa"/><stop offset=".69" stop-color="#fffdf8"/><stop offset="1" stop-color="#c5dded"/></radialGradient>
+<g id="eye"><ellipse rx="15" ry="19" fill="#23374b"/><ellipse cy="9" rx="10" ry="6" fill="#44647a"/><circle cx="-5" cy="-7" r="5.6" fill="white"/><circle cx="6" cy="5" r="2.7" fill="white"/></g>
+<g id="whisk" fill="none" stroke="#688298" stroke-width="2.6" stroke-linecap="round"><path d="M0 0l-38 -7M0 8l-44 4M3 16l-32 13"/></g></defs>
+<ellipse cx="176" cy="219" rx="141" ry="21" fill="#7ec2e1" opacity=".45"/>
+<g fill="url(#fur)" stroke="#355671" stroke-width="4" stroke-linejoin="round">
+<path d="M220 174Q295 201 298 143C291 101 327 90 322 145C365 109 366 164 322 169Q312 220 213 222Z"/>
+<path d="M46 135C43 73 83 21 146 21Q129 0 162 16Q185 -7 179 20C257 22 280 80 275 132C287 181 316 220 197 224C98 232 38 213 46 135Z"/>
+<path d="M61 167C18 173 4 233 55 215Q74 207 84 190M248 167C301 171 311 232 261 216Q240 210 231 191"/>
+</g>
+<g fill="#bed5e5" opacity=".65"><ellipse cx="73" cy="79" rx="6" ry="10" transform="rotate(32 73 79)"/><circle cx="88" cy="65" r="5"/><circle cx="252" cy="94" r="6"/><circle cx="244" cy="78" r="4"/></g>
+<g fill="#ffb5bc"><ellipse cx="85" cy="139" rx="20" ry="11"/><ellipse cx="229" cy="139" rx="20" ry="11"/></g>
+<g id="open"><use href="#eye" x="105" y="111"/><use href="#eye" x="209" y="111"/></g>
+<path id="closed" d="M90 115q15 15 30 0M194 115q15 15 30 0" stroke="#23374b" stroke-width="6" fill="none" stroke-linecap="round"/>
+<use href="#whisk" x="72" y="133"/><use href="#whisk" transform="translate(242 133) scale(-1 1)"/>
+<ellipse cx="157" cy="137" rx="36" ry="24" fill="#fff2df"/>
+<path d="M143 124C143 114 171 114 171 124Q157 143 143 124" fill="#283d50"/>
+<path d="M157 129V138Q147 151 139 139M157 138Q167 151 175 139" stroke="#283d50" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g id="wear"></g></svg></button>
+<footer></footer></main>
+<dialog id="panel"></dialog><div id="arena" hidden></div>
+<script src="game.js"></script></html>
