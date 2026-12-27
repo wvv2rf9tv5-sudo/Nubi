@@ -58,6 +58,7 @@ s.owned=[...new Set([...s.owned,0,15,20,27])]
 function clothes(gear){return '<g stroke="#355671" stroke-width="3.5" stroke-linejoin="round">'+gear.slice(0,3).map(i=>catalog[i][3]).join('')+'</g>'}
 let scene=-1
 function render(){
+ if(!panel.open||!$('gender'))coat(s.gender)
  document.body.classList.toggle('sleep',s.sleep)
  $('name').textContent=s.name;pet.setAttribute('aria-label','Acariciar a '+s.name)
  $('shop').innerHTML=icon(6)+s.coins+'<b>+</b>'
@@ -144,10 +145,7 @@ function menu(title,items){
  let b=document.createElement('button');b.innerHTML=label;b.onclick=()=>{panel.close();action()};panel.append(b)}
  panel.showModal()
 }
-$('name').onclick=()=>{
- menu('¿Cómo se llama?', [['Guardar',()=>{s.name=$('nick').value.trim()||s.name;render()}]])
- let input=document.createElement('input');input.id='nick';input.maxLength=10;input.value=s.name;panel.children[0].after(input);input.select()
-}
+$('name').onclick=profile
 function shop(tab=0){
  let pick=s.gear[tab]
  panel.className='store'
@@ -194,6 +192,7 @@ const foods=[
 ]
 let page=0,drag
 function closeTray(){
+ endBath()
  cancelDrag();tray.hidden=true;main.classList.remove('feeding')
 }
 function serve(){
@@ -206,7 +205,7 @@ function serve(){
   b.onpointerdown=ev=>{
    if(!ev.isPrimary||drag)return
    if(c>s.coins){$('hint').textContent='Faltan monedas. ¡Pesca o elige la sardina!';return}
-   if(s.v[0]>=99.9&&(!j||s.v[2]>=99.9)&&(!e||s.v[3]>=99.9)){$('hint').textContent='¡Ya estoy llena!';return}
+   if(s.v[0]>=99.9&&(!j||s.v[2]>=99.9)&&(!e||s.v[3]>=99.9)){$('hint').textContent=s.gender==='m'?'¡Ya estoy lleno!':'¡Ya estoy llena!';return}
    b.setPointerCapture(ev.pointerId)
    drag={id:ev.pointerId,b,food,x:ev.clientX,y:ev.clientY}
    b.classList.add('held')
@@ -250,25 +249,303 @@ document.querySelector('footer').onclick=e=>{
  if(i===3){s.sleep=!s.sleep;render();say(s.sleep?'Zzz… ☾':'¡Buenos días!');return}
  if(s.sleep)return say('¡Despiértame primero!')
  if(i===0)serve()
- if(i===1){care(1,35,'¡Qué fresquita!');for(let j=0;j<20;j++){
- let el=document.createElement('span');el.style='position:absolute;pointer-events:none;border:2px solid white;background:#9beaff88;border-radius:100%;width:'+ (12+Math.random()*34)+'px;aspect-ratio:1;left:'+Math.random()*90+'%;bottom:10%';pet.append(el);el.animate([{opacity:1},{transform:'translateY(-36vh)',opacity:0}],1000+Math.random()*1300).onfinish=()=>el.remove()}}
- if(i===2)menu('Pesca rápida',[['Toca los peces durante 15 segundos para ganar monedas.<br><br>▶ Empezar',play]])
+ if(i===1)bath()
+ if(i===2)arcade()
 }
-function play(){
- arena.hidden=false;let score=0,end=Date.now()+15000
- arena.innerHTML='<strong></strong><p>¡Toca los peces!</p>'
- let hud=arena.firstChild
- function spawn(){
- let f=document.createElement('button');f.innerHTML=icon(0);f.style.left=Math.random()*(arena.clientWidth-75)+'px';f.style.top=0;arena.append(f)
- let motion=f.animate([{transform:'translateY('+arena.clientHeight+'px)'},{transform:'translateY(100px)'}],3000)
- motion.onfinish=()=>f.remove()
- f.onpointerdown=()=>{score++;f.remove()}
+// Perfil. Se conserva el pelaje original hasta la primera elección.
+const coats={
+ f:['#fffbf6','#ffe2df','#dbabc8','#ff96ac','<path fill="#ed8399" d="M75 81C51 65 74 56 77 67C83 54 100 69 75 81Z"/><circle cx="238" cy="69" r="6" fill="#ef97af"/>'],
+ m:['#f5feff','#cde9f9','#81adcf','#f3b4b1','<path d="M126 26Q156 10 191 26L168 29 153 43 149 28Z"/><ellipse cx="227" cy="65" rx="11" ry="7"/><circle cx="242" cy="77" r="5"/>']
+}
+let currentCoat=null
+function coat(kind){
+ if(currentCoat===kind)return
+ currentCoat=kind
+ const palette=coats[kind]||['#fffefa','#fffdf8','#c5dded','#ffb5bc','']
+ document.querySelectorAll('#fur stop').forEach((el,i)=>el.setAttribute('stop-color',palette[i]))
+ $('cheeks').setAttribute('fill',palette[3])
+ $('coatDetail').innerHTML=palette[4]
+}
+function profile(){
+ closeTray()
+ let kind=s.gender
+ panel.innerHTML='<h2>Mi foquita</h2><label>Nombre<input id="nick" maxlength="10" autocomplete="off"></label><svg class="portrait" viewBox="0 0 360 245"><use href="#model"/></svg><strong>Género</strong><div id="gender"><button data-kind="f">♀ Hembra</button><button data-kind="m">♂ Macho</button></div><p id="description"></p><button id="cancel">Cancelar</button><button class="primary" id="save">Guardar</button>'
+ $('nick').value=s.name
+ function draw(){
+  coat(kind)
+  $('description').textContent=kind==='m'?'Pelaje azul glaciar con motas':kind==='f'?'Pelaje rosa perla con un corazón':'Elige un aspecto o conserva el original'
+  for(const b of $('gender').children)b.setAttribute('aria-pressed',String(kind===b.dataset.kind))
  }
- spawn();let id=setInterval(spawn,550)
- let clock=setInterval(()=>{
- let left=Math.ceil((end-Date.now())/1000);hud.textContent=left+' s　🐟 '+score
- if(left<=0){clearInterval(clock);clearInterval(id);arena.hidden=true;arena.replaceChildren();s.coins+=score;s.v[3]=Math.max(0,s.v[3]-6);care(2,10+score,'¡Otra vez!');menu('¡Fin de la pesca!<br>+'+score+' monedas',[['Volver a jugar',play]])}
- },100)
+ for(const b of $('gender').children)b.onclick=()=>{kind=b.dataset.kind;draw()}
+ $('save').onclick=()=>{
+  s.gender=kind;s.name=$('nick').value.trim()||s.name
+  panel.close();render();say('¡Así me gusta! ♥')
+ }
+ $('cancel').onclick=()=>panel.close()
+ panel.addEventListener('close',()=>coat(s.gender),{once:true})
+ draw();panel.showModal()
+}
+
+// Baño por zonas, en coordenadas relativas al cuerpo.
+const patches=[[24,36],[44,23],[62,36],[34,75],[58,75]]
+let wash=null
+function bath(){
+ closeTray();tray.hidden=false;main.classList.add('feeding','bathing')
+ const layer=document.createElement('div')
+ layer.id='foam';pet.append(layer)
+ patches.forEach(([x,y])=>{
+  const spot=document.createElement('span')
+  spot.style.left=x+'%';spot.style.top=y+'%';layer.append(spot)
+ })
+ wash={layer,phase:0,done:new Set(),id:null}
+ tray.innerHTML='<div class="line"><strong id="step"></strong><button id="leave">Cerrar</button></div><p id="hint"></p><div id="progress"><div></div></div><button id="tool"></button>'
+ $('leave').onclick=closeTray
+ const tool=$('tool')
+ bathStep()
+ tool.onpointerdown=e=>{
+  if(!e.isPrimary||wash.id!==null)return
+  tool.setPointerCapture(e.pointerId)
+  wash.id=e.pointerId;wash.x=e.clientX;wash.y=e.clientY
+  wash.timer=setTimeout(()=>{
+   const obj=document.createElement('div')
+   obj.id='washTool';obj.textContent=wash.phase?'🚿':'🧽'
+   main.append(obj);wash.obj=obj;moveBath()
+  },150)
+ }
+ tool.onpointermove=e=>{
+  if(wash?.id!==e.pointerId)return
+  wash.x=e.clientX;wash.y=e.clientY;moveBath()
+ }
+ tool.onpointerup=tool.onpointercancel=tool.onlostpointercapture=e=>{
+  if(wash?.id===e.pointerId)releaseBath()
+ }
+ tool.onclick=e=>{
+  if(e.detail===0&&!e.pointerType&&wash){
+   const next=patches.findIndex((_,i)=>!wash.done.has(i))
+   cleanSpot(next)
+  }
+ }
+}
+function bathStep(){
+ const rinse=wash.phase===1
+ $('step').textContent=rinse?'2 de 2 · Aclarar':'1 de 2 · Enjabonar'
+ $('tool').innerHTML=rinse?'🚿 <b>Ducha</b>':'🧽 <b>Esponja</b>'
+ $('hint').textContent=rinse?'Arrastra la ducha sobre toda la espuma':'Mantén pulsada la esponja y frota los círculos'
+ $('progress').firstChild.style.width=(rinse?50:0)+'%'
+}
+function releaseBath(){
+ if(!wash)return
+ clearTimeout(wash.timer);wash.obj?.remove();wash.obj=null;wash.id=null
+}
+function endBath(){
+ if(!wash)return
+ releaseBath();wash.layer.remove();wash=null;main.classList.remove('bathing')
+}
+window.addEventListener('blur',releaseBath)
+function moveBath(){
+ if(!wash?.obj)return
+ const {x,y,obj,phase}=wash
+ obj.style.left=x+'px';obj.style.top=y+'px'
+ const r=pet.getBoundingClientRect()
+ for(const [i,[px,py]] of patches.entries()){
+  if(!wash||phase!==wash.phase)return
+  if(Math.hypot(x-r.left-r.width*px/100,y-r.top-r.height*py/100)<Math.max(33,r.width*.14))cleanSpot(i)
+ }
+}
+function cleanSpot(i){
+ if(i<0||wash.done.has(i))return
+ const spot=wash.layer.children[i],r=spot.getBoundingClientRect()
+ wash.done.add(i)
+ spot.className=wash.phase?'clean':'soapy'
+ burst(r.x+r.width/2,r.y+r.height/2,wash.phase?'💧':'🫧',3)
+ $('progress').firstChild.style.width=(wash.phase*50+wash.done.size*10)+'%'
+ if(wash.done.size<patches.length)return
+ releaseBath()
+ if(!wash.phase){
+  wash.phase=1;wash.done.clear();bathStep()
+ }else{
+  closeTray();tick();care(1,55,s.gender==='m'?'¡Qué fresquito!':'¡Qué fresquita!')
+  burst(innerWidth/2,innerHeight*.6,'✨',10)
+ }
+}
+
+// Recreativos. Cada partida gestiona sus temporizadores y las monedas se pagan al terminar.
+const games=[
+ ['🐟','Pesca rápida','Toca todos los peces que puedas antes de que escapen.',15],
+ ['🐚','Parejas del mar','Destapa dos cartas cada vez y encuentra las seis parejas.',45],
+ ['🎵','Eco polar','Mira qué animales se iluminan y repite la secuencia en orden. Cada ronda añade un paso.',0],
+ ['🌊','Surf entre hielos','Arrastra a Nubi de lado a lado. Recoge estrellas y evita los témpanos. Tienes tres vidas.',30]
+]
+s.best??=[0,0,0,0]
+let session=null
+function arcade(){
+ panel.className='arcade'
+ panel.innerHTML='<h2>¡A jugar!</h2><p>Gana monedas y supera tus récords</p><div id="library"></div><button id="leaveGames">Cerrar</button>'
+ games.forEach(([sym,name,,seconds],i)=>{
+  let b=document.createElement('button')
+  b.innerHTML='<span>'+sym+'</span><div>'+name+'<small>'+(seconds?seconds+' s':'Por rondas')+' · Récord '+s.best[i]+'</small></div><b>›</b>'
+  b.onclick=()=>{panel.close();panel.className='';menu(name,[['▶ Empezar',()=>startGame(i)],['Más juegos',arcade]])
+   panel.querySelector('h2').insertAdjacentHTML('afterend','<p>'+games[i][2]+'</p>')
+  }
+  $('library').append(b)
+ })
+ $('leaveGames').onclick=()=>panel.close();panel.showModal()
+}
+function startGame(i){
+ if(session)return
+ tick()
+ const [,name,,seconds]=games[i]
+ arena.hidden=false;arena.className='mode'+i
+ arena.innerHTML='<div class="gamebar"><button id="quit">Salir</button><strong>'+name+'</strong><span id="time"></span></div><div class="scoreline"><span id="points"></span><span id="record">🏆 '+s.best[i]+'</span></div><div id="board"></div><div id="guide"></div>'
+ const g=session={i,score:0,board:$('board'),timers:new Set(),end:performance.now()+seconds*1000}
+ function later(fn,ms){
+  const t=setTimeout(()=>{g.timers.delete(t);if(session===g)fn()},ms);g.timers.add(t)
+ }
+ g.later=later
+ g.add=n=>{g.score+=n;$('points').textContent='⭐ '+g.score}
+ g.add(0)
+ g.finish=(result,quit=false)=>{
+  if(session!==g)return
+  session=null;g.timers.forEach(clearTimeout);cancelAnimationFrame(g.frame)
+  arena.hidden=true;arena.replaceChildren()
+  if(quit){arcade();return}
+  tick()
+  const record=g.score>s.best[i]
+  s.best[i]=Math.max(s.best[i],g.score)
+  let coins=Math.min(45,g.score+(i===1&&g.score===18?6:0))
+  s.coins+=coins;s.v[3]=Math.max(0,s.v[3]-6)
+  care(2,Math.min(35,6+g.score),'¡Otra partida!')
+  menu(result,[['Volver a jugar',()=>startGame(i)],['Más juegos',arcade]])
+  panel.querySelector('h2').insertAdjacentHTML('afterend','<p>'+(record?'🏆 ¡Nuevo récord!<br>':'')+g.score+' puntos · +'+coins+' 🪙</p>')
+ }
+ $('quit').onclick=()=>g.finish('',true)
+ function clock(){
+  const left=Math.ceil((g.end-performance.now())/1000)
+  if(left<=0)return g.finish('¡Tiempo!')
+  $('time').textContent=left+' s'
+  later(clock,150)
+ }
+ if(seconds)clock()
+ ;[fishGame,pairsGame,echoGame,surfGame][i](g)
+}
+function fishGame(g){
+ $('guide').textContent='Toca los peces · Los dorados valen 3'
+ function spawn(){
+  const b=document.createElement('button'),gold=Math.random()<.16
+  b.className='fish';b.setAttribute('aria-label',gold?'Pez dorado':'Pez')
+  b.innerHTML=icon(0);if(gold)b.classList.add('gold')
+  b.style.left=Math.random()*(g.board.clientWidth-65)+'px'
+  g.board.append(b)
+  const motion=b.animate([{transform:'translateY('+g.board.clientHeight+'px)'},{transform:'translateY(-76px)'}],gold?2000:3200)
+  motion.onfinish=()=>b.remove()
+  b.onclick=()=>{if(!b.isConnected)return;g.add(gold?3:1);b.remove()}
+  g.later(spawn,490)
+ }
+ spawn()
+}
+function pairsGame(g){
+ const cards=Array.from('🐠🐬🐙🐢🦀🐡'.repeat(2))
+ for(let i=cards.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[cards[i],cards[j]]=[cards[j],cards[i]]
+ }
+ let first=null,busy=false
+ $('guide').textContent='Encuentra las seis parejas'
+ for(const symbol of cards){
+  const b=document.createElement('button')
+  const cover=el=>{el.textContent='🐚';el.className=''}
+  cover(b)
+  b.onclick=()=>{
+   if(busy||b===first||b.disabled)return
+   b.textContent=symbol;b.className='reveal'
+   if(!first){first=b;return}
+   const a=first;first=null
+   if(a.textContent===symbol){
+    a.disabled=b.disabled=true;g.add(3)
+    $('guide').textContent='¡Pareja! '+g.score/3+' de 6'
+    if(g.score===18){busy=true;g.finish('¡Seis parejas!')}
+   }else{
+    busy=true;g.later(()=>{cover(a);cover(b);busy=false},670)
+   }
+  }
+  g.board.append(b)
+ }
+}
+function echoGame(g){
+ const sequence=[],pads=[]
+ let input=false,cursor=0
+ function blink(b){
+  b.classList.remove('lit');void b.offsetWidth;b.classList.add('lit')
+  g.later(()=>b.classList.remove('lit'),320)
+ }
+ function round(){
+  input=false;cursor=0
+  sequence.push(Math.floor(Math.random()*4))
+  $('time').textContent='Ronda '+sequence.length
+  $('guide').textContent='Mira la secuencia…'
+  sequence.forEach((v,i)=>g.later(()=>blink(pads[v]),520+i*580))
+  g.later(()=>{input=true;$('guide').textContent='Tu turno · 0 de '+sequence.length},520+sequence.length*580)
+ }
+ for(const symbol of ['🐳','🐧','🦭','🐡']){
+  const b=document.createElement('button'),idx=pads.length
+  b.textContent=symbol;pads.push(b);g.board.append(b)
+  b.onclick=()=>{
+   if(!input)return
+   blink(b)
+   if(idx!==sequence[cursor]){input=false;g.finish('¡Fin de la secuencia!');return}
+   cursor++;$('guide').textContent='Tu turno · '+cursor+' de '+sequence.length
+   if(cursor===sequence.length){
+    input=false;g.add(4);$('guide').textContent='¡Así se hace!'
+    if(cursor===10)g.finish('¡Memoria perfecta!')
+    else g.later(round,750)
+   }
+  }
+ }
+ round()
+}
+function surfGame(g){
+ const board=g.board,seal=document.createElement('div')
+ seal.id='surfer';seal.innerHTML='<svg viewBox="0 0 360 245"><use href="#model"/>'+clothes(s.gear)+'</svg>'
+ board.append(seal)
+ let x=.5,lives=3,last=performance.now(),next=0,hits=0
+ let drops=[]
+ function steer(e){
+  const r=board.getBoundingClientRect()
+  x=Math.max(.1,Math.min(.9,(e.clientX-r.left)/r.width))
+ }
+ board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);steer(e)}
+ board.onpointermove=e=>{if(board.hasPointerCapture(e.pointerId))steer(e)}
+ board.tabIndex=0;board.focus()
+ board.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')x=Math.max(.1,Math.min(.9,x+(e.key==='ArrowLeft'?-.09:.09)))}
+ function frame(now){
+  if(session!==g)return
+  const w=board.clientWidth,h=board.clientHeight,dt=Math.min(.06,(now-last)/1000)
+  last=now
+  const progress=1-(g.end-now)/30000
+  seal.style.left=x*100+'%'
+  if(now>=next){
+   const el=document.createElement('span'),ice=Math.random()<.43
+   el.textContent=ice?'🧊':'⭐';el.className='drop';board.append(el)
+   drops.push({x:.1+.8*Math.random(),y:-.08,el,ice})
+   next=now+700-310*progress
+  }
+  for(const d of drops){
+   d.y+=dt*(.31+.25*progress)
+   d.el.style.left=d.x*100+'%';d.el.style.top=d.y*100+'%'
+   if(Math.abs(d.x-x)*w<seal.offsetWidth*.44+11&&Math.abs(d.y-.85)*h<seal.offsetHeight*.38+12){
+    if(d.ice&&now>=hits){
+     hits=now+1100;lives--;seal.animate([{opacity:.25},{opacity:1}],{duration:260,iterations:4})
+     if(!lives)return g.finish('¡Al agua!')
+    }else if(!d.ice){g.add(1);seal.animate([{scale:'1.22'},{scale:'1'}],250)}
+    d.y=2
+   }
+   if(d.y>1.1)d.el.remove()
+  }
+  drops=drops.filter(d=>d.y<=1.1)
+  $('guide').textContent='❤️'.repeat(lives)+' · Atrapa ⭐ y evita 🧊'
+  g.frame=requestAnimationFrame(frame)
+ }
+ g.frame=requestAnimationFrame(frame)
 }
 tick();say()
 setInterval(()=>{tick();if(!pet.classList.contains('happy'))say()},15000)

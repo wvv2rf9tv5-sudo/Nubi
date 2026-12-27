@@ -33,3 +33,11 @@ GitHub Pages solo sirve la web. El servicio opcional de avisos de este repositor
 El servidor recibe un identificador aleatorio, la dirección de entrega de Web Push y hasta cuatro horas previstas. No recibe tu nombre ni tu partida. Genera claves VAPID propias por instalación. El mensaje de cuidado se calcula en el dispositivo. Para eliminar el registro, pulsa Desactivar avisos con conexión. Si juegas sin internet, los horarios anteriores pueden seguir vigentes hasta que te reconectes. La entrega depende de la red, del servidor, de los permisos y de los modos de concentración.
 
 La configuración está pensada para uso personal con la página de este repositorio. Antes de ofrecer el servidor a terceros, configura límites de uso. Si cambias de dominio, actualiza el origen de avisos.mjs.
+
+## Perfil, baño y juegos
+
+Pulsa el nombre para editarlo y probar el pelaje rosa perla (hembra) o azul glaciar (macho). Puedes conservar el aspecto original si todavía no has elegido. Cambiar el género conserva tus monedas, compras, récords y necesidades.
+
+En Baño, mantén pulsada la esponja y pásala por los cinco círculos. Levanta el dedo y arrastra la ducha por la espuma para recuperar hasta 55 puntos de higiene.
+
+En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar y Surf entre hielos. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
