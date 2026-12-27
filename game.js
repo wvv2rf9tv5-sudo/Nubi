@@ -13,31 +13,131 @@ const icon=n=>'<svg viewBox="0 0 50 50" stroke="#294969" stroke-width="2.8" stro
 const colors=['#ffad49','#42c1ed','#ff668c','#9973ee'],labels=['Comida','Higiene','Alegría','Energía']
 $('stats').innerHTML=labels.map((v,i)=>'<article>'+icon([0,1,4,5][i])+v+'<i><em style="background:'+colors[i]+'"></em></i></article>').join('')
 const outfits=['','<path fill="#ff728f" d="M214 45Q184 5 184 45T214 45Q251 16 245 54T214 45"/><circle cx="214" cy="45" r="10" fill="#ffacbc"/>','<path fill="#ffce46" d="M120 45L108 8 140 26 158 2 178 26 208 8 198 45Z"/><circle cx="158" cy="29" r="7" fill="#ff7895"/>','<path fill="#76e0bc" d="M65 70Q100 -15 205 26L199 44Q133 31 65 70Z"/><circle cx="120" cy="14" r="13" fill="white"/>']
+const main=document.querySelector('main'),tray=$('tray'),footer=document.querySelector('footer')
+const scenes=[
+ ['Bahía polar','❄️',0,'#65ccfa','#d5faff','#50cde6','#88e4fa','#defaff','❄️',''],
+ ['Playa coral','🏝️',25,'#4fc8fc','#fffac7','#19bdbc','#77f5d6','#ffe2a3','🐚','🌴'],
+ ['Atardecer','🌅',40,'#ce85da','#ffd68a','#ed907d','#bf82bb','#ffd4b6','✨','🌺'],
+ ['Aurora','🌌',65,'#304588','#62e7cc','#255b99','#74b1de','#bfdcff','✦','🌲'],
+ ['Lago de loto','🪷',45,'#9bdece','#fffbcf','#38aea3','#9ddc88','#cef0c2','🪷','🎋'],
+ ['Noche lunar','🌙',60,'#192956','#706bba','#365692','#927ecf','#dedafb','⭐','🌲'],
+ ['Sakura','🌸',55,'#eeadce','#ffebdb','#7c9bd8','#f6bfd7','#fff2f5','🌸','🌳'],
+ ['Volcán','🌋',80,'#eb704e','#ffbe65','#744f73','#b78384','#f6c493','🔥','🌋']
+]
+function paint(el,n){
+ const [,,,a,b,c,d,ground]=scenes[n]
+ el.style.background='linear-gradient('+a+','+b+' 49%,'+c+' 49%,'+d+' 69%,'+ground+' 69%)'
+}
+function landscape(n){
+ const [,,,,,,,ground,flake,edge]=scenes[n]
+ const moon=n===5,night=moon||n===3
+ let html='<svg viewBox="0 0 400 800" preserveAspectRatio="none">'
+ if(n===3)html+='<path d="M-20 240 Q100 320 180 220 T430 193" stroke="#90ffaf" stroke-width="46" opacity=".42" fill="none"/>'
+ if(n)html+='<circle cx="308" cy="'+(n===2?365:240)+'" r="37" fill="#fff4b1"/>'+(moon?'<circle cx="296" cy="228" r="34" fill="#4d508c"/>':'')+
+ '<path fill="#355781" opacity=".45" d="M0 400V325L78 376 119 364 203 403 290 383 342 342 400 326V405Z"/>'+
+ '<path d="M0 425h92m220 10h70M35 458h77m224 35h72M0 512h78" stroke="#ffffff85" stroke-linecap="round" stroke-width="5"/>'+
+ '<path fill="'+ground+'" d="M0 523Q200 575 400 523V800H0Z"/>'
+ html+='</svg>'
+ if(edge)html+='<span style="left:-6%;top:36%;font-size:min(21vw,13dvh)">'+edge+'</span><span style="right:-4%;top:39%;font-size:min(15vw,9dvh)">'+edge+'</span>'
+ for(let i=0;i<12;i++)html+='<span style="left:'+((i*37+3)%97)+'%;top:'+((n===1||n===4?66:21)+i*13%(n===1||n===4?15:night?23:46))+'%;font-size:'+(10+i%4*3)+'px;color:white;opacity:.76;animation-delay:-'+i*.43+'s">'+flake+'</span>'
+ return html
+}
+const stamp=(symbol,x,y,size,angle=0)=>'<text text-anchor="middle" transform="translate('+x+' '+y+') rotate('+angle+')" font-size="'+size+'" stroke="none">'+symbol+'</text>'
+const catalog=[
+ ['Nada','—',0,''],['Lazo','🎀',15,outfits[1]],['Corona','👑',50,outfits[2]],['Gorro','🧢',30,outfits[3]],
+ ...[['Margarita','🌼',12],['Hechicera','🎩',45],['Fresita','🍓',22],['Capitana','⛵',36],['Fiesta','🥳',32],['Ranita','🐸',27],['Helado','🍦',28],['Mariposa','🦋',38],['Exploradora','👒',42],['Estrella','⭐',25],['Unicornio','🦄',75]].map(([name,sym,p],i)=>[name,sym,p,stamp(sym,i%2?158:217,i%2?42:66,i%2?72:51,i%2?0:20)]),
+ ['Sin gafas','—',0,''],
+ ...[['Rosa','🩷',16,'#ea5993'],['Sol','🕶️',24,'#243047'],['Océano','💎',34,'#247ddd'],['Oro','✨',45,'#daa52d']].map(([name,sym,p,color],i)=>[name,sym,p,'<g stroke="'+color+'" stroke-width="5" fill="'+color+'" fill-opacity="'+(i===1?.83:.15)+'"><path d="M74 105L49 96M240 105L265 96M135 107Q157 96 179 107" fill="none"/><circle cx="105" cy="111" r="30"/><circle cx="209" cy="111" r="30"/></g>']),
+ ['Sin collar','—',0,''],
+ ...[['Perla','🫧',15],['Corazón','💗',24],['Concha','🐚',28],['Pajarita','🎀',30],['Medalla','🥇',50],['Cristal','💎',60]].map(([name,sym,p],i)=>[name,sym,p,'<path d="M81 167Q157 205 234 167" fill="none" stroke="'+['#a7def0','#fa819b','#f4be90','#9864bc','#e6b148','#6599db'][i]+'" stroke-width="7"/>'+stamp(sym,157,203,39)]),
+ ...scenes
+]
+const slots=['Cabeza','Gafas','Cuello','Paisajes'],starts=[0,15,20,27,catalog.length]
+s.gear??=[s.item,15,20,27]
+s.owned=[...new Set([...s.owned,0,15,20,27])]
+function clothes(gear){return '<g stroke="#355671" stroke-width="3.5" stroke-linejoin="round">'+gear.slice(0,3).map(i=>catalog[i][3]).join('')+'</g>'}
+let scene=-1
 function render(){
  document.body.classList.toggle('sleep',s.sleep)
  $('name').textContent=s.name;pet.setAttribute('aria-label','Acariciar a '+s.name)
  $('shop').innerHTML=icon(6)+s.coins+'<b>+</b>'
- $('wear').innerHTML='<g stroke="#355671" stroke-width="3.5" stroke-linejoin="round">'+outfits[s.item]+'</g>'
- document.querySelectorAll('em').forEach((el,i)=>{el.style.width=s.v[i]+'%';el.parentNode.parentNode.title=labels[i]+' '+Math.round(s.v[i])+'%'})
- document.querySelector('footer').innerHTML=['Comer','Baño','Jugar',s.sleep?'Despertar':'Dormir'].map((a,i)=>'<button style="background:'+['#ffda82','#93edff','#ffacc0','#ccbcff'][i]+'">'+icon(i)+a+'</button>').join('')
+ $('wear').innerHTML=clothes(s.gear)
+ const n=s.gear[3]-27
+ if(scene!==n){
+  scene=n;paint(main,n);$('weather').innerHTML=landscape(n)
+  for(const id of ['ice','land','cloud'])$(id).style.display=n?'none':''
+ }
+ document.querySelectorAll('#stats em').forEach((el,i)=>{
+  let card=el.closest('article'),low=s.v[i]<20
+  card.classList.toggle('low',low);main.classList.toggle('low'+i,low)
+  el.style.width=s.v[i]+'%'
+  if(!card.querySelector('small'))el.parentNode.insertAdjacentHTML('beforebegin','<small></small>')
+  card.querySelector('small').textContent=' '+Math.floor(s.v[i])+'%'
+ })
+ $('bell').classList.toggle('warn',s.v.some(x=>x<20)||!!s.syncError)
+ if(footer.dataset.sleep!==String(s.sleep)){
+  footer.dataset.sleep=s.sleep
+  footer.innerHTML=['Comer','Baño','Jugar',s.sleep?'Despertar':'Dormir'].map((a,i)=>'<button style="background:'+['#ffda82','#93edff','#ffacc0','#ccbcff'][i]+'">'+icon(i)+a+'</button>').join('')
+ }
  try{localStorage.nubi1=JSON.stringify(s)}catch{}
+ updateAlerts(s)
 }
 function tick(){
  let t=Math.max(0,Date.now()-s.time)/60000;s.time=Date.now()
- s.v=s.v.map((v,i)=>Math.min(100,Math.max(0,v-t*[.32,.2,.26,s.sleep?-45:.24][i])))
+ s.v=s.v.map((v,i)=>Math.min(100,Math.max(0,v-t*rates(s.sleep)[i])))
  render()
 }
 let timeout
+const needs=['¡Tengo hambre!','¿Me das un baño?','Necesito mimos…','¡Qué sueño!']
 function say(msg){
  clearTimeout(timeout)
- $('msg').innerHTML=msg|| (s.sleep?'Zzz… ☾':Math.min(...s.v)<30?['¡Tengo hambre!','¿Un bañito?','¿Jugamos?','Tengo sueño…'][s.v.indexOf(Math.min(...s.v))]:'¡Hola! <b>♥</b>')
- if(msg)timeout=setTimeout(()=>say(),3000)
+ $('msg').innerHTML=msg||(s.sleep?'Zzz… ☾':Math.min(...s.v)<20?needs[s.v.indexOf(Math.min(...s.v))]:'¡Hola! <b>♥</b>')
+ if(msg)timeout=setTimeout(()=>say(),2600)
 }
+let reaction
 function care(i,n,msg){
  s.v[i]=Math.min(100,s.v[i]+n);render();say(msg)
- pet.classList.add('happy');setTimeout(()=>pet.classList.remove('happy'),550)
+ clearTimeout(reaction);pet.classList.add('happy');reaction=setTimeout(()=>pet.classList.remove('happy'),800)
 }
-pet.onclick=()=>s.sleep?say('Zzz…'):care(2,5,'¡Más mimos! <b>♥</b>')
+function burst(x,y,symbol,count=6){
+ for(let i=0;i<count;i++){
+  const el=document.createElement('span')
+  el.className='spark';el.textContent=symbol
+  el.style.left=x-16+'px';el.style.top=y-20+'px';main.append(el)
+  const dx=(Math.random()-.5)*155,dy=50+Math.random()*90
+  el.animate([{transform:'scale(.3)'},{transform:'translate('+dx/2+'px,-'+dy/2+'px) scale(1)',opacity:1},{transform:'translate('+dx+'px,-'+dy+'px) scale(.7)',opacity:0}],{duration:900,delay:55*i,fill:'both'}).onfinish=()=>el.remove()
+ }
+}
+const cuddles=[
+ ['¡Otra cosquilla!','💗','rotate(-8deg)','rotate(8deg)'],
+ ['¡Qué gustito!','✨','scale(1.09,.86)','scale(.97,1.05)'],
+ ['¡Te quiero!','💕','translateY(-13%) rotate(5deg)','translateY(-4%) rotate(-5deg)'],
+ ['¡Besito!','💋','scale(1.12)','scale(1.06)'],
+ ['¡Qué suave!','🌸','skewX(7deg)','skewX(-7deg)']
+]
+let stroke,pose
+function cuddle(n,x,y){
+ if(s.sleep)return say('Zzz…')
+ const [phrase,sym,a,b]=cuddles[n]
+ care(2,n===4?10:5,phrase);burst(x,y,sym)
+ pose?.cancel();pose=$('seal').animate(['none',a,b,a,'none'].map(transform=>({transform})),{duration:730,easing:'ease-in-out'})
+}
+pet.onpointerdown=e=>{
+ if(!tray.hidden||!e.isPrimary)return
+ pet.setPointerCapture(e.pointerId);stroke={x:e.clientX,y:e.clientY,d:0,id:e.pointerId}
+}
+pet.onpointermove=e=>{
+ if(stroke?.id!==e.pointerId)return
+ const d=Math.hypot(stroke.x-e.clientX,stroke.y-e.clientY)
+ if(d>22){stroke.d+=d;stroke.x=e.clientX;stroke.y=e.clientY;if(!s.sleep)burst(e.clientX,e.clientY,'💗',1)}
+}
+pet.onpointercancel=()=>stroke=null
+pet.onpointerup=e=>{
+ if(stroke?.id!==e.pointerId)return
+ let r=pet.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ cuddle(stroke.d>45?4:y<.34?1:x>.76?2:y>.68?0:3,e.clientX,e.clientY);stroke=null
+}
+pet.onclick=e=>{if(!e.detail&&tray.hidden){let r=pet.getBoundingClientRect();cuddle(2,r.left+r.width/2,r.top+60)}}
 function menu(title,items){
  panel.innerHTML='<h2>'+title+'</h2>'
  for(let [label,action] of [...items,['Cerrar',()=>{}]]){
@@ -48,19 +148,108 @@ $('name').onclick=()=>{
  menu('¿Cómo se llama?', [['Guardar',()=>{s.name=$('nick').value.trim()||s.name;render()}]])
  let input=document.createElement('input');input.id='nick';input.maxLength=10;input.value=s.name;panel.children[0].after(input);input.select()
 }
-$('shop').onclick=()=>menu('Tienda · '+s.coins+' monedas',['Sin accesorio','Lazo','Corona','Gorro'].map((v,i)=>{
- let price=[0,15,50,30][i]
- return [v+(s.item===i?' ✓':s.owned.includes(i)?' · Poner':' · '+price+' 🪙'),()=>{
- if(!s.owned.includes(i)){if(s.coins<price)return say('¡Pesca para ganar monedas!');s.coins-=price;s.owned.push(i)}
- s.item=i;care(2,5,'¿Qué tal me queda?')
- }]
-}))
+function shop(tab=0){
+ let pick=s.gear[tab]
+ panel.className='store'
+ panel.innerHTML='<div class="line"><strong>Tienda</strong><span id="bank"></span><button id="exit">Cerrar</button></div><div id="preview"><div class="backdrop"></div><svg viewBox="0 0 360 245"><use href="#model"/><g id="test"></g></svg></div><nav></nav><div class="grid"></div><button id="buy"></button>'
+ $('exit').onclick=()=>panel.close()
+ const grid=panel.querySelector('.grid')
+ slots.forEach((v,i)=>{
+  let b=document.createElement('button');b.textContent=v;b.classList.toggle('chosen',tab===i);b.onclick=()=>shop(i);panel.querySelector('nav').append(b)
+ })
+ function preview(){
+  const gear=s.gear.slice();gear[tab]=pick
+  const scene=gear[3]-27,owned=s.owned.includes(pick),price=catalog[pick][2]
+  $('bank').textContent='🪙 '+s.coins
+  $('test').innerHTML=clothes(gear)
+  paint($('preview'),scene);panel.querySelector('.backdrop').innerHTML=landscape(scene)
+  for(const b of grid.children){
+   const id=Number(b.dataset.id)
+   b.classList.toggle('pick',id===pick)
+   b.querySelector('small').textContent=id===s.gear[tab]?'En uso':s.owned.includes(id)?'En propiedad':catalog[id][2]+' 🪙'
+  }
+  $('buy').textContent=pick===s.gear[tab]?'En uso ✓':owned?'Usar':price>s.coins?'Faltan '+(price-s.coins)+' monedas · Ve a pescar':'Comprar y usar · '+price+' 🪙'
+  $('buy').disabled=pick===s.gear[tab]||(!owned&&price>s.coins)
+ }
+ for(let i=starts[tab];i<starts[tab+1];i++){
+  const [name,symbol]=catalog[i],b=document.createElement('button')
+  b.dataset.id=i;b.innerHTML='<span>'+symbol+'</span>'+name+'<small></small>'
+  b.onclick=()=>{pick=i;preview()};grid.append(b)
+ }
+ $('buy').onclick=()=>{
+  if(!s.owned.includes(pick)){
+   if(s.coins<catalog[pick][2])return
+   s.coins-=catalog[pick][2];s.owned.push(pick)
+  }
+  s.gear[tab]=pick;s.item=s.gear[0];render();preview();say('¡Me encanta!')
+ }
+ preview();if(!panel.open)panel.showModal()
+}
+panel.addEventListener('close',()=>{if(!panel.open)panel.className=''})
+$('shop').onclick=()=>{closeTray();shop()}
+const foods=[
+ ['Sardina','🐟',10,0,0,0],['Gambita','🦐',15,3,0,2],['Calamar','🦑',20,0,6,4],
+ ['Sushi','🍣',25,8,2,6],['Cangrejo','🦀',30,4,10,8],['Salmón','🍱',38,6,13,11],
+ ['Langosta','🦞',44,16,6,14],['Paella','🥘',55,12,17,18],['Festín','🍲',70,20,25,25]
+]
+let page=0,drag
+function closeTray(){
+ cancelDrag();tray.hidden=true;main.classList.remove('feeding')
+}
+function serve(){
+ main.classList.add('feeding');tray.hidden=false
+ tray.innerHTML='<div class="line"><button aria-label="Anterior">‹</button><strong>Menú '+(page+1)+'/3 · '+s.coins+' 🪙</strong><button aria-label="Siguiente">›</button><button>Cerrar</button></div><p id="hint">Mantén pulsado y arrastra hasta mi boca</p><div class="foods"></div>'
+ tray.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cancelDrag();if(i===2)return closeTray();page=(page+(i?1:2))%3;serve()})
+ foods.slice(page*3,page*3+3).forEach(food=>{
+  const [name,sym,f,j,e,c]=food,b=document.createElement('button')
+  b.innerHTML='<span>'+sym+'</span>'+name+'<small>🐟+'+f+' ♥+'+j+' ⚡+'+e+'</small><b>'+(c?c+' 🪙':'Gratis')+'</b>'
+  b.onpointerdown=ev=>{
+   if(!ev.isPrimary||drag)return
+   if(c>s.coins){$('hint').textContent='Faltan monedas. ¡Pesca o elige la sardina!';return}
+   if(s.v[0]>=99.9&&(!j||s.v[2]>=99.9)&&(!e||s.v[3]>=99.9)){$('hint').textContent='¡Ya estoy llena!';return}
+   b.setPointerCapture(ev.pointerId)
+   drag={id:ev.pointerId,b,food,x:ev.clientX,y:ev.clientY}
+   b.classList.add('held')
+   drag.timer=setTimeout(()=>{
+    const bite=document.createElement('div');bite.id='bite';bite.textContent=sym;main.append(bite)
+    main.classList.add('target');$('hint').textContent='¡Suelta en la boca!';moveFood()
+   },180)
+  }
+  b.onpointermove=ev=>{if(drag?.id===ev.pointerId){drag.x=ev.clientX;drag.y=ev.clientY;moveFood()}}
+  b.onpointerup=ev=>{
+   if(drag?.id!==ev.pointerId)return
+   drag.x=ev.clientX;drag.y=ev.clientY
+   const ok=moveFood();cancelDrag()
+   if(!ok){$('hint').textContent='Mantén pulsado y suelta en la boca';return}
+   tick();if(s.coins<c)return
+   s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e)
+   closeTray();care(0,f,'¡Ñam! +'+f+' de comida');burst(ev.clientX,ev.clientY,'✨')
+   $('seal').animate([{transform:'scale(1)'},{transform:'scale(1.05,.94)'},{transform:'scale(1)'}],{iterations:3,duration:280})
+  }
+  b.onpointercancel=b.onlostpointercapture=ev=>{if(drag?.id===ev.pointerId)cancelDrag()}
+  b.onclick=ev=>{if(ev.detail===0&&ev.pointerType!=='touch'&&ev.pointerType!=='mouse')menu('¿Dar '+name+'?',[['Sí',()=>{if(c<=s.coins){s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e);closeTray();care(0,f,'¡Ñam!')}}]])}
+  tray.querySelector('.foods').append(b)
+ })
+}
+function moveFood(){
+ if(!drag||!$('bite'))return false
+ let {x,y}=drag,r=$('mouth').getBoundingClientRect()
+ const near=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)<Math.max(38,r.width*1.6)
+ $('bite').style.left=x+'px';$('bite').style.top=y+'px';$('mouth').style.stroke=near?'#7affb8':'white'
+ return near
+}
+function cancelDrag(){
+ clearTimeout(drag?.timer);drag?.b.classList.remove('held');drag=null
+ $('bite')?.remove();main.classList.remove('target')
+}
+window.addEventListener('blur',cancelDrag)
+$('bell').onclick=()=>{closeTray();tick();alertsPanel()}
 document.querySelector('footer').onclick=e=>{
  let i=[...e.currentTarget.children].indexOf(e.target.closest('button'));if(i<0)return
  tick()
  if(i===3){s.sleep=!s.sleep;render();say(s.sleep?'Zzz… ☾':'¡Buenos días!');return}
  if(s.sleep)return say('¡Despiértame primero!')
- if(i===0)menu('Hora de comer',[['🐟 Sardina',()=>care(0,20,'¡Ñam, ñam!')],['🦐 Gambita',()=>care(0,15,'¡Qué rica!')],['🦑 Calamar',()=>care(0,25,'¡Mi favorito!')]])
+ if(i===0)serve()
  if(i===1){care(1,35,'¡Qué fresquita!');for(let j=0;j<20;j++){
  let el=document.createElement('span');el.style='position:absolute;pointer-events:none;border:2px solid white;background:#9beaff88;border-radius:100%;width:'+ (12+Math.random()*34)+'px;aspect-ratio:1;left:'+Math.random()*90+'%;bottom:10%';pet.append(el);el.animate([{opacity:1},{transform:'translateY(-36vh)',opacity:0}],1000+Math.random()*1300).onfinish=()=>el.remove()}}
  if(i===2)menu('Pesca rápida',[['Toca los peces durante 15 segundos para ganar monedas.<br><br>▶ Empezar',play]])
@@ -81,5 +270,6 @@ function play(){
  if(left<=0){clearInterval(clock);clearInterval(id);arena.hidden=true;arena.replaceChildren();s.coins+=score;s.v[3]=Math.max(0,s.v[3]-6);care(2,10+score,'¡Otra vez!');menu('¡Fin de la pesca!<br>+'+score+' monedas',[['Volver a jugar',play]])}
  },100)
 }
-tick();say();setInterval(()=>{tick();say()},30000);document.addEventListener('visibilitychange',tick)
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>say('Sin conexión aún no disponible'))
+tick();say()
+setInterval(()=>{tick();if(!pet.classList.contains('happy'))say()},15000)
+document.addEventListener('visibilitychange',()=>{tick();say()})

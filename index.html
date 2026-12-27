@@ -11,8 +11,9 @@ footer{bottom:max(4dvh,env(safe-area-inset-bottom));gap:3%;align-items:stretch}f
 dialog{border:none;border-radius:30px;color:inherit;text-align:center;width:min(90%,390px);padding:24px;background:#effaff;box-shadow:0 8px #78bbdb}dialog::backdrop{background:#15375d73}dialog button{margin:6px;padding:13px}h2{margin:0 0 15px}input{width:95%;user-select:text;margin-bottom:12px}#arena{position:absolute;inset:0;z-index:6;background:linear-gradient(#a0efff,#289de4);text-align:center;padding:4dvh 0;font-size:22px}#arena button{position:absolute;width:72px;height:72px;background:#ffffff80;border:2px solid white;border-radius:50%}#arena p{font-size:15px}
 @media(max-height:520px){article svg{display:none}header{gap:4px}#pet{width:48dvh;bottom:21%}footer{width:80%;bottom:2%}footer button{padding:3px}#msg{padding:5px 11px}#stats{max-width:340px}header{width:96%;max-width:none}#shop{order:3}}
 footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{padding-top:max(4dvh,env(safe-area-inset-top))}</style>
-<main><header><button id="name"></button><button id="shop" aria-label="Tienda"></button><div id="stats"></div></header>
-<svg style="position:absolute;top:21%;height:13%;z-index:-1" viewBox="0 0 1000 120" preserveAspectRatio="none"><path fill="white" opacity=".77" d="M-20 87Q8 21 59 59Q99 -27 154 62Q193 53 214 87Z M800 55Q824 23 852 37Q893 -28 937 29Q975 20 1010 55Z"/></svg>
+<link rel="stylesheet" href="./look.css">
+<main><div id="weather"></div><header><button id="name"></button><button id="bell" aria-label="Avisos">🔔</button><button id="shop" aria-label="Tienda"></button><div id="stats"></div></header>
+<svg id="cloud" style="position:absolute;top:21%;height:13%;z-index:-1" viewBox="0 0 1000 120" preserveAspectRatio="none"><path fill="white" opacity=".77" d="M-20 87Q8 21 59 59Q99 -27 154 62Q193 53 214 87Z M800 55Q824 23 852 37Q893 -28 937 29Q975 20 1010 55Z"/></svg>
 <svg id="land" viewBox="0 0 1000 500" preserveAspectRatio="none">
 <defs><g id="range"><path fill="#94d5f5" d="M0 125V55L85 4 216 92 305 31 463 125Z"/><path fill="#bceaff" d="M85 4L62 65 130 125H0V55Z M305 31L276 100 316 125H165Z"/><path fill="#f3ffff" d="M0 55L85 4 157 52 102 37 78 49 56 34ZM238 77L305 31 377 74 320 60 308 70 284 57Z"/><path fill="#defaff" d="M0 86Q90 57 180 104Q310 92 370 126H0Z"/></g>
 <g id="floe"><path fill="#56b5df" d="M0 10L8 27 119 27 144 10Z"/><path fill="#f6feff" d="M0 10L24 0H120L144 10 119 17H19Z"/></g></defs>
@@ -22,14 +23,15 @@ footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{
 <path stroke="#bafcff" stroke-width="5" stroke-linecap="round" d="M10 144h60m70 49h98m-205 23h56m690-50h130m-37 69h120m-278 16h90M297 145h34M932 148h50"/>
 </svg>
 <svg id="ice" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="#f8ffff" d="M0 75Q55 29 202 33Q430 -26 652 34Q800 31 800 73V200H0Z"/><path fill="#e1f6ff" d="M0 94Q136 36 290 58T800 58V200H0Z"/><path fill="#c7edff" d="M0 112Q171 82 330 130T800 95V200H0Z"/></svg>
+<div id="rock"><span>🐟</span><span>🦠</span><span>🥀</span><span>💤</span></div>
 <button id="pet" aria-label="Acariciar a Nubi">
 <div id="msg">¡Hola! <b>♥</b></div>
-<svg viewBox="0 0 360 245">
+<svg id="seal" viewBox="0 0 360 245">
 <defs>
 <radialGradient id="fur" cx=".42" cy=".27" r=".75"><stop stop-color="#fffefa"/><stop offset=".69" stop-color="#fffdf8"/><stop offset="1" stop-color="#c5dded"/></radialGradient>
 <g id="eye"><ellipse rx="15" ry="19" fill="#23374b"/><ellipse cy="9" rx="10" ry="6" fill="#44647a"/><circle cx="-5" cy="-7" r="5.6" fill="white"/><circle cx="6" cy="5" r="2.7" fill="white"/></g>
 <g id="whisk" fill="none" stroke="#688298" stroke-width="2.6" stroke-linecap="round"><path d="M0 0l-38 -7M0 8l-44 4M3 16l-32 13"/></g></defs>
-<ellipse cx="176" cy="219" rx="141" ry="21" fill="#7ec2e1" opacity=".45"/>
+<g id="model"><ellipse cx="176" cy="219" rx="141" ry="21" fill="#7ec2e1" opacity=".45"/>
 <g fill="url(#fur)" stroke="#355671" stroke-width="4" stroke-linejoin="round">
 <path d="M220 174Q295 201 298 143C291 101 327 90 322 145C365 109 366 164 322 169Q312 220 213 222Z"/>
 <path d="M46 135C43 73 83 21 146 21Q129 0 162 16Q185 -7 179 20C257 22 280 80 275 132C287 181 316 220 197 224C98 232 38 213 46 135Z"/>
@@ -42,8 +44,14 @@ footer button{font-size:min(3.65vw,17px)}main{height:100vh;height:100dvh}#arena{
 <use href="#whisk" x="72" y="133"/><use href="#whisk" transform="translate(242 133) scale(-1 1)"/>
 <ellipse cx="157" cy="137" rx="36" ry="24" fill="#fff2df"/>
 <path d="M143 124C143 114 171 114 171 124Q157 143 143 124" fill="#283d50"/>
-<path d="M157 129V138Q147 151 139 139M157 138Q167 151 175 139" stroke="#283d50" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path id="smile" d="M157 129V138Q147 151 139 139M157 138Q167 151 175 139" stroke="#283d50" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g><g id="marks" stroke-linecap="round">
+<g class="hungry"><ellipse cx="157" cy="145" rx="8" ry="7" fill="#723c46"/><path d="M128 193l-10 5 10 5m56 -10 10 5 -10 5" stroke="#ad8066" stroke-width="3" fill="none"/></g>
+<g class="dirty" fill="#986947" opacity=".75"><path d="M65 89q-6 -27 17 -17t20 -8q27 10 6 24t-43 1M205 194q-18 -29 14 -21t10 -13q25 -1 21 21t-45 13"/><circle cx="200" cy="165" r="6"/><circle cx="67" cy="103" r="4"/><circle cx="86" cy="187" r="11"/></g>
+<g class="sad"><path d="M84 83l21 -9m101 0 21 9" stroke="#354d69" stroke-width="5"/><path d="M99 130q-15 21 0 21t0 -21" fill="#62ceff"/></g>
+<g class="tired" fill="none" stroke="#8e80ab" stroke-width="5"><path d="M96 132q9 5 18 0m86 0q9 5 18 0"/><path d="M88 108h34m70 0h34" stroke="#fffaf0" stroke-width="15"/></g>
+</g><ellipse id="mouth" cx="157" cy="146" rx="16" ry="12" fill="#753a4e" stroke="#fff" stroke-width="3"/>
 <g id="wear"></g></svg></button>
-<footer></footer></main>
+<section id="tray" hidden></section><footer></footer></main>
 <dialog id="panel"></dialog><div id="arena" hidden></div>
-<script src="game.js"></script></html>
+<script src="alerts.js"></script><script src="game.js"></script></html>
