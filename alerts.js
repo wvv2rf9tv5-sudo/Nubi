@@ -4,7 +4,7 @@ const supported='serviceWorker' in navigator&&'Notification' in window
 const registration='serviceWorker' in navigator?navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null)
 let previous='',syncQueue=Promise.resolve()
 function upcoming(state){
- return state.v.map((v,i)=>rates(state.sleep)[i]<0?0:Math.ceil(state.time+(v-20)*60000/rates(state.sleep)[i])+1)
+ return state.v.map((v,i)=>careRates(state,state.time)[i]<0?0:Math.ceil(state.time+(v-20)*60000/careRates(state,state.time)[i])+1)
 }
 function updateAlerts(state){
  const times=upcoming(state),now=Date.now(),mask=times.map((t,i)=>t&&state.v[i]<20?i:-1).filter(i=>i>=0)

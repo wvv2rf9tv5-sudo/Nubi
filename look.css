@@ -163,3 +163,57 @@ dialog.achievements{width:min(95vw,460px);padding:16px;overflow:hidden}
 .task button:disabled{background:transparent;box-shadow:none;color:#56748b}
 @media(max-width:365px){header{gap:4px}#trophies,#bell{padding:9px}#shop{font-size:13px}#name{font-size:19px}.task{grid-template-columns:24px 1fr auto;gap:5px}.task>span{font-size:21px}.store nav{gap:3px}}
 @media(max-height:520px) and (orientation:landscape){#stats{flex:0 1 40%}}
+/* El mismo dibujo de moneda para todos los importes, incluso en iOS. */
+svg.coin{display:inline-block;width:1.28em;height:1.28em;min-width:15px;min-height:15px;vertical-align:-.28em;overflow:visible}
+#life{display:flex;width:100%;flex:0 0 100%;align-items:center;gap:12px;padding:8px 13px;background:#ffffffed;font-size:13px;border-radius:20px;box-shadow:0 3px #36779c44}
+#ageBar{flex:1;min-width:10px;height:10px;border:none;border-radius:20px;overflow:hidden;background:#dcebf4;accent-color:#1bb396}
+#ageBar::-webkit-progress-bar{background:#dcebf4}
+#ageBar::-webkit-progress-value{background:linear-gradient(90deg,#2cbbcc,#48dca4);border-radius:8px}
+#life .ill{color:#bc284c}
+.phases{display:flex;justify-content:center;gap:3px;margin:12px auto;font-size:11px}
+.phases div{flex:1;border-radius:12px;padding:9px 3px;background:white}
+.phases .now{background:#2d779d;color:white}
+.phases small{display:block;margin-top:3px}
+.balance{position:relative;height:9px;background:linear-gradient(90deg,#69adf5,#60e0ad,#ffb770);border-radius:12px;margin:12px}
+.balance i{position:absolute;background:white;border:2px solid #275276;border-radius:50%;width:17px;height:17px;top:-4px;margin:0;transform:translateX(-50%)}
+#fever{display:none}
+.unwell #fever{display:block}
+main:not(.feeding) #pet{width:min(calc(91vw * var(--size)),calc(52dvh * var(--size)))}
+#weightTag{position:absolute;left:50%;transform:translateX(-50%);bottom:19.2%;font-size:12px;background:#fffc;border-radius:18px;padding:4px 11px;white-space:nowrap}
+#weightTag:empty,.feeding #weightTag,.feeding .mess,.feeding #life{display:none}
+.mess{position:absolute;bottom:21%;padding:5px;background:#fff9;font-size:clamp(28px,5dvh,43px);animation:bob 1.8s infinite alternate;z-index:2}
+#mess0{left:calc(50% - min(45vw,29dvh))}
+#mess1{right:calc(50% - min(45vw,29dvh))}
+@keyframes bob{to{transform:translateY(-5px) rotate(6deg)}}
+.ripple{pointer-events:none;position:fixed;z-index:8;width:50px;height:50px;margin:-25px;border:4px solid #fff9;border-radius:50%;box-shadow:0 0 12px pink}
+.foods small.excess{color:#a84914}
+#library{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#library button{display:flex;flex-direction:column;text-align:center;justify-content:center;padding:10px 4px;gap:4px;font-size:14px}
+#library b{display:none}
+#library span{font-size:29px}
+#library small{font-size:11px}
+#library button:nth-child(5){background:#caf2ff}
+#library button:nth-child(6){background:#ffdfcd}
+#library button:nth-child(7){background:#e2daff}
+#library button:nth-child(8){background:#d3f8ba}
+#arena.mode4 #board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:6px;padding:12px;place-items:center}
+#arena.mode4 #board button{position:static;width:min(23vw,13dvh,102px);height:auto;aspect-ratio:1;padding:0;border:3px solid white;font-size:min(10vw,6dvh);background:radial-gradient(circle at 30% 15%,white 2%,#fff5 16%,#c7fcff99 63%,#85ceff);animation:bob 1.2s ease-in-out infinite alternate}
+#arena.mode4 #board button:disabled{opacity:.42}
+#arena.mode5 #board,#arena.mode6 #board{display:grid;place-items:center}
+.scope,.quiz{width:93%;display:grid;justify-items:center;gap:min(5dvh,30px)}
+#track{width:100%;height:min(18dvh,110px);background:#fff8;border:3px solid white;border-radius:18px;position:relative}
+#zone{position:absolute;inset-block:0;background:#28ba76;border-radius:10px;box-shadow:inset 0 0 10px #0f775a}
+#needle{position:absolute;top:-10%;height:120%;background:#ff4968;border:2px solid white;box-shadow:0 3px 6px #16598b77;border-radius:7px;width:10px;transform:translateX(-50%)}
+#arena #throw,#arena #options button{position:static;width:100%;height:clamp(40px,10dvh,90px);background:white;border-radius:21px}
+#arena #throw{background:#ffe37b;max-width:230px}
+.quiz strong{font-size:min(10vw,48px)}
+#options{display:grid;grid-template-columns:1fr 1fr;width:90%;gap:15px}
+#arena #options button:disabled{background:#ffadbe}
+#arena.mode7 #board{background:linear-gradient(#98e5ff,#f1fcff 60%,#48c2ea 60%,#b4eafc 78%,#e0faff 78%);touch-action:none;outline:none}
+#ridge{position:absolute;bottom:18%;height:5%;width:100%;border-radius:14px;background:repeating-linear-gradient(120deg,#f9ffff 0 34px,#ddf8ff 34px 49px);box-shadow:0 5px #7bbad8;animation:run .85s linear infinite}
+@keyframes run{to{background-position:-57px 0}}
+#runner{position:absolute;width:min(18%,92px,17dvh);left:14%;bottom:23%}
+.block{position:absolute;bottom:23%;font-size:min(9vw,42px,8dvh);line-height:1}
+#jumpHelp{position:absolute;top:15%;width:100%;text-align:center;animation:bob 1s infinite alternate}
+@media(max-height:750px){#life{padding:5px 10px}header{gap:5px}main:not(.feeding) #pet{width:min(calc(91vw * var(--size)),calc(48dvh * var(--size)))}}
+@media(max-height:520px) and (orientation:landscape){header{flex-wrap:wrap}#life{max-width:360px;order:4;margin:auto}#stats{flex:1}main:not(.feeding) #pet{width:42dvh}#weightTag{bottom:17%}#arena.mode4 #board{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);padding:4px}#arena.mode4 #board button{width:12dvh}#arena.mode5 .scope,.quiz{gap:9px}#options{gap:8px}}

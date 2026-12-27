@@ -40,11 +40,11 @@ Pulsa el nombre para editarlo y probar el pelaje rosa perla (hembra) o azul glac
 
 En Baño, mantén pulsada la esponja y pásala por los cinco círculos. Levanta el dedo y arrastra la ducha por la espuma para recuperar hasta 55 puntos de higiene.
 
-En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar y Surf entre hielos. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
+En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar, Surf entre hielos, Burbujas, Diana, Sumas del mar y Saltos. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
 
 ## Logros y tienda mítica
 
-Toca el trofeo para ver los 24 retos. Cuando hay premios disponibles aparece un punto rojo. Puedes cobrar las monedas de cada logro por separado o todas a la vez. Cada premio se cobra una sola vez. Las compras y los récords guardados cuentan. Los contadores nuevos empiezan desde esta actualización.
+Toca el trofeo para ver los 38 retos. Cuando hay premios disponibles aparece un punto rojo. Puedes cobrar las monedas de cada logro por separado o todas a la vez. Cada premio se cobra una sola vez. Las compras y los récords guardados cuentan. Los contadores nuevos empiezan desde esta actualización.
 
 En la tienda, abre Míticas para probar las piezas antes de conseguirlas. Cada una tiene un reto y un precio. Completar el reto habilita la compra aunque todavía no hayas cobrado el premio.
 
@@ -56,3 +56,24 @@ En la tienda, abre Míticas para probar las piezas antes de conseguirlas. Cada u
 | Palacio de cristal | Gana 2000 monedas en minijuegos | 1800 |
 | Dragón astral | Termina 150 partidas con puntos | 2400 |
 | Vía Láctea | Completa 21 de los otros 23 logros | 3500 |
+| Ángel polar | Limpia 50 cacas | 850 |
+| Visor de neón | Supera 150 obstáculos en Saltos | 1050 |
+| Sol eterno | Llega a la adultez | 2800 |
+
+## Crecimiento y salud
+
+Pulsa la barra bajo las necesidades para abrir Cuidados. La edad avanza incluso con el juego cerrado. Para las partidas anteriores el reloj de crecimiento empieza al abrir esta versión. Los récords, las monedas y las compras se conservan.
+
+| Etapa | Empieza el día | Ritmo de necesidades | Frecuencia aproximada de las cacas |
+| --- | ---: | ---: | ---: |
+| Bebé | 0 | 155 % | 24 min |
+| Cría | 7 | 132 % | 44 min |
+| Juvenil | 15 | 117 % | 70 min |
+| Joven | 23 | 107 % | 100 min |
+| Adultez | 30 | 100 % | 135 min |
+
+Los intervalos varían un 25 %. Toca las cacas para limpiar la roca. Se acumulan dos como máximo y aceleran la pérdida de higiene. Cada barra tiene su propio contador de tiempo por debajo del 20 %. Tras tres horas seguidas aparece una enfermedad. También puede aparecer un resfriado al azar. La medicina gratuita del panel de Cuidados cura el malestar. Vuelve a subir las barras bajas para que no se repita.
+
+Si una comida supera el 100 %, verás «Peso ↑» y el exceso hará que Nubi engorde. Saltos y Surf reducen el exceso de peso según la puntuación. El hambre por debajo del 20 % provoca una pérdida gradual de peso. Si Nubi está delgada, las comidas ayudan a recuperar el peso habitual.
+
+Para descubrir los nueve mimos, toca la cabeza, el hocico, la barriga, la aleta izquierda o la cola. Prueba también las caricias, un abrazo largo, un doble toque y un deslizamiento rápido hacia arriba.
