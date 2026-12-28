@@ -14,7 +14,8 @@ function readSave(text){
  requireOK(['born','time','nextCold','nextMess','safeUntil','coins'].every(k=>num(p[k]))&&p.born>0&&p.time>=p.born&&p.time<Date.now()+DAY&&typeof p.sleep==='boolean')
  requireOK(vector(p.v,4,x=>numberIn(x,0,100))&&vector(p.low,4,num)&&idx(p.messes,3)&&numberIn(p.messRoll,0,1)&&numberIn(p.weight,-40,40))
  requireOK(['','hambre','falta de higiene','tristeza','cansancio','resfriado'].includes(p.sick)&&(!p.sleep||num(p.napStart)))
- requireOK(validGear(p.gear)&&list(p.owned,v=>idx(v,catalog.length))&&p.gear.every(v=>p.owned.includes(v))&&vector(p.best,8,num))
+ requireOK(validGear(p.gear)&&list(p.owned,v=>idx(v,catalog.length))&&p.gear.every(v=>p.owned.includes(v))&&(vector(p.best,8,num)||vector(p.best,10,num)))
+ while(p.best.length<10)p.best.push(0)
  requireOK(list(p.gestures,i=>idx(i,9))&&list(p.flavors,x=>foods.some(f=>f[0]===x))&&list(p.claimed,x=>goals.some(g=>g.id===x))&&p.counts&&Object.entries(p.counts).every(([k,v])=>/^[a-zA-Z0-9]+$/.test(k)&&num(v)))
  const validRoom=room=>vector(room,4,(n,i)=>idx(n,furniture[i].length)&&(i||n>0))
  requireOK((w.extraRooms===undefined||vector(w.extraRooms,3,validRoom))&&idx(w.currentRoom??0,4))
@@ -106,7 +107,7 @@ async function exportSave(share){
  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function cloudPage(note=''){
- pageWorld('Guardado','<small>Guardado · v10</small><p id="cloudStatus" role="status"></p><h3>Archivos · iCloud Drive</h3><p>Elige Compartir → Guardar en Archivos → iCloud Drive. Guarda el archivo en privado. La copia manual contiene tu partida sin cifrar.</p>',s.gender?hub:profile)
+ pageWorld('Guardado','<small>Guardado · v11</small><p id="cloudStatus" role="status"></p><h3>Archivos · iCloud Drive</h3><p>Elige Compartir → Guardar en Archivos → iCloud Drive. Guarda el archivo en privado. La copia manual contiene tu partida sin cifrar.</p>',s.gender?hub:profile)
  if(!s.gender){$('exitWorld').onclick=profile;panel.oncancel=e=>{e.preventDefault();profile()}}
  $('cloudStatus').textContent=note||statusText||(link?'Última copia · '+new Date(link.at).toLocaleString('es'):'Guardado automático solo en este dispositivo.')
  if(s.gender){

@@ -307,3 +307,25 @@ header #name{white-space:normal;overflow-wrap:anywhere;line-height:1.08;padding:
 .atSea:not(.feeding) #rock{background:linear-gradient(#f7c485,#fff3cb);height:5%;width:min(89vw,52dvh);box-shadow:0 4px #a86343}
 .atSea.feeding .sail{bottom:29%}
 @media(prefers-reduced-motion:reduce){#voyage .sail{animation:none}}
+#careRow{display:flex;align-items:center;width:100%;gap:7px}
+#careRow #life{flex:1;min-width:0;width:auto;gap:7px;padding:8px 10px}
+#careRow #music,#arena .gamebar #gameMusic{padding:6px;min-width:36px;font-size:17px}
+#careRow #music{background:#fffc}
+.feeding #careRow{display:none}
+#arena .gamebar{gap:4px}
+#arena .gamebar strong{flex:1}
+#arena .gamebar button{padding:7px 10px}
+#arena.mode7 #jumpHelp{font-size:16px;padding:0 12px}
+#arena.mode7 #runner{z-index:2}
+#arena.mode7 #board,#arena.mode8 #board,#arena.mode9 #board{-webkit-tap-highlight-color:transparent}
+#arena.mode8 #board{outline:none;background:radial-gradient(circle at 75% 15%,#ffefb6 0 7%,transparent 7.3%),linear-gradient(#488aca,#a4e7fc 68%,#64bdda 68% 89%,#177eb2 89%);box-shadow:inset 0 -7px #40b0d1}
+.iceBrick{position:absolute;height:8%;background:repeating-linear-gradient(124deg,transparent 0 14px,#ffffff40 14px 21px,transparent 21px 31px),linear-gradient(#d5fffa,#78dfff 77%,#40a1d3);box-shadow:inset 0 3px #fff,inset 0 -4px #3489bc;border-radius:8px;transition:bottom .12s}
+.iceBrick.exact{background:linear-gradient(#fff7ac,#ffa445);box-shadow:inset 0 3px #fff,inset 0 -4px #ff8d43}
+#arena.mode9 #board{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);align-content:center;place-items:center;gap:7px;padding:10px;max-height:min(105vw,520px);margin:auto;background:linear-gradient(#2779ad,#1b9fbb)}
+#arena.mode9 #board button{position:static;width:100%;height:100%;max-height:21vw;border-radius:30%;font-size:min(7vw,5dvh);padding:0;background:#bcf5ff;box-shadow:inset 0 -6px #87d8f8,0 4px #215d8855}
+#arena.mode9 #board .lit{background:#ffe485;box-shadow:inset 0 -6px #ffbc57}
+#arena.mode9 #board .solved{background:#73ebbb;box-shadow:inset 0 -6px #4cc7a4}
+#arena.mode9 #board .miss{background:#ff97ad;box-shadow:inset 0 -6px #ff6795}
+@media(max-width:365px){#careRow #life{font-size:11px;padding-inline:7px;gap:4px}#arena .gamebar strong{font-size:13px}}
+@media(max-height:520px) and (orientation:landscape){#careRow{order:4;max-width:365px;margin:auto}#arena.mode9 #board{width:min(60vw,65dvh);gap:4px;padding:6px}}
+#arena .gamebar #gameMusic{width:auto;height:auto;border-radius:20px;box-shadow:none;background:#fff}

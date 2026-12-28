@@ -40,13 +40,15 @@ Pulsa el nombre para editarlo (hasta 15 caracteres) y probar el pelaje rosa perl
 
 En Baño, toca la esponja, suelta y frota los cinco círculos. Toca la ducha y desliza sobre la espuma para recuperar hasta 55 puntos de higiene. La herramienta sigue seleccionada entre pasadas. Las manchas se hacen más visibles al bajar la higiene.
 
-En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar, Surf entre hielos, Burbujas, Diana, Sumas del mar y Saltos. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
+En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar, Surf entre hielos, Burbujas, Diana, Sumas del mar, Torre de hielo y Huellas. En Torre de hielo, toca para encajar cada bloque. En Huellas, memoriza la ruta y repítela en orden cuando se oculten los números. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
+
+La música comienza al tocar el juego. Hay dos temas instrumentales, uno para la bahía y otro para jugar o entrenar. Puedes silenciarla con el altavoz. La preferencia se guarda en cada dispositivo.
 
 ## Logros y tienda mítica
 
-Toca el trofeo para ver los 52 retos. Cuando hay premios disponibles aparece un punto rojo. Puedes cobrar las monedas de cada logro por separado o todas a la vez. Cada premio se cobra una sola vez. Las compras y los récords guardados cuentan. Los contadores nuevos empiezan desde esta actualización.
+Toca el trofeo para ver los 54 retos. Cuando hay premios disponibles aparece un punto rojo. Puedes cobrar las monedas de cada logro por separado o todas a la vez. Cada premio se cobra una sola vez. Las compras y los récords guardados cuentan. Los contadores nuevos empiezan desde esta actualización.
 
-En la tienda, abre Míticas para probar las piezas antes de conseguirlas. Cada una tiene un reto y un precio. Completar el reto habilita la compra aunque todavía no hayas cobrado el premio.
+Hay 34 paisajes en total, incluidos los de la sección Míticas. En la tienda, abre Míticas para probar las piezas antes de conseguirlas. Hay 29 piezas míticas, cada una con su reto y su precio. Estos son algunos ejemplos. Completar el reto habilita la compra aunque todavía no hayas cobrado el premio.
 
 | Pieza | Reto | Monedas |
 | --- | --- | ---: |
@@ -74,7 +76,7 @@ Pulsa la barra bajo las necesidades para abrir Cuidados. La edad avanza incluso 
 
 Los intervalos varían un 25 %. Toca las cacas para limpiar la roca. Se acumulan dos como máximo y aceleran la pérdida de higiene. Cada barra tiene su propio contador de tiempo por debajo del 20 %. Tras tres horas seguidas aparece una enfermedad. También puede aparecer un resfriado al azar. La medicina gratuita del panel de Cuidados cura el malestar. Vuelve a subir las barras bajas para que no se repita.
 
-El menú no avisa antes de dar comida. El exceso sobre el 100 % sigue aumentando el peso. Saltos y Surf reducen el exceso de peso según la puntuación. El hambre por debajo del 20 % provoca una pérdida gradual de peso. Si Nubi está delgada, las comidas ayudan a recuperar el peso habitual.
+El menú no avisa antes de dar comida. El exceso sobre el 100 % sigue aumentando el peso. Para reducir el exceso de peso, entra en Salud → Ejercicio · Saltos. Cada obstáculo superado reduce el exceso en 0,85 puntos, sin bajar del peso normal. Solo se puede entrenar cuando sobra peso. Toca brevemente para los cangrejos y mantén pulsado para los bloques altos de hielo. La velocidad aumenta durante 45 segundos y dispones de tres vidas. El ejercicio no genera monedas ni victorias de juego. El hambre por debajo del 20 % provoca una pérdida gradual de peso. Si Nubi está delgada, las comidas ayudan a recuperar el peso habitual.
 
 Para descubrir los nueve mimos, toca la cabeza, el hocico, la barriga, la aleta izquierda o la cola. Prueba también las caricias, un abrazo largo, un doble toque y un deslizamiento rápido hacia arriba.
 

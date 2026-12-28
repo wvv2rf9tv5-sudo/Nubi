@@ -133,7 +133,7 @@ function healthPanel(){
   '<p>'+(s.sick?'🤒 Malestar por '+s.sick+'. Dale la medicina y revisa sus barras.':'💚 Buena salud')+'</p>'+
   '<b>Constitución · '+weightName(s.weight)+'</b><div class="balance"><i style="left:'+limit(50+s.weight*1.16,3,97)+'%"></i></div>'+
   '<p>De 23:00 a 08:00 o al dormir, las barras bajan un 95 % más despacio. Si coinciden ambos, un 98 %.</p>'+
-  '<p>La comida que pasa del 100 % aumenta el peso. Con hambre por debajo del 20 % irá adelgazando. Alimenta a tu foca si está delgada o juega a Saltos para gastar el exceso.</p>'+
+  '<p>La comida que pasa del 100 % aumenta el peso. Con hambre por debajo del 20 % irá adelgazando. Alimenta a tu foca si está delgada o entrena en Saltos para gastar el exceso.</p>'+
   '<p>Si una barra pasa 3 horas seguidas bajo el 20 %, puede enfermar. También puede resfriarse al azar. Toca cada 💩 para limpiar.</p>'+
   '<p>Prueba a mantener pulsado para abrazar, dar dos toques o deslizar hacia arriba.</p>')
 }

@@ -235,7 +235,7 @@ function album(){
  for(const m of s.world.log){
   const card=document.createElement('div')
   card.className='memory'
-  paint(card,m.gear[3]-27)
+  paint(card,sceneIndex(m.gear[3]))
   card.innerHTML='<svg viewBox="-15 -42 375 290"><use href="#model"/>'+clothes(m.gear)+'</svg><span></span>'
   card.querySelector('span').textContent=(m.home?'🏡 ':'')+(pals[m.pal]?.[1]||'')+m.label+' · '+m.name+' · '+stages[m.stage].label+' · '+new Date(m.at).toLocaleDateString('es')
   panel.append(card)
