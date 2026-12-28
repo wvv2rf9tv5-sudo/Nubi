@@ -27,7 +27,9 @@ function newWorld(){
 let prizeStart
 function initRooms(world){
  world.currentRoom??=0
- world.extraRooms??=Array.from({length:3},()=>[1,0,0,0])
+ world.extraRooms??=[]
+ while(world.extraRooms.length<7)world.extraRooms.push([1,0,0,0])
+ world.island??=islandState()
 }
 function setupWorld(){
  prizeStart=catalog.length
@@ -64,6 +66,7 @@ function festivals(){
 function eventId(i){return i+'-'+(new Date().getFullYear()-(i===3&&today()%10000<107?1:0))}
 const available=i=>festivals()[i][2]&&!s.world.events.includes(eventId(i))
 function worldView(){
+ resetDay()
  const w=s.world,phase=phaseAt(s,s.time)
  if(s.gender&&w.stage<phase){remember(w.stage<0?'¡Llegué a casa!':'Ya soy '+stages[phase].label);w.stage=phase}
  $('hub').classList.toggle('ready',w.day<today()||!!(w.trip&&w.trip.end<=Date.now())||festivals().some((_,i)=>available(i)))
@@ -103,7 +106,8 @@ function option(label,fn,disabled=false,parent=panel){
 function hub(){
  closeTray();tick()
  const w=s.world
- pageWorld('Mi mundo','<p>'+traits[w.trait][1]+' '+traits[w.trait][0]+' · '+levels[rank()]+' · '+w.bond+' ♥</p><div id="tiles"></div><small>'+performanceSky()+'</small>',null)
+ pageWorld('Mi mundo','<button id="discover">🏝️ Archipiélago · Nivel '+level()+' · '+island().gems+' 💎</button><p>'+mood()[1]+' '+mood()[0]+' · '+traits[w.trait][1]+' '+traits[w.trait][0]+' · '+levels[rank()]+' · '+w.bond+' ♥</p><div id="tiles"></div><small>'+performanceSky()+'</small>',null)
+ $('discover').onclick=explore
  ;[['🎁',w.day<today()?'Abrir cofre':'Cofre diario',chest],['💞','Vínculo',heart],['🏡','Mi casa',house],['🐾','Amigos',friends],['⛵',w.trip?(Date.now()>=w.trip.end?'Recoger botín':'En ruta'):'Expediciones',trips],['🎉',festivals().some((_,i)=>available(i))?'¡Hay regalo!':'Eventos',eventsPage],['📷','Álbum',album],['☁️','Guardado',cloudPage]].forEach(([emoji,name,fn])=>option('<span>'+emoji+'</span>'+name,()=>fn(),false,$('tiles')))
 }
 function performanceSky(){return (s.world.home?'Fuera · ':'')+$('sky').dataset.key}
@@ -132,7 +136,11 @@ const rooms=[
  ['Dormitorio','🌙','#a69bdd','#ffe3e9','#ba8e9e','🌙'],
  ['Salón','🛋️','#6cced0','#fff3cc','#dc9866','☀️'],
  ['Cocina','🍳','#fc9c88','#ffeec0','#c27854','🍊'],
- ['Sala de juegos','🎨','#8fafff','#bff4ef','#9c87d6','🪁']
+ ['Sala de juegos','🎨','#8fafff','#bff4ef','#9c87d6','🪁'],
+ ['Jardín','🌻','#aae7fc','#ecfcda','#82cb71','🌻'],
+ ['Piscina','🏊','#58cfe3','#dcf8ff','#22adcd','🌴'],
+ ['Gimnasio','🏋️','#b1b8ff','#e1e8ff','#5671af','🏅'],
+ ['Baño','🛁','#94e8dc','#ebfffe','#75c8ea','🫧']
 ]
 furniture[0].push(['Fresa','🍓',65,'#fe94a2'],['Panda','🐼',115,'#b3c5cd'],['Coral','🪸',155,'#ffb083'],['Galaxia','🪐',300,'#978bf0'],['Perla','🦪',420,'#fff2dc'],['Diamante','💎',750,'#80e5fd'])
 furniture[1].push(['Tocador','🪞',50],['Televisión','📺',105],['Cocina','🍳',85],['Bañera','🛁',120],['Armario','🗄️',165],['Arcade','🕹️',360])
@@ -140,13 +148,7 @@ furniture[2].push(['Patito','🐥',18],['Cometa','🪁',32],['Puzzle','🧩',48]
 furniture[3].push(['Maceta','🪴',24],['Reloj','🕰️',55],['Cuadro','🖼️',80],['Luna','🌙',125],['Mariposa','🦋',165],['Aurora','🌈',350])
 const layout=i=>i?s.world.extraRooms[i-1]:s.world.room
 function interior(i){
- const chosen=layout(i),[title,,top,wall,floor,symbol]=rooms[i]
- const icons=chosen.map((n,k)=>n?furniture[k][n][1]:'')
- main.style.setProperty('--bed',furniture[0][chosen[0]][3])
- const el=$('room')
- el.style.setProperty('--wall',wall);el.style.setProperty('--trim',top);el.style.setProperty('--floor',floor)
- el.innerHTML='<span>'+icons[0]+'</span><span>'+icons[1]+'</span><span>'+icons[2]+'</span><span>'+icons[3]+'</span>'+
- '<div class="port">'+symbol+'</div><div class="roomTitle">'+title+'</div><div class="shelf"></div>'
+ roomBody($('room'),i,layout(i),decor(i))
 }
 function house(i=s.world.currentRoom,category=0){
  const w=s.world,chosen=layout(i)
@@ -157,6 +159,13 @@ function house(i=s.world.currentRoom,category=0){
   b.setAttribute('aria-pressed',String(n===i))
  })
  option('Entrar · '+rooms[i][0],enter)
+ option('🎨 Decorar y mover',()=>roomEditor(i))
+ option('Usar la habitación',()=>{
+  enter()
+  if(s.sleep)return say('Zzz…')
+  ;[()=>{s.napStart=s.v[3];s.sleep=true;render();say();playMusic()},aquarium,kitchen,arcade,garden,()=>instructions(11),()=>instructions(7),bath][i]()
+ })
+ option('Usar mis objetos',()=>{enter();useRoom(i)})
  if(w.home)option(w.trip?'⛵ Volver al barco':'🌊 Volver al mar',()=>{w.home=false;render();panel.close()})
  furniture.forEach(([name],n)=>{
   const b=option(name,()=>house(i,n),false,$('roomTools'))

@@ -22,11 +22,11 @@ let draw,now=0
 env.performance={now:()=>now}
 env.requestAnimationFrame=fn=>{draw=fn}
 env.step=dt=>draw(now+=dt)
-const source=['life.js','alerts.js','world.js','cloud.js','game.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')
+const source=['life.js','alerts.js','world.js','cloud.js','islands.js','extras.js','game.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')
 vm.runInNewContext(source+`
 panel.close();s.gender='f';s.v.fill(90);s.weight=12;s.sleep=false;render()
 assert.equal(scenes.length,34);assert.equal(special.size,29)
-assert.equal(catalog.length,112);assert.equal(prizeStart,70)
+assert.equal(catalog.length,118);assert.equal(prizeStart,70)
 assert.equal(goals.length,54)
 for(const entry of special.values())assert(goals.some(g=>g.id===entry.goal),entry.goal)
 for(let i=0;i<scenes.length;i++){
@@ -38,8 +38,8 @@ for(let i=0;i<scenes.length;i++){
 }
 const legacy=JSON.parse(snapshot())
 legacy.game.best=[1,2,3,4,5,6,7,18]
-assert.equal(readSave(JSON.stringify(legacy)).best.join(','),'1,2,3,4,5,6,7,18,0,0')
-arcade();assert.equal(get('library').children.length,9)
+assert.equal(readSave(JSON.stringify(legacy)).best.join(','),'1,2,3,4,5,6,7,18,0,0,0,0,0,0,0,0')
+arcade();assert.equal(get('library').children.length,15)
 assert(!get('library').children.some(b=>b.innerHTML.includes('Saltos')))
 panel.close()
 const before=s.coins
@@ -73,5 +73,5 @@ assert.equal(session.board.children.filter(t=>t.className==='lit').length,3)
 session.finish('Fin',true)
 assert.equal(s.best[8],3)
 assert.equal(s.coins,before+3)
-console.log('OK: 9 games, 3 jump heights, acceleration, weight, rewards, 34 scenes, 29 mythics and old saves')
+console.log('OK: 15 games, 3 jump heights, acceleration, weight, rewards, 34 scenes, 29 mythics and old saves')
 `,env)

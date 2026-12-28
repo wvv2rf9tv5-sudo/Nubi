@@ -1,5 +1,5 @@
-const root=self.registration.scope, prefix='nubi-'+root, cacheName=prefix+'v11'
-const files=['./','index.html','game.js','world.js','cloud.js','life.js','alerts.js','look.css','manifest.webmanifest','180.png','192.png','512.png','bahia.mp3','arcade.mp3'].map(path=>new URL(path,root).href)
+const root=self.registration.scope, prefix='nubi-'+root, cacheName=prefix+'v12'
+const files=['./','index.html','game.js','world.js','cloud.js','life.js','alerts.js','look.css','manifest.webmanifest','180.png','192.png','512.png','bahia.mp3','arcade.mp3','foca.mp3','extras.js','islands.js'].map(path=>new URL(path,root).href)
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload'}))).then(()=>self.skipWaiting()))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix+'v')&&key!==cacheName)await caches.delete(key)

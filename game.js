@@ -132,7 +132,7 @@ s.counts??={}
 s.claimed??=[]
 s.flavors??=[]
 s.best??=[]
-while(s.best.length<10)s.best.push(0)
+while(s.best.length<16)s.best.push(0)
 const tally=(key,n=1)=>s.counts[key]=(s.counts[key]||0)+n
 const goals=[]
 function goal(id,icon,name,task,target,prize,read){
@@ -251,7 +251,8 @@ function render(){
  $('name').textContent=s.name;main.classList.toggle('longName',s.name.length>8);pet.setAttribute('aria-label','Acariciar a '+s.name)
  $('shop').innerHTML=icon(6)+s.coins+'<span aria-hidden="true">🏪</span>'
  $('wear').innerHTML=clothes(s.gear)
- const n=sceneIndex(s.gear[3])
+ main.dataset.mood=mood()[0]
+ const n=island().active>=0?islandData[island().active][3]:sceneIndex(s.gear[3])
  if(scene!==n){
   scene=n;paint(main,n);$('weather').innerHTML=landscape(n)
   for(const id of ['ice','land','cloud'])$(id).style.display=n?'none':''
@@ -278,7 +279,7 @@ let timeout
 const needs=['¡Tengo hambre!','¿Me das un baño?','Necesito mimos…','¡Qué sueño!']
 function say(msg){
  clearTimeout(timeout)
- $('msg').innerHTML=msg||(s.sick?'¡Necesito medicina!':s.sleep?'Zzz… ☾':Math.min(...s.v)<20?needs[s.v.indexOf(Math.min(...s.v))]:traits[s.world.trait][2])
+ $('msg').innerHTML=msg||(s.sick?'¡Necesito medicina!':s.sleep?'💤 💭 '+['🐟','🎂','🌌','⚽'][Math.floor(Math.random()*4)]:Math.min(...s.v)<20?needs[s.v.indexOf(Math.min(...s.v))]:traits[s.world.trait][2])
  if(msg)timeout=setTimeout(()=>say(),2600)
 }
 let reaction
@@ -315,7 +316,7 @@ function cuddle(n,x,y){
  const [phrase,sym,a,b]=cuddles[n]
  if(!s.gestures.includes(n))s.gestures.push(n)
  if(n===5)tally('hugs')
- tally('pets');bond('mimos',1);care(2,n>=4?10:5,phrase);burst(x,y,sym,n>=5?9:5)
+ tally('pets');earn(2,0);chirp(0);bond('mimos',1);care(2,n>=4?10:5,mood()[0]==='Cariñosa'?'¡Quédate conmigo! 💗':phrase);burst(x,y,sym,n>=5?9:5)
  if(n>=5){
   const ring=document.createElement('div')
   ring.className='ripple';ring.style.left=x+'px';ring.style.top=y+'px';main.append(ring)
@@ -391,7 +392,7 @@ function shop(tab=0){
   $('buy').innerHTML=using?'En uso ✓':locked?'Ver logros':owned?'Usar':price>s.coins?'Faltan '+(price-s.coins)+' monedas':'Comprar y usar · '+price+' '+coin
   $('buy').disabled=using||(!locked&&!owned&&price>s.coins)
  }
- for(const i of groups[tab].concat(tab===0?s.owned.filter(i=>i>=prizeStart&&i<prizeStart+prizes.length):[])){
+ for(const i of groups[tab].concat(tab===0?s.owned.filter(i=>i>=prizeStart&&i<prizeStart+prizes.length||i>=rareStart):[])){
   const [name,symbol]=catalog[i],b=document.createElement('button')
   b.dataset.id=i;b.innerHTML='<span>'+symbol+'</span>'+name+'<small></small>'
   b.onclick=()=>{pick=i;preview()};grid.append(b)
@@ -402,6 +403,7 @@ function shop(tab=0){
    if(s.coins<catalog[pick][2])return
    s.coins-=catalog[pick][2];s.owned.push(pick)
   }
+  if(slot()===3)island().active=-1
   s.gear[slot()]=pick;s.item=s.gear[0];render();preview();say('¡Me encanta!')
  }
  preview();if(!panel.open)panel.showModal()
@@ -419,12 +421,15 @@ function closeTray(){
  cancelDrag();tray.hidden=true;main.classList.remove('feeding')
 }
 function serve(){
+ const menuFoods=foods.concat(plates.filter((v,i)=>island().cooked[i]>0))
+ const pages=Math.ceil(menuFoods.length/3)
+ page=Math.min(page,pages-1)
  main.classList.add('feeding');tray.hidden=false
- tray.innerHTML='<div class="line"><button aria-label="Anterior">‹</button><strong>Menú '+(page+1)+'/3 · '+s.coins+' '+coin+'</strong><button aria-label="Siguiente">›</button><button>Cerrar</button></div><p id="hint">Mantén pulsado y arrastra hasta mi boca</p><div class="foods"></div>'
- tray.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cancelDrag();if(i===2)return closeTray();page=(page+(i?1:2))%3;serve()})
- foods.slice(page*3,page*3+3).forEach(food=>{
-  const [name,sym,f,j,e,price]=food,free=s.world.food[foods.indexOf(food)],c=free?0:price,b=document.createElement('button')
-  b.innerHTML='<span>'+sym+'</span>'+name+'<small>🐟+'+f+' ♥+'+j+' ⚡+'+e+'</small><b>'+(c?c+' '+coin:free?'Gratis × '+free:'Gratis')+'</b>'
+ tray.innerHTML='<div class="line"><button aria-label="Anterior">‹</button><strong>Menú '+(page+1)+'/'+pages+' · '+s.coins+' '+coin+'</strong><button aria-label="Siguiente">›</button><button>Cerrar</button></div><p id="hint">Mantén pulsado y arrastra hasta mi boca</p><div class="foods"></div>'
+ tray.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cancelDrag();if(i===2)return closeTray();page=(page+(i?1:pages-1))%pages;serve()})
+ menuFoods.slice(page*3,page*3+3).forEach(food=>{
+  const [name,sym,f,j,e,price]=food,free=plates.includes(food)?island().cooked[plates.indexOf(food)]:s.world.food[foods.indexOf(food)],c=free?0:price,b=document.createElement('button')
+  b.innerHTML='<span>'+sym+'</span>'+name+(favorite()===foods.indexOf(food)?' ♥':'')+'<small>🐟+'+f+' ♥+'+j+' ⚡+'+e+'</small><b>'+(c?c+' '+coin:free?'Gratis × '+free:'Gratis')+'</b>'
   b.onpointerdown=ev=>{
    if(!ev.isPrimary||drag)return
    if(c>s.coins){$('hint').textContent='Faltan monedas. ¡Pesca o elige la sardina!';return}
@@ -484,7 +489,9 @@ let currentCoat=null
 function coat(kind){
  if(currentCoat===kind)return
  currentCoat=kind
- const palette=coats[kind]||['#fffefa','#fffdf8','#c5dded','#ffb5bc','']
+ let palette=coats[kind]||['#fffefa','#fffdf8','#c5dded','#ffb5bc','']
+ const skin=island()?.skin
+ if(skin)palette=[...skins[skin].slice(1),palette[3],skin===4?'<g fill="#203044"><ellipse cx="105" cy="111" rx="29" ry="33"/><ellipse cx="209" cy="111" rx="29" ry="33"/></g>':skin===2?'<path d="M125 49l4 10 11 3-11 4-4 9-4-9-10-4 10-3ZM204 63l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff"/>':palette[4]]
  document.querySelectorAll('#fur stop').forEach((el,i)=>el.setAttribute('stop-color',palette[i]))
  $('cheeks').setAttribute('fill',palette[3])
  $('coatDetail').innerHTML=palette[4]
@@ -606,7 +613,7 @@ function cleanSpot(i){
  if(!wash.phase){
   wash.phase=1;wash.done.clear();bathStep()
  }else{
-  closeTray();tick();tally("baths");bond("baños",5);care(1,55,s.gender==='m'?'¡Qué fresquito!':'¡Qué fresquita!')
+  closeTray();tick();tally("baths");earn(12,2);chirp(2);bond("baños",5);care(1,55,s.gender==='m'?'¡Qué fresquito!':'¡Qué fresquita!')
   burst(innerWidth/2,innerHeight*.6,'✨',10)
  }
 }
@@ -622,7 +629,7 @@ const games=[
  ['🧮','Sumas del mar','Resuelve sumas y restas contrarreloj. Cada error cuesta un punto.',30],
  ['🏃','Saltos','Toca para saltar un cangrejo. Mantén pulsado para superar el hielo. La velocidad aumenta. Tienes tres vidas y 45 segundos para reducir el exceso de peso.',45],
  ['🧊','Torre de hielo','Toca para colocar un bloque. La parte que sobresale se rompe. Un encaje perfecto suma 3 puntos. Si el bloque cae al agua, termina la partida.',40],
- ['👣','Huellas','Memoriza las islas numeradas. Cuando se oculten, tócalas en orden. Cada ruta completa vale tantos puntos como islas. Tienes tres vidas.',45]
+ ['👣','Huellas','Memoriza las islas numeradas. Cuando se oculten, tócalas en orden. Cada ruta completa vale tantos puntos como islas. Tienes tres vidas.',45],...extraGames
 ]
 let session=null
 function arcade(){
@@ -647,7 +654,7 @@ function startGame(i){
  const g=session={i,score:0,board:$('board'),timers:new Set(),end:performance.now()+seconds*1000}
  musicButton($('gameMusic'));playMusic()
  function later(fn,ms){
-  const t=setTimeout(()=>{g.timers.delete(t);if(session===g)fn()},ms);g.timers.add(t)
+  const t=setTimeout(()=>{g.timers.delete(t);if(session===g)fn()},ms);g.timers.add(t);return t
  }
  g.later=later
  g.add=n=>{g.score=Math.max(0,g.score+n);$('points').textContent='⭐ '+g.score}
@@ -671,14 +678,15 @@ function startGame(i){
    return
   }
   let coins=Math.min(45,g.score+(i===1&&g.score===18?6:0))
-  if(g.score>0){tally('games');bond('juegos',3)}
+  const bonus=g.score>0?weekendBonus():''
+  if(g.score>0){earn(8+Math.min(22,g.score),3);chirp(2);tally('games');bond('juegos',3)}
   if(g.score>=12)tally('wins')
   if(i===3)tally('stars',g.score)
   tally('earned',coins)
   s.coins+=coins;s.v[3]=Math.max(0,s.v[3]-6)
   care(2,Math.min(35,6+g.score),'¡Otra partida!')
   menu(result,[['Volver a jugar',()=>startGame(i)],['Más juegos',arcade]])
-  panel.querySelector('h2').insertAdjacentHTML('afterend','<p>'+(record?'🏆 ¡Nuevo récord!<br>':'')+g.score+' puntos · +'+coins+' '+coin+'</p>')
+  panel.querySelector('h2').insertAdjacentHTML('afterend','<p>'+(record?'🏆 ¡Nuevo récord!<br>':'')+g.score+' puntos · +'+coins+' '+coin+bonus+'</p>')
  }
  $('quit').onclick=()=>g.finish('',true)
  function clock(){
@@ -688,7 +696,7 @@ function startGame(i){
   later(clock,150)
  }
  if(seconds)clock()
- ;[fishGame,pairsGame,echoGame,surfGame,bubbleGame,aimGame,sumsGame,jumpGame,towerGame,trailGame][i](g)
+ ;[fishGame,pairsGame,echoGame,surfGame,bubbleGame,aimGame,sumsGame,jumpGame,towerGame,trailGame,downhill,hunt,puzzle,burstGame,penalties,race][i](g)
 }
 function fishGame(g){
  $('guide').textContent='Toca los peces · Los dorados valen 3'
@@ -1175,7 +1183,7 @@ function extendStore(){
  groups[4].sort((a,b)=>catalog[a][2]-catalog[b][2])
 }
 
-setupWorld();extendStore();tick();say()
+setupWorld();extendStore();archipelagoSetup();tick();say()
 if(!coats[s.gender])profile()
 setInterval(()=>{tick();if(!pet.classList.contains('happy'))say()},15000)
 document.addEventListener('visibilitychange',()=>{tick();say()})

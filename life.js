@@ -148,11 +148,16 @@ function feed(food){
  tick()
  const [name,,f,j,e,price]=food,i=foods.indexOf(food),c=s.world.food[i]?0:price
  if(s.coins<c)return
+ const dish=plates.indexOf(food)
+ if(i<0&&(dish<0||island().cooked[dish]<1))return
+ const loved=i===favorite()||dish>=0
+ if(dish>=0)island().cooked[dish]--;else island().likes[i]++
+ earn(6,4);chirp(1)
  const excess=meal(s,f)
  if(s.world.food[i])s.world.food[i]--;tally('meals');bond('comidas')
- if(!s.flavors.includes(name))s.flavors.push(name)
- s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j);s.v[3]=Math.min(100,s.v[3]+e)
+ if(i>=0&&!s.flavors.includes(name))s.flavors.push(name)
+ s.coins-=c;s.v[2]=Math.min(100,s.v[2]+j+(loved?6:0));s.v[3]=Math.min(100,s.v[3]+e)
  care(0,f,excess>.1?'¡Qué comilona! Peso ↑':'¡Ñam! +'+f+' de comida')
  serve()
- $('hint').textContent=name+' · Comida '+Math.floor(s.v[0])+' % · Arrastra otro alimento'
+ $('hint').textContent=(loved?'¡Mi favorito! ♥ +6':name)+' · Comida '+Math.floor(s.v[0])+' % · Arrastra otro alimento'
 }

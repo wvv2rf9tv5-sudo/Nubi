@@ -26,7 +26,7 @@ const env={assert,console,window:new El,document,navigator:{},localStorage:{nubi
  const send=(url,options)=>backend.fetch(new Request(url,{...options,headers:{...options.headers,Origin:'https://wvv2rf9tv5-sudo.github.io'}}),envServer)
  Object.assign(env,{fetch:send,crypto,btoa,atob,TextEncoder,TextDecoder,AbortSignal})
  const events=[];document.addEventListener=(name,cb)=>{if(name==='visibilitychange')events.push(cb)};env.hide=()=>{document.hidden=true;events.forEach(cb=>cb());document.hidden=false};env.location={reload:env.hide}
-await vm.runInNewContext(fs.readFileSync('life.js','utf8')+'\n'+fs.readFileSync('alerts.js','utf8')+'\n'+['world.js','cloud.js','game.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
+await vm.runInNewContext(fs.readFileSync('life.js','utf8')+'\n'+fs.readFileSync('alerts.js','utf8')+'\n'+['world.js','cloud.js','islands.js','extras.js','game.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')+`
 ;(async()=>{
  const disk=()=>JSON.parse(localStorage.nubi1)
  function loadPreview(){
@@ -54,7 +54,7 @@ await vm.runInNewContext(fs.readFileSync('life.js','utf8')+'\n'+fs.readFileSync(
  delete old.game.world.extraRooms;delete old.game.world.currentRoom
  delete s.gender
  previewSave(JSON.stringify(old));loadPreview();hide()
- assert.equal(disk().name,'Mar');assert.equal(s.world.extraRooms.length,3)
+ assert.equal(disk().name,'Mar');assert.equal(s.world.extraRooms.length,7)
  console.log('OK: file restore, backgrounding, stale window, undo, welcome, v8')
  const c={url:'https://test.example.workers.dev',key:to64(crypto.getRandomValues(new Uint8Array(32))),rev:0}
  await uploadSave(c);assert.equal(c.rev,1)
@@ -79,7 +79,7 @@ await vm.runInNewContext(fs.readFileSync('life.js','utf8')+'\n'+fs.readFileSync(
 })()
 `,env)
  const reboot={...env,localStorage:env.localStorage}
- const source=['life.js','alerts.js','world.js','cloud.js','game.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')
+ const source=['life.js','alerts.js','world.js','cloud.js','islands.js','extras.js','game.js'].map(x=>fs.readFileSync(x,'utf8')).join('\n')
  vm.runInNewContext(source+"\nassert.equal(s.name,'Mar');assert.equal(s.coins,777);assert.equal(s.world.extraRooms[1][2],3)",reboot)
  console.log('OK: fresh startup after recovery')
 })()

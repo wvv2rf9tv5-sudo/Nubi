@@ -8,7 +8,7 @@ Abre la página publicada en Safari. Pulsa Compartir → Añadir a pantalla de i
 
 La partida se guarda en el dispositivo. El progreso de otro dominio no se importa. Borrar los datos del sitio puede borrar la partida.
 
-Toca a Nubi para darle mimos, su nombre para cambiarlo y las monedas para ver los accesorios. Usa Jugar para pescar.
+Toca a Nubi para darle mimos, su nombre para cambiarlo y las monedas para ver los accesorios. En Jugar hay 15 minijuegos. Para conseguir ingredientes usa el Muelle del Archipiélago.
 
 ## Cuidados
 
@@ -40,7 +40,7 @@ Pulsa el nombre para editarlo (hasta 15 caracteres) y probar el pelaje rosa perl
 
 En Baño, toca la esponja, suelta y frota los cinco círculos. Toca la ducha y desliza sobre la espuma para recuperar hasta 55 puntos de higiene. La herramienta sigue seleccionada entre pasadas. Las manchas se hacen más visibles al bajar la higiene.
 
-En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar, Surf entre hielos, Burbujas, Diana, Sumas del mar, Torre de hielo y Huellas. En Torre de hielo, toca para encajar cada bloque. En Huellas, memoriza la ruta y repítela en orden cuando se oculten los números. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
+En Jugar encontrarás Pesca rápida, Parejas del mar, Eco polar, Surf entre hielos, Burbujas, Diana, Sumas del mar, Torre de hielo, Huellas, Snowboard, Cazapeces, Rompecabezas, Explosión de colores, Penaltis y Carrera de focas. En Torre de hielo, toca para encajar cada bloque. En Huellas, memoriza la ruta y repítela en orden cuando se oculten los números. Los récords se guardan por separado. Termina la partida para ganar monedas. Si sales antes, no se gasta energía ni se entregan premios.
 
 La música comienza al tocar el juego. Hay dos temas instrumentales, uno para la bahía y otro para jugar o entrenar. Puedes silenciarla con el altavoz. La preferencia se guarda en cada dispositivo.
 
@@ -93,7 +93,7 @@ Si tienes desplegado el servidor de avisos opcional, actualiza el Worker para qu
 
 Entra con la brújula 🧭 junto al nombre. Elige entre cinco personalidades. Los cuidados favoritos dan el doble de vínculo y a los 25, 100, 300 y 750 corazones se abren cuatro reacciones. La siesta cuenta si recupera al menos 30 puntos. En Amigos puedes adoptar a Pipo, Lúa y Pinzas. Toca al acompañante cada 15 minutos para sumar alegría.
 
-En Mi casa tienes dormitorio, salón, cocina y sala de juegos. Selecciona la estancia y entra o decórala con 36 camas, muebles, juguetes y adornos. Puedes reutilizar cada compra en todas las estancias. Vuelve al mar desde ese menú. El cielo simula amanecer, día, atardecer y noche según la hora local del móvil. La lluvia y la nieve son del juego y no necesitan ubicación.
+En Mi casa tienes dormitorio, salón, cocina, sala de juegos, jardín, piscina, gimnasio y baño. Selecciona la estancia y entra o decórala con 36 camas, muebles, juguetes y adornos. Puedes reutilizar cada compra en todas las estancias. Vuelve al mar desde ese menú. El cielo simula amanecer, día, atardecer y noche según la hora local del móvil. La lluvia y la nieve son del juego y no necesitan ubicación.
 
 Hay un cofre por día local, sin perder progreso si faltas. Los dos primeros grupos de siete cofres dan accesorios exclusivos. La comida gratis se usa primero en Comer. Las expediciones duran 1, 3 o 6 horas. Cada ruta cambia el paisaje y te lleva en velero hasta recoger el botín. Recoge el botín al volver y visita cada lugar tres veces para desbloquear su premio. Los regalos de temporada y cumpleaños se reclaman en Eventos. Equipa los premios desde Tienda → Cabeza. El álbum conserva los últimos 60 recuerdos con fecha, etapa y atuendo. Las ilustraciones se recrean con el modelo actual de la foca.
 
@@ -109,3 +109,18 @@ Para copias automáticas se necesita un servidor propio. [Despliega o actualiza 
 4. Si hay dos versiones, se detiene el envío. Guarda un archivo de la local antes de revisar la remota. No se combinan partidas. Desvincular conserva la copia del servidor. Eliminar copia remota conserva el juego local.
 
 El móvil cifra cada copia con AES-GCM antes de enviarla. El servidor guarda la última versión cifrada, identificador derivado de una clave aleatoria de 256 bits, vector de inicialización, fecha y revisión. La clave permanece en el dispositivo. Los permisos, las suscripciones de avisos y la configuración del servidor no viajan en la partida.
+
+## Nubi 12 · Archipiélago
+
+Abre 🧭 Mi mundo → Archipiélago. Puedes cocinar desde el principio con la sardina, el limón y la fresa de bienvenida. Mira también el corazón junto a la comida favorita de la foca. Los sonidos de la foca comparten el control de volumen con la música.
+
+- Lanza la caña en el Muelle y toca al ver la señal. El cebo se consume al lanzar. Hay tres cañas y ocho especies de distintas rarezas. Las primeras capturas llenan el acuario.
+- Planta y riega cada parcela del Huerto. Cosecha tres unidades cuando se cumpla el plazo de una a seis horas. En Cocina se desbloquean siete recetas. Arrastra los platos preparados desde la cuarta página de Comer o pulsa Servir mis platos.
+- Cada 100 XP subes un nivel hasta 100. Ganas experiencia cuidando, jugando, pescando, cocinando, explorando y completando las tres misiones diarias. Busca los tesoros de las diez islas para conseguir gemas y cofres.
+- En Premios hay una ruleta diaria, cofres comunes, raros y épicos, la celebración cada 30 días y una recompensa por puntuar el fin de semana. En Colecciones aparece de vez en cuando un mercader durante seis horas. Usa las gemas para conseguir pelajes y accesorios.
+- En Mi casa, elige una estancia y pulsa Decorar y mover. Arrastra las piezas en la maqueta, cambia suelo, ventana y pared o apaga la luz. Usar la habitación abre su actividad. Usar mis objetos hace que la foca interactúe con la decoración.
+- En Vecinos, crea una postal y comparte el código de forma privada. Su destinatario puede pegarlo en Abrir postal, comparar récords, ver la habitación elegida, enviarte un sushi o devolver la pelota por turnos. Las visitas son instantáneas de la última postal recibida. El intercambio es asíncrono y no requiere servidor. Cada regalo se recoge el mismo día una vez por remitente. El código de la postal contiene nombre, nivel, género, pelaje, habitación, récords e identificador de jugador. Nunca compartas la clave de recuperación de Guardado.
+
+### Pruebas
+
+Ejecuta desde la raíz con Node 24 los comandos `node tests/play.cjs`, `node tests/restore.cjs` y `node tests/islands.cjs`. Las pruebas usan datos locales y un servidor simulado.

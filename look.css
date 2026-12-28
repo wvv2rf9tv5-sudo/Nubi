@@ -329,3 +329,67 @@ header #name{white-space:normal;overflow-wrap:anywhere;line-height:1.08;padding:
 @media(max-width:365px){#careRow #life{font-size:11px;padding-inline:7px;gap:4px}#arena .gamebar strong{font-size:13px}}
 @media(max-height:520px) and (orientation:landscape){#careRow{order:4;max-width:365px;margin:auto}#arena.mode9 #board{width:min(60vw,65dvh);gap:4px;padding:6px}}
 #arena .gamebar #gameMusic{width:auto;height:auto;border-radius:20px;box-shadow:none;background:#fff}
+/* Archipiélago */
+.world #discover{width:98%;background:linear-gradient(115deg,#145b86,#137d88);border:2px solid #fff;color:#fff;box-shadow:0 4px #164c70}
+#atlas,#map12{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0}
+#atlas button,#map12 button{margin:0 0 4px;padding:11px 2px;font-size:clamp(11px,3vw,13px);border-radius:16px;background:linear-gradient(#fff,#e2f6ff);border:1px solid white;overflow-wrap:anywhere}
+#atlas button:nth-child(3n+2){background:linear-gradient(#fff9ee,#ffe8c9)}
+#atlas button:nth-child(3n){background:linear-gradient(#f6fff9,#c8f2e7)}
+#atlas strong{display:block;font-size:28px;margin-bottom:6px}
+#map12{grid-template-columns:1fr 1fr;border-radius:22px;background:radial-gradient(ellipse at 30% 20%,#fff5 0 6%,transparent 7%),repeating-linear-gradient(165deg,#60cedb 0 22px,#79dfe6 23px 26px);padding:14px}
+#map12 button{border-radius:45%;background:#ffedb7;box-shadow:0 5px #cb976b,0 8px #fff8}
+#map12 button:nth-child(odd){transform:translateY(-5px)}
+#map12 button:nth-child(even){transform:translateY(6px)}
+.xpLine{font-size:14px;background:#d7efff;padding:12px;border-radius:20px}
+.xpLine progress{display:block;height:11px;margin:6px auto 4px;accent-color:#00ae99}
+.world .notice{background:#beefdf;border-radius:15px;padding:12px;color:#085843}
+.lagoon,.tank{height:150px;overflow:hidden;border:4px solid white;position:relative;text-align:left;border-radius:24px;padding:16px 30px;background:linear-gradient(#a8effe,#fff7de 39%,#54cde4 40%,#237bb7);font-size:40px}
+.lagoon span{position:absolute;left:45%;top:24%;font-size:61px;animation:bob 1s infinite alternate}
+.lagoon.bite span{animation:none;transform:translateY(18px) rotate(25deg)}
+.lagoon.bite:after{content:'!';position:absolute;left:74%;color:#e24949;font-size:56px;font-weight:900}
+.tank{height:265px;background:radial-gradient(circle at 30% 25%,#fff4,transparent 37%),linear-gradient(#37dae1,#1e5297 90%,#ffda99 90%)}
+.tank span{position:absolute;font-size:28px;animation:swim12 8s linear infinite}
+@keyframes swim12{0%{left:-15%;transform:scaleX(-1)}49%{transform:scaleX(-1)}50%{left:94%;transform:scaleX(1)}100%{left:-15%}}
+#spin12{width:90px;font-size:57px;margin:10px auto}
+#post{display:block;margin:10px auto;width:96%;height:90px;border:2px solid #8bcadd;border-radius:13px;font-size:16px;padding:8px;-webkit-user-select:text;user-select:text}
+.miniRoom{aspect-ratio:1.35;position:relative;border-radius:21px;border:4px solid white;overflow:hidden;background:repeating-linear-gradient(90deg,#ffffff22 0 24px,transparent 24px 48px),linear-gradient(var(--trim),var(--wall) 64%,#fff 64% 66%,var(--floor) 66%);box-shadow:0 4px #a0c9d8}
+.miniRoom .port{position:absolute;left:6%;top:10%;font-size:30px;background:white;border:5px solid white;border-radius:50%}
+.miniRoom .roomTitle{top:6%;font-size:11px;pointer-events:none}
+#room .piece,.miniRoom .piece{position:absolute;right:auto;bottom:auto;transform:translate(-50%,-50%);z-index:1}
+.miniRoom .piece{font-size:34px;touch-action:none;cursor:grab}
+.dark12{filter:brightness(.58) saturate(.88)}
+.duo{position:absolute;inset:auto 0 10%;display:flex;align-items:center;z-index:2}
+.duo svg{width:44%}
+.duo svg:last-child{transform:scaleX(-1)}
+.duo i{font-size:25px;font-style:normal}
+#open{transition:transform .12s}
+.yawn #mouth{display:block}
+.yawn #smile,.yawn #open{display:none}
+.yawn #closed{display:block}
+.sparkHat{animation:pulse12 1.8s infinite alternate;transform-origin:157px 47px}
+@keyframes pulse12{to{filter:drop-shadow(0 0 7px #ffe275);transform:translateY(-3px)}}
+#arena .moving{position:absolute;transform:translate(-50%,-50%);pointer-events:none;line-height:1}
+#arena.mode10 #board{background:repeating-linear-gradient(110deg,#eafcff 0 30px,#d8eff7 30px 32px,#fff 33px 62px);box-shadow:inset 20px 0 0 #b6e1f3,inset -20px 0 0 #b6e1f3}
+#arena.mode11 #board{background:repeating-radial-gradient(ellipse at 50% -150%,#ffffff16 0 3px,transparent 4px 50px),linear-gradient(#28c4e0,#1f4984)}
+#arena.mode12 #board,#arena.mode13 #board{display:grid;gap:3px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);flex:none;width:min(92vw,78dvh,490px);aspect-ratio:4/3;margin:auto;background:#387bac}
+#arena.mode13 #board{aspect-ratio:1;width:min(92vw,65dvh,490px);grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)}
+#arena.mode12 #board button,#arena.mode13 #board button,#arena #paddles button,#arena #kick button{position:static;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:10px;overflow:hidden;background:#d2f3ff;box-shadow:none}
+#arena.mode12 #board svg{width:100%;height:100%;overflow:hidden}
+#arena.mode12 #board .focus12{background:#fff69b}
+#arena.mode12 #board .fit12{background:#9df4c8}
+#arena.mode13 #board button{font-size:min(10vw,7.2dvh,44px);background:#ffffff33}
+#arena.mode14 #board{background:repeating-linear-gradient(#52b879 0 10%,#4fa473 10% 20%)}
+.net,#football{position:absolute;left:50%;top:23%;transform:translate(-50%,-50%);font-size:min(37vw,20dvh)}
+#football{font-size:40px;transition:top .38s,left .38s}
+#kick,#paddles{position:absolute;inset:auto 4% 5%;display:flex;gap:10px;height:15%}
+#arena #kick button{font-size:30px}
+#arena #paddles button{font-size:16px;font-weight:800}
+#arena.mode15 #board{background:linear-gradient(90deg,transparent 89%,white 89% 90%,transparent 90%),repeating-linear-gradient(#38a6d8 0 20%,#aceaf5 20% 21%);background-position:0 0,0 10%}
+@media(max-height:500px){#arena.mode12 #board{width:min(63dvh,80vw)}#arena.mode13 #board{width:min(50dvh,80vw)}#arena.mode13 #board button{font-size:5.5vh}}
+@media(prefers-reduced-motion:reduce){.sparkHat,.tank span{animation:none}}
+#beach12{background:linear-gradient(#46bfcd,#aff2ed 15%,#f9dfad 18%,#f0c891);display:grid;grid-template-columns:repeat(3,1fr);padding:36px 12px 12px;border-radius:22px}
+#beach12 button{font-size:30px;background:#ffffff4f;box-shadow:none}
+main[data-mood="Enfadada"] #open{filter:drop-shadow(0 -5px 1px #e36954)}
+main[data-mood="Emocionada"] #cheeks,main[data-mood="Cariñosa"] #cheeks{filter:saturate(1.7)}
+main[data-mood="Aburrida"] #open{opacity:.73}
+main[data-mood="Asustada"] #open{filter:drop-shadow(0 3px 3px #8da1e4)}
