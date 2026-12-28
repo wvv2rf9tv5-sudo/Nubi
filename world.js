@@ -36,7 +36,7 @@ function setupWorld(){
  prizes.forEach(([name,emoji],i)=>catalog.push([name,emoji,0,hat(emoji,['#ffbabc','#426aab','#89dff6','#ff827d','#6654b9','#e95382','#ffb737','#ed732f','#289a79','#d69eea'][i])]))
  s.world??=newWorld()
  initRooms(s.world)
- $('hub').onclick=hub
+ $('hub').onclick=()=>hub()
  $('friend').onclick=playPal
 }
 function remember(label){
@@ -89,11 +89,11 @@ function worldView(){
   el.innerHTML=weather==='Despejado'?'':Array.from({length:24},(_,i)=>'<i style="left:'+(i*37%100)+'%;animation-delay:-'+i*.37+'s;animation-duration:'+(weather==='Nieve'?6+i%4:1+i%3*.2)+'s">'+(weather==='Nieve'?'❄':'╱')+'</i>').join('')
  }
 }
-function pageWorld(title,html='',back=hub){
+function pageWorld(title,html='',back=backToWorld){
  panel.className='world'
  panel.innerHTML='<div class="line"><button id="backWorld">‹ Volver</button><strong>'+title+'</strong><button id="exitWorld" aria-label="Cerrar">×</button></div>'+html
  $('backWorld').hidden=!back
- $('backWorld').onclick=back
+ $('backWorld').onclick=()=>back?.()
  $('exitWorld').onclick=()=>s.gender?panel.close():profile()
  panel.scrollTop=0
  if(!panel.open)panel.showModal()
@@ -103,14 +103,43 @@ function option(label,fn,disabled=false,parent=panel){
  b.innerHTML=label;b.onclick=fn;b.disabled=disabled;parent.append(b)
  return b
 }
-function hub(){
- closeTray();tick()
- const w=s.world
- pageWorld('Mi mundo','<button id="discover">🏝️ Archipiélago · Nivel '+level()+' · '+island().gems+' 💎</button><p>'+mood()[1]+' '+mood()[0]+' · '+traits[w.trait][1]+' '+traits[w.trait][0]+' · '+levels[rank()]+' · '+w.bond+' ♥</p><div id="tiles"></div><small>'+performanceSky()+'</small>',null)
- $('discover').onclick=explore
- ;[['🎁',w.day<today()?'Abrir cofre':'Cofre diario',chest],['💞','Vínculo',heart],['🏡','Mi casa',house],['🐾','Amigos',friends],['⛵',w.trip?(Date.now()>=w.trip.end?'Recoger botín':'En ruta'):'Expediciones',trips],['🎉',festivals().some((_,i)=>available(i))?'¡Hay regalo!':'Eventos',eventsPage],['📷','Álbum',album],['☁️','Guardado',cloudPage]].forEach(([emoji,name,fn])=>option('<span>'+emoji+'</span>'+name,()=>fn(),false,$('tiles')))
+let menuScroll=0
+function backToWorld(){hub(menuScroll)}
+function hub(scroll=0){
+ closeTray();tick();resetDay()
+ const w=s.world,a=island(),now=Date.now()
+ const groups=[
+  ['Hoy y progreso',[
+   ['📋','Misiones',quests,a.claimed.length===3||dailyTasks().some(i=>a.tasks[i]>=tasks[i][1]&&!a.claimed.includes(i))],
+   ['🎁','Premios',rewards,w.day<today()||a.wheel<today()||a.boxes.some(Boolean)||currentMonth()>a.month],
+   ['🎉','Eventos',eventsPage,festivals().some((_,i)=>available(i))],
+   ['🏆','Logros',()=>achievements(true),goals.some(ready)]]],
+  ['Pesca y cocina',[
+   ['🎣','Pescar',fishing],['🐠','Acuario',aquarium],
+   ['🌱','Huerto',garden,a.plots.some(p=>p&&p.water&&p.end<=now)],['🥘','Cocina',kitchen]]],
+  ['Explorar y conocer',[
+   ['🗺️','Mapa',mapPage],['⛵','Viajes',trips,w.trip&&w.trip.end<=now],
+   ['🐾','Mascotas',friends],['💌','Vecinos',neighbors]]],
+  ['Casa y estilo',[
+   ['🏡','Mi casa',house],['🛍️','Tienda',()=>shop(0,true)],['🎨','Pelajes',skinShop],['🏺','Colecciones',collections]]],
+  ['Mi foca',[
+   ['💞','Vínculo',heart],['📷','Álbum',album],['📊','Historial',historyPage],['☁️','Guardado',cloudPage]]]
+ ]
+ pageWorld('Mi mundo',baseInfo()+'<div class="mood">'+mood()[1]+' '+mood()[0]+' · '+traits[w.trait][0]+' · '+w.bond+' ♥</div>'+
+  groups.map(([title],i)=>'<section><h3>'+title+'</h3><div class="destinations" id="group'+i+'"></div></section>').join(''),null)
+ panel.className='world directory'
+ groups.forEach(([,items],i)=>items.forEach(([icon,name,open,pending])=>{
+  const button=option('<span aria-hidden="true">'+icon+'</span>'+name,()=>{
+   menuScroll=panel.scrollTop
+   open()
+  },false,$('group'+i))
+  if(pending){
+   button.classList.add('pending')
+   button.setAttribute('aria-label',name+' · para recoger')
+  }
+ }))
+ panel.scrollTop=scroll
 }
-function performanceSky(){return (s.world.home?'Fuera · ':'')+$('sky').dataset.key}
 function heart(){
  const w=s.world,r=rank()
  pageWorld('Vínculo','<h2>'+levels[r]+'</h2><progress max="'+(trust[r+1]||750)+'" value="'+w.bond+'"></progress><p>'+w.bond+' ♥ '+(r<4?' · siguiente nivel a los '+trust[r+1]:' · nivel máximo')+'</p><p>Cuidarme nos une. Elige mi personalidad para ganar el doble de corazones con mi actividad favorita.</p>')
@@ -121,15 +150,15 @@ function heart(){
   burst(innerWidth/2,innerHeight*.46,['💋','🎵','🌈','🌟'][i],14);say(['¡Muac!','¡Baila conmigo!','¡Mi persona favorita!','¡Juntos para siempre!'][i])
  },r<=i))
 }
-function chest(msg=''){
+function dailyChest(){
  const w=s.world,next=w.chests+1
- pageWorld('Cofre diario','<div class="big">🎁</div><p>'+msg+'</p><p>'+w.chests+' cofres abiertos · Un premio especial cada 7 cofres. Puedes saltarte días.</p><progress value="'+(w.chests%7|| (w.chests?7:0))+'" max="7"></progress><p>'+w.food.map((n,i)=>n?foods[i][1]+' × '+n:'').join(' ')+'</p>')
+ panel.insertAdjacentHTML('beforeend','<h3>🎁 Cofre diario</h3><p>'+w.chests+' cofres abiertos · Un premio especial cada 7 cofres. Puedes saltarte días.</p><progress value="'+(w.chests%7|| (w.chests?7:0))+'" max="7"></progress><p>'+w.food.map((n,i)=>n?foods[i][1]+' × '+n:'').join(' ')+'</p>')
  option(w.day>=today()?'Vuelve mañana':'Abrir cofre',()=>{
   if(w.day>=today())return
   const i=1+Math.floor(Math.random()*8),cash=10+next%7*3
   w.chests++;w.day=today();w.food[i]++;s.coins+=cash
   const extra=next%7?'':award(next===7?3:4)||' · Bonus de 50 monedas'
-  if(next>14&&next%7===0)s.coins+=50;render();chest('+'+cash+' '+coin+' y '+foods[i][1]+' gratis en Comer'+extra)
+  if(next>14&&next%7===0)s.coins+=50;render();rewards('+'+cash+' '+coin+' y '+foods[i][1]+' gratis en Comer'+extra)
  },w.day>=today())
 }
 const rooms=[
@@ -193,7 +222,7 @@ function voyage(i){
 }
 function friends(){
  const w=s.world
- pageWorld('Amigos','<p>'+s.coins+' '+coin+' · Toca a tu acompañante para jugar juntos y ganar alegría cada 15 minutos.</p>')
+ pageWorld('Mascotas','<p>'+s.coins+' '+coin+' · Toca a tu acompañante para jugar juntos y ganar alegría cada 15 minutos.</p>')
  pals.forEach(([name,icon,cost],i)=>{
   const owned=w.friends.includes(i)
   option(icon+' '+name+(w.pal===i?' · Descansar':owned?' · Llamar':' · '+cost+' '+coin),()=>{
@@ -213,7 +242,7 @@ function playPal(){
 }
 function trips(msg=''){
  const w=s.world,t=w.trip
- pageWorld('Expediciones','<p>'+msg+'</p><p>Puedes seguir cuidándome en ruta. En la tercera visita a cada destino encuentras un accesorio para la tienda.</p>')
+ pageWorld('Viajes','<p>'+msg+'</p><p>Puedes seguir cuidándome en ruta. En la tercera visita a cada destino encuentras un accesorio para la tienda.</p>')
  if(t){
   const done=Date.now()>=t.end
   panel.insertAdjacentHTML('beforeend','<h2>⛵ '+routes[t.i][0]+'</h2><p>Regreso · '+new Date(t.end).toLocaleString('es')+'</p>')

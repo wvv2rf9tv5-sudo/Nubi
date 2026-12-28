@@ -108,7 +108,7 @@ async function exportSave(share){
  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function cloudPage(note=''){
- pageWorld('Guardado','<small>Guardado · v12</small><p id="cloudStatus" role="status"></p><h3>Archivos · iCloud Drive</h3><p>Elige Compartir → Guardar en Archivos → iCloud Drive. Guarda el archivo en privado. La copia manual contiene tu partida sin cifrar.</p>',s.gender?hub:profile)
+ pageWorld('Guardado','<small>Guardado · v13</small><p id="cloudStatus" role="status"></p><h3>Archivos · iCloud Drive</h3><p>Elige Compartir → Guardar en Archivos → iCloud Drive. Guarda el archivo en privado. La copia manual contiene tu partida sin cifrar.</p>',s.gender?backToWorld:profile)
  if(!s.gender){$('exitWorld').onclick=profile;panel.oncancel=e=>{e.preventDefault();profile()}}
  $('cloudStatus').textContent=note||statusText||(link?'Última copia · '+new Date(link.at).toLocaleString('es'):'Guardado automático solo en este dispositivo.')
  if(s.gender){

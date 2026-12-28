@@ -15,7 +15,6 @@ const treasures=[
  ['Tiara del alba','🌞',12,'Legendario','#e78147'],['Diadema del cosmos','🌌',24,'Divino','#6640ca'],['Capucha fantasma','👻',0,'Secreto','#88b2d8'],
  ['Sombrero del viajero','🧭',7,'Legendario','#13858d'],['Corona de perlas','🦪',0,'Divino','#cc80cd'],['Rey del arrecife','🪸',0,'Secreto','#f76f77']
 ]
-const areaNames=['Muelle','Huerto','Cocina','Mapa','Misiones','Premios','Colecciones','Pelajes','Historial','Vecinos','Acuario','Casa']
 const emptySlots=n=>Array(n).fill(0)
 function islandState(){
  return {xp:0,gems:0,rod:0,bait:0,bag:[1,0,0,0,0,0,0,0,0,0,0,0,1,1],caught:emptySlots(8),plots:[null,null,null],recipes:emptySlots(7),cooked:emptySlots(7),likes:emptySlots(9),skin:0,skins:[0],wheel:0,week:0,month:0,day:0,tasks:emptySlots(6),claimed:[],islands:[],collections:[],boxes:[1,0,0],trader:0,marketDay:0,active:-1,styles:[],decor:[],user:Array.from({length:16},()=>Math.floor(Math.random()*16).toString(16)).join(''),pals:[],received:[],sent:[],rally:0}
@@ -51,15 +50,18 @@ function earn(points,task=-1){
  }
 }
 function dailyTasks(){return [0,2,4].map((n,i)=>n+Math.floor(island().day/(i+1))%2)}
-const baseInfo=()=>'<div class="xpLine">Nivel '+level()+' · '+island().gems+' 💎 · '+s.coins+' '+coin+'<progress max="100" value="'+(level()===100?100:island().xp%100)+'"></progress><small>'+(level()===100?'Nivel máximo':island().xp%100+' / 100 XP')+'</small></div>'
+const baseInfo=()=>'<div class="xpLine"><span>Nivel '+level()+' · '+island().gems+' 💎 · '+s.coins+' '+coin+'</span><progress max="100" value="'+(level()===100?100:island().xp%100)+'"></progress><small>'+(level()===100?'Nivel máximo':island().xp%100+' / 100 XP')+'</small></div>'
 function islandPage(title,help='',msg=''){
- pageWorld(title,baseInfo()+(msg?'<p class="notice" role="status">'+msg+'</p>':'')+'<p>'+help+'</p>',explore)
-}
-function explore(){
- closeTray();tick()
- pageWorld('Archipiélago',baseInfo()+'<div id="atlas"></div>',hub)
- const sections=[fishing,garden,kitchen,mapPage,quests,rewards,collections,skinShop,historyPage,neighbors,aquarium,house]
- ;['🎣','🌱','🥘','🗺️','📋','🎡','🏺','🎨','📊','💌','🐠','🏡'].forEach((sym,i)=>option('<strong>'+sym+'</strong>'+areaNames[i],()=>sections[i](),false,$('atlas')))
+ const activities=[['Pescar',fishing],['Acuario',aquarium],['Huerto',garden],['Cocina',kitchen]]
+ const related=activities.some(([name])=>name===title)
+ const balance='<div class="balance">Nivel '+level()+' · '+island().gems+' 💎 · '+s.coins+' '+coin+'</div>'
+ pageWorld(title,(title==='Misiones'?baseInfo():balance)+
+  (related?'<nav id="activities" aria-label="Pesca y cocina"></nav>':'')+
+  (msg?'<p class="notice" role="status">'+msg+'</p>':'')+'<p>'+help+'</p>')
+ if(related)for(const [name,open] of activities){
+  const button=option(name,()=>open(),name===title,$('activities'))
+  if(name===title)button.setAttribute('aria-current','page')
+ }
 }
 function quests(msg=''){
  resetDay()
@@ -79,7 +81,7 @@ function quests(msg=''){
 }
 function fishing(msg=''){
  const a=island(),price=[50,150][a.rod]
- islandPage('Muelle','Lanza y toca cuando el flotador se hunda. El cebo se usa automáticamente. Mejora la caña para encontrar peces raros.',msg)
+ islandPage('Pescar','Lanza y toca cuando el flotador se hunda. El cebo se usa automáticamente. Mejora la caña para encontrar peces raros.',msg)
  panel.insertAdjacentHTML('beforeend','<div class="lagoon" id="pool">⛵<span>🎣</span></div>')
  let bite=0,cast=0
  const hook=option('Lanzar · '+['Bambú','Coral','Titanio'][a.rod],()=>{
@@ -106,13 +108,11 @@ function fishing(msg=''){
  })
  const trade=option(price?'Mejorar caña · '+price+' '+coin:'Caña al máximo',()=>{s.coins-=price;a.rod++;render();fishing()},!price||s.coins<price)
  const buy=option('Cebo × '+a.bait+' · Comprar 3 por 6 '+coin,()=>{s.coins-=6;a.bait+=3;render();fishing()},s.coins<6)
- option('Ver acuario',()=>aquarium())
 }
 function aquarium(){
  const a=island()
  islandPage('Acuario','Tu acuario conserva las ocho especies que descubras, incluso después de cocinar.')
  panel.insertAdjacentHTML('beforeend','<div class="tank">'+catchList.map((v,i)=>a.caught[i]?'<span style="top:'+(i*11+2)+'%;animation-delay:-'+i*1.3+'s">'+v[1]+'</span>':'').join('')+'</div><p>'+catchList.map((v,i)=>a.caught[i]?v.join(' · ')+' × '+a.caught[i]:'❔ '+v[2]).join('<br>')+'</p>')
- option('Ir a pescar',()=>fishing())
 }
 function garden(msg=''){
  const a=island()
@@ -130,7 +130,6 @@ function garden(msg=''){
    render();garden()
   })
  })
- option('Ir a la cocina',()=>kitchen())
 }
 function kitchen(msg=''){
  const a=island()
@@ -144,7 +143,6 @@ function kitchen(msg=''){
   },!ok)
  })
  if(a.cooked.some(Boolean)&&!s.sleep)option('Servir mis platos',()=>{panel.close();page=3;serve()})
- option('🎣 Pescar',()=>fishing());option('🌱 Cultivar',()=>garden())
 }
 function mapPage(msg=''){
  const a=island()
@@ -173,6 +171,7 @@ function dig(i){
 function rewards(msg=''){
  const a=island(),month=currentMonth()
  islandPage('Premios','Un giro gratis al día. Los fines de semana, juega una partida con puntos para ganar un cofre épico.',msg)
+ dailyChest()
  const prizes=['10 monedas','1 💎','Sushi','30 monedas','Cofre raro','2 💎']
  panel.insertAdjacentHTML('beforeend','<div id="spin12">🎡</div>')
  const spin=option(a.wheel>=today()?'Vuelve mañana':'Girar gratis',()=>{
@@ -190,7 +189,6 @@ function rewards(msg=''){
   if(month<=a.month)return
   a.month++;a.boxes[2]++;a.cooked[6]++;remember('Mi cumplemes '+a.month);render();rewards('🎂 ¡Felicidades! Una tarta y un cofre épico')
  },month<=a.month)
- option('Ver colecciones y tienda',()=>collections())
 }
 function weekendBonus(){
  const a=island(),date=new Date()

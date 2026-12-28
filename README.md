@@ -8,7 +8,7 @@ Abre la página publicada en Safari. Pulsa Compartir → Añadir a pantalla de i
 
 La partida se guarda en el dispositivo. El progreso de otro dominio no se importa. Borrar los datos del sitio puede borrar la partida.
 
-Toca a Nubi para darle mimos, su nombre para cambiarlo y las monedas para ver los accesorios. En Jugar hay 15 minijuegos. Para conseguir ingredientes usa el Muelle del Archipiélago.
+Toca a Nubi para darle mimos, su nombre para cambiarlo y las monedas para ver los accesorios. En Jugar hay 15 minijuegos. Para conseguir ingredientes usa 🧭 Mi mundo → Pescar.
 
 ## Cuidados
 
@@ -91,7 +91,7 @@ Si tienes desplegado el servidor de avisos opcional, actualiza el Worker para qu
 
 ## Mi mundo
 
-Entra con la brújula 🧭 junto al nombre. Elige entre cinco personalidades. Los cuidados favoritos dan el doble de vínculo y a los 25, 100, 300 y 750 corazones se abren cuatro reacciones. La siesta cuenta si recupera al menos 30 puntos. En Amigos puedes adoptar a Pipo, Lúa y Pinzas. Toca al acompañante cada 15 minutos para sumar alegría.
+Entra con la brújula 🧭 junto al nombre. Elige entre cinco personalidades. Los cuidados favoritos dan el doble de vínculo y a los 25, 100, 300 y 750 corazones se abren cuatro reacciones. La siesta cuenta si recupera al menos 30 puntos. En Mascotas puedes adoptar a Pipo, Lúa y Pinzas. Toca al acompañante cada 15 minutos para sumar alegría.
 
 En Mi casa tienes dormitorio, salón, cocina, sala de juegos, jardín, piscina, gimnasio y baño. Selecciona la estancia y entra o decórala con 36 camas, muebles, juguetes y adornos. Puedes reutilizar cada compra en todas las estancias. Vuelve al mar desde ese menú. El cielo simula amanecer, día, atardecer y noche según la hora local del móvil. La lluvia y la nieve son del juego y no necesitan ubicación.
 
@@ -110,11 +110,21 @@ Para copias automáticas se necesita un servidor propio. [Despliega o actualiza 
 
 El móvil cifra cada copia con AES-GCM antes de enviarla. El servidor guarda la última versión cifrada, identificador derivado de una clave aleatoria de 256 bits, vector de inicialización, fecha y revisión. La clave permanece en el dispositivo. Los permisos, las suscripciones de avisos y la configuración del servidor no viajan en la partida.
 
-## Nubi 12 · Archipiélago
+## Nubi 13 · Mi mundo
 
-Abre 🧭 Mi mundo → Archipiélago. Puedes cocinar desde el principio con la sardina, el limón y la fresa de bienvenida. Mira también el corazón junto a la comida favorita de la foca. Los sonidos de la foca comparten el control de volumen con la música.
+La brújula reúne todas las actividades en una pantalla. Los puntos naranjas indican premios, botín o cosechas que puedes recoger. «Volver» conserva la posición del menú.
 
-- Lanza la caña en el Muelle y toca al ver la señal. El cebo se consume al lanzar. Hay tres cañas y ocho especies de distintas rarezas. Las primeras capturas llenan el acuario.
+- **Hoy y progreso** reúne misiones, premios (cofre diario, ruleta y cofres de nivel), eventos y logros.
+- **Pesca y cocina** reúne pesca, acuario, huerto y cocina.
+- **Explorar y conocer** reúne el mapa, los viajes de expedición, las mascotas y los vecinos.
+- **Casa y estilo** reúne la casa, la tienda, los pelajes y las colecciones.
+- **Mi foca** reúne vínculo, álbum, historial y guardado.
+
+## Actividades
+
+Abre 🧭 Mi mundo. En «Pesca y cocina» puedes pasar directamente de Pescar al Acuario, el Huerto o la Cocina. Puedes cocinar desde el principio con la sardina, el limón y la fresa de bienvenida. Mira también el corazón junto a la comida favorita de la foca. Los sonidos de la foca comparten el control de volumen con la música.
+
+- Lanza la caña en Pescar y toca al ver la señal. El cebo se consume al lanzar. Hay tres cañas y ocho especies de distintas rarezas. Las primeras capturas llenan el acuario.
 - Planta y riega cada parcela del Huerto. Cosecha tres unidades cuando se cumpla el plazo de una a seis horas. En Cocina se desbloquean siete recetas. Arrastra los platos preparados desde la cuarta página de Comer o pulsa Servir mis platos.
 - Cada 100 XP subes un nivel hasta 100. Ganas experiencia cuidando, jugando, pescando, cocinando, explorando y completando las tres misiones diarias. Busca los tesoros de las diez islas para conseguir gemas y cofres.
 - En Premios hay una ruleta diaria, cofres comunes, raros y épicos, la celebración cada 30 días y una recompensa por puntuar el fin de semana. En Colecciones aparece de vez en cuando un mercader durante seis horas. Usa las gemas para conseguir pelajes y accesorios.

@@ -205,10 +205,11 @@ function badges(){
  $('trophies').classList.toggle('ready',pending>0)
  $('trophies').setAttribute('aria-label','Logros'+(pending?', '+pending+' premios disponibles':''))
 }
-function achievements(){
+function achievements(fromWorld=false){
  closeTray()
  panel.className='achievements'
- panel.innerHTML='<div class="line"><strong>🏆 Logros</strong><button id="leaveGoals">Cerrar</button></div><div class="line summary"><span id="totals"></span><button id="claimAll"></button></div><div id="tasks"></div>'
+ panel.innerHTML='<div class="line">'+(fromWorld?'<button id="goalsBack">‹ Volver</button>':'')+'<strong>🏆 Logros</strong><button id="leaveGoals">Cerrar</button></div><div class="line summary"><span id="totals"></span><button id="claimAll"></button></div><div id="tasks"></div>'
+ panel.scrollTop=0; if(fromWorld)$('goalsBack').onclick=backToWorld
  $('leaveGoals').onclick=()=>panel.close()
  function draw(){
   const list=$('tasks'),scroll=list.scrollTop
@@ -233,7 +234,7 @@ function achievements(){
  $('claimAll').onclick=()=>{goals.forEach(claim);draw()}
  draw();if(!panel.open)panel.showModal()
 }
-$('trophies').onclick=achievements
+$('trophies').onclick=()=>achievements()
 s.gear??=[s.item,15,20,27]
 s.owned=[...new Set([...s.owned,0,15,20,27])]
 function clothes(gear){
@@ -363,15 +364,16 @@ function menu(title,items){
  panel.showModal()
 }
 $('name').onclick=profile
-function shop(tab=0){
+function shop(tab=0,fromWorld=false){
  let pick=tab===4?groups[4][0]:s.gear[tab]
  const slot=()=>special.get(pick)?.slot??tab
  panel.className='store'
- panel.innerHTML='<div class="line"><strong>Tienda</strong><span id="bank"></span><button id="exit">Cerrar</button></div><div id="preview"><div class="backdrop"></div><svg viewBox="0 0 360 245"><use href="#model"/><g id="test"></g></svg></div><nav></nav><div class="grid"></div><div id="requirement"></div><button id="buy"></button>'
+ panel.innerHTML='<div class="line">'+(fromWorld?'<button id="shopBack">‹ Volver</button>':'')+'<strong>Tienda</strong><span id="bank"></span><button id="exit">Cerrar</button></div><div id="preview"><div class="backdrop"></div><svg viewBox="0 0 360 245"><use href="#model"/><g id="test"></g></svg></div><nav></nav><div class="grid"></div><div id="requirement"></div><button id="buy"></button>'
  $('exit').onclick=()=>panel.close()
+ panel.scrollTop=0; if(fromWorld)$('shopBack').onclick=backToWorld
  const grid=panel.querySelector('.grid')
  slots.forEach((v,i)=>{
-  let b=document.createElement('button');b.textContent=v;b.classList.toggle('chosen',tab===i);b.onclick=()=>shop(i);panel.querySelector('nav').append(b)
+  let b=document.createElement('button');b.textContent=v;b.classList.toggle('chosen',tab===i);b.onclick=()=>shop(i,fromWorld);panel.querySelector('nav').append(b)
  })
  function preview(){
   const gear=s.gear.slice();gear[slot()]=pick
@@ -399,7 +401,7 @@ function shop(tab=0){
  }
  $('buy').onclick=()=>{
   if(!s.owned.includes(pick)){
-   if(!unlocked(pick)){panel.close();achievements();return}
+   if(!unlocked(pick)){panel.close();achievements(fromWorld);return}
    if(s.coins<catalog[pick][2])return
    s.coins-=catalog[pick][2];s.owned.push(pick)
   }

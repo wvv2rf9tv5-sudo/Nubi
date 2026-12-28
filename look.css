@@ -244,10 +244,6 @@ dialog.world{max-height:87dvh;overflow:auto;padding:0 14px 20px;overscroll-behav
 .world progress{width:85%;accent-color:#e45284}
 .world h3{margin:14px auto 4px}
 .world .big{font-size:66px}
-#tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:16px}
-#tiles button{background:linear-gradient(#fff,#daf5ff);padding:11px 1px;border:2px solid #fff;border-radius:20px}
-#tiles button:nth-child(4n+2),#tiles button:nth-child(4n+3){background:linear-gradient(#fff,#ffebcf)}
-#tiles span{display:block;font-size:32px;margin-bottom:3px}
 .memory{border:6px solid white;border-radius:22px;overflow:hidden;margin:12px 0}
 .memory svg{height:135px}
 .memory span{display:block;padding:9px;background:white;font-size:14px;overflow-wrap:anywhere}
@@ -330,12 +326,8 @@ header #name{white-space:normal;overflow-wrap:anywhere;line-height:1.08;padding:
 @media(max-height:520px) and (orientation:landscape){#careRow{order:4;max-width:365px;margin:auto}#arena.mode9 #board{width:min(60vw,65dvh);gap:4px;padding:6px}}
 #arena .gamebar #gameMusic{width:auto;height:auto;border-radius:20px;box-shadow:none;background:#fff}
 /* Archipiélago */
-.world #discover{width:98%;background:linear-gradient(115deg,#145b86,#137d88);border:2px solid #fff;color:#fff;box-shadow:0 4px #164c70}
-#atlas,#map12{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0}
-#atlas button,#map12 button{margin:0 0 4px;padding:11px 2px;font-size:clamp(11px,3vw,13px);border-radius:16px;background:linear-gradient(#fff,#e2f6ff);border:1px solid white;overflow-wrap:anywhere}
-#atlas button:nth-child(3n+2){background:linear-gradient(#fff9ee,#ffe8c9)}
-#atlas button:nth-child(3n){background:linear-gradient(#f6fff9,#c8f2e7)}
-#atlas strong{display:block;font-size:28px;margin-bottom:6px}
+#map12{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0}
+#map12 button{margin:0 0 4px;padding:11px 2px;font-size:clamp(11px,3vw,13px);border-radius:16px;background:linear-gradient(#fff,#e2f6ff);border:1px solid white;overflow-wrap:anywhere}
 #map12{grid-template-columns:1fr 1fr;border-radius:22px;background:radial-gradient(ellipse at 30% 20%,#fff5 0 6%,transparent 7%),repeating-linear-gradient(165deg,#60cedb 0 22px,#79dfe6 23px 26px);padding:14px}
 #map12 button{border-radius:45%;background:#ffedb7;box-shadow:0 5px #cb976b,0 8px #fff8}
 #map12 button:nth-child(odd){transform:translateY(-5px)}
@@ -393,3 +385,31 @@ main[data-mood="Enfadada"] #open{filter:drop-shadow(0 -5px 1px #e36954)}
 main[data-mood="Emocionada"] #cheeks,main[data-mood="Cariñosa"] #cheeks{filter:saturate(1.7)}
 main[data-mood="Aburrida"] #open{opacity:.73}
 main[data-mood="Asustada"] #open{filter:drop-shadow(0 3px 3px #8da1e4)}
+
+/* Brújula */
+dialog.directory{width:min(96vw,460px);padding-inline:12px;max-height:91dvh}
+.directory .line{padding:4px 0 4px 5px}
+.directory .line strong{font-size:21px}
+.directory .xpLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(115deg,#175684,#087779);color:white;padding:10px 14px;border-radius:16px}
+.directory .xpLine progress{order:1;width:100%;height:8px;margin:6px 0 0;accent-color:#ffc950}
+.mood,.balance{font-size:13px;color:#386280;margin:7px auto 0}
+.directory h3{display:flex;align-items:center;gap:10px;font-size:15px;margin:13px 3px 7px}
+.directory h3:after{content:'';flex:1;height:1px;background:#c1deea}
+.destinations,#activities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.destinations button{position:relative;padding:8px 0;margin:0;border:1px solid white;border-radius:15px;background:linear-gradient(white,var(--tint,#ffefd4));font-size:clamp(11px,3.05vw,13px);box-shadow:0 3px #beddea}
+.destinations button:active{box-shadow:none}
+.destinations span{display:block;font-size:27px;line-height:1.15;margin-bottom:4px}
+#group1{--tint:#d7f6eb}
+#group2{--tint:#d5eeff}
+#group3{--tint:#eee3ff}
+#group4{--tint:#ffe4ec}
+.pending:after{content:'';position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#ff762c;box-shadow:0 0 0 2px white}
+#activities{background:#d7efff;padding:4px;gap:2px;border-radius:16px;margin-top:12px}
+#activities button{font-size:13px;margin:0;padding:12px 0;border-radius:13px;box-shadow:none;background:transparent}
+#activities button:disabled{opacity:1;background:#166e88;color:white}
+@media(max-width:349px){
+ .destinations{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .destinations button{display:flex;align-items:center;gap:6px;font-size:13px;padding:8px}
+ .destinations span{font-size:22px;margin:0}
+ #activities button{font-size:11px}
+}
